@@ -61,6 +61,11 @@ input[type=date],input[type=time]{display:block;box-sizing:border-box;width:100%
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .boot{display:grid;place-items:center;height:100%;color:var(--muted);font-weight:600;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
 .trust-cards-grid [style*="--tc-b"]{border-color:var(--tc-b)}
+:root{--sep:#E6ECE8}
+:root[data-theme="dark"]{--sep:#2A3A31}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sep:#2A3A31}}
+.lista{border-radius:12px;background:var(--surface)}
+.lista>*+*{border-top:1px solid var(--sep)}
 .tss-leg svg{display:block;overflow:visible}.tss-leg .w{transform-origin:50% 100%}
 </style>
 </head>
@@ -96,7 +101,7 @@ const I = {
   Check:Ico('Check'),CheckC:Ico('CircleCheck'),X:Ico('X'),Msg:Ico('MessageCircle'),Phone:Ico('Phone'),Mail:Ico('Mail'),Copy:Ico('Copy'),Dash:Ico('LayoutDashboard'),
   List:Ico('ClipboardList'),Route:Ico('Route'),Contacts:Ico('UserRound'),Sliders:Ico('SlidersHorizontal'),NewB:Ico('SquarePen'),Alert:Ico('TriangleAlert'),
   Moon:Ico('Moon'),Sun:Ico('Sun'),Euro:Ico('Euro'),Chev:Ico('ChevronRight'),Back:Ico('ArrowLeft'),Note:Ico('StickyNote'),Reset:Ico('RotateCcw'),
-  Repeat:Ico('Repeat'),Monitor:Ico('Monitor'),Megaphone:Ico('Megaphone'),ArrowR:Ico('ArrowRight'),Timer:Ico('Timer'),Info:Ico('Info'),Extra:Ico('CirclePlus'),Hotel:Ico('Hotel'),Stroller:Ico('Baby'),Navigation:Ico('Navigation'),Undo:Ico('Undo2'),Lock:Ico('Lock')
+  Repeat:Ico('Repeat'),Train:Ico('TrainFront'),Ship:Ico('Ship'),AirP:Ico('Plane'),User:Ico('UserRound'),Monitor:Ico('Monitor'),Megaphone:Ico('Megaphone'),ArrowR:Ico('ArrowRight'),Timer:Ico('Timer'),Info:Ico('Info'),Extra:Ico('CirclePlus'),Hotel:Ico('Hotel'),Stroller:Ico('Baby'),Navigation:Ico('Navigation'),Undo:Ico('Undo2'),Lock:Ico('Lock')
 };
 
 const LOGO_FULL='data:image/png;base64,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';
@@ -187,7 +192,7 @@ const DEFAULT_EXTRAS = [
   {id:'portabebes',name:'Portabebés',hint:'Hasta 13 kg, de espaldas a la marcha',price:0,max:40,icon:'Baby',group:'ninos',chair:true},
   {id:'sillita',name:'Sillita',hint:'De 9 a 25 kg',price:0,max:40,icon:'Baby',group:'ninos',chair:true},
   {id:'elevador',name:'Elevador',hint:'Más de 25 kg y menos de 135 cm',price:0,max:40,icon:'Baby',group:'ninos',chair:true},
-  {id:'carrito',name:'Carrito de niño',hint:'Va en el maletero',price:0,max:2,icon:'Stroller',group:'ninos'},
+  {id:'carrito',name:'Carrito de bebé',hint:'Va en el maletero',price:0,max:2,icon:'Stroller',group:'ninos'},
   {id:'ruedas',name:'Silla de ruedas',hint:'Dinos si es plegable',price:0,max:3,icon:'Wheel',group:'movilidad'},
   {id:'mascota',name:'Mascota',hint:'Sin coste',price:0,max:2,icon:'Paw',group:'otros'},
   {id:'parada',name:'Parada adicional',hint:'Recoger a alguien sin cambiar el recorrido',price:12,max:3,icon:'Stop',group:'otros'},
@@ -203,6 +208,10 @@ const exList = (b,lg) => { const T=x=>tt(x,lg), ex=b.extras||{}, out=[];
   if(b.help) out.push({k:'help',txt:T('Ayuda para subir y bajar')});
   return out; };
 const MALETAS = [{id:'s',name:'Pequeña',dims:'55×35×20 cm'},{id:'m',name:'Mediana',dims:'70×46×27 cm'},{id:'l',name:'Grande',dims:'80×55×30 cm'}];
+const LUG_BAGS = [['h','Mano o mochila','mochila','mochilas'],['d','Bolsa de viaje','bolsa de viaje','bolsas de viaje'],['s','Maleta pequeña','maleta pequeña','maletas pequeñas','55×35×20'],['m','Maleta mediana','maleta mediana','maletas medianas','70×46×27'],['l','Maleta grande','maleta grande','maletas grandes','80×55×30']];
+const LUG_BIG = [['bici','Bicicleta','bici','bicis'],['surf','Tabla de surf','tabla de surf','tablas de surf'],['instr','Instrumento','instrumento','instrumentos'],['carrito','Carrito de bebé','carrito de bebé','carritos de bebé'],['otro','Otro','otro bulto','otros bultos']];
+const lugCount = (k,lug,ex) => ((k==='carrito'||k==='otro')?(ex||{})[k]:(lug||{})[k])||0;
+const lugList = (keys,lug,ex) => keys.map(x=>[x,lugCount(x[0],lug,ex)]).filter(a=>a[1]).map(([x,n])=>`${n} ${n===1?x[2]:x[3]}`);
 const CHANNEL = {web:'Web'};
 const PAY = {online:'Pago online'};
 
@@ -381,19 +390,25 @@ const DEFAULT_SETTINGS = {notifyEmails:['central@ejemplo.com','gerencia@ejemplo.
 function Stepper({id,value,onChange,min=0,max=8,label}){
   return <div className="inline-flex items-center rounded-full border border-line bg-surface" role="group" aria-label={label}>
     <button type="button" id={id+'-menos'} aria-label={`${tt('Quitar')} ${label}`} disabled={value<=min} onClick={()=>onChange(Math.max(min,value-1))}
-      className="grid h-11 w-11 place-items-center rounded-full text-ink disabled:opacity-30 hover:bg-sunken"><I.Minus/></button>
+      className="grid h-9 w-9 place-items-center rounded-full text-ink disabled:opacity-30 hover:bg-sunken"><I.Minus/></button>
     <span className="w-7 text-center font-bold tnum" aria-live="polite">{value}</span>
     <button type="button" id={id+'-mas'} aria-label={`${tt('Añadir')} ${label}`} disabled={value>=max} onClick={()=>onChange(Math.min(max,value+1))}
-      className="grid h-11 w-11 place-items-center rounded-full text-ink disabled:opacity-30 hover:bg-sunken"><I.Plus/></button>
+      className="grid h-9 w-9 place-items-center rounded-full text-ink disabled:opacity-30 hover:bg-sunken"><I.Plus/></button>
   </div>;
 }
-function Section({title,icon:Icn,children,aside,className='',id,hideTitle}){
-  const m=/^(\d+)\.\s+([\s\S]*)$/.exec(typeof title==='string'?title:'');
-  return <section id={id} className={`min-w-0 lg:rounded-2xl lg:border lg:border-line lg:bg-surface lg:p-5 ${className}`}>
-    <div className="mb-3 flex items-center justify-between gap-3"><h2 className={`flex items-center gap-2 max-lg:text-[18px] text-[17px] font-bold lg:text-[15px] ${hideTitle?'max-lg:hidden':''}`}>{Icn&&<span className="text-ink max-lg:hidden"><Icn/></span>}{m?<><span className="max-lg:hidden">{m[1]}.&nbsp;</span>{m[2]}</>:title}</h2>{aside}</div>
+function Section({title,icon:Icn,children,aside,className='',id}){
+  return <section id={id} className={`min-w-0 ${className}`}>
+    <div className="mb-3 flex items-center justify-between gap-3"><h2 className="flex items-center gap-2 text-[18px] font-bold">{Icn&&<span className="text-muted"><Icn/></span>}{title}</h2>{aside}</div>
     {children}
   </section>;
 }
+function useDesk(){
+  const [d,setD]=useState(()=>matchMedia('(min-width:1024px)').matches);
+  useEffect(()=>{const m=matchMedia('(min-width:1024px)'), h=()=>setD(m.matches); m.addEventListener('change',h); return()=>m.removeEventListener('change',h)},[]);
+  return d;
+}
+const Switch = ({on}) => <span aria-hidden="true" className={`relative h-7 w-12 shrink-0 rounded-full transition-colors ${on?'bg-brandstrong':'bg-[#7B8A81]'}`}><span className={`absolute top-0.5 h-6 w-6 rounded-full bg-white shadow transition-all ${on?'left-[22px]':'left-0.5'}`}/></span>;
+const WheelIco = () => <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 13a5 5 0 0 0 8 6"/><path d="M9 11h4"/><path d="M9 8v6a1 1 0 0 0 1 1h5.256a1 1 0 0 1 .958.713l1.072 3.574a1 1 0 0 0 .958.713H19"/><circle cx="9" cy="4" r="1" fill="currentColor"/></svg>;
 function Field({label,htmlFor,children,hint,error}){
   return <label htmlFor={htmlFor} className="flex min-w-0 flex-col gap-1.5">
     <span className="text-[15px] font-semibold text-ink">{label}</span>{children}
@@ -522,7 +537,7 @@ function TripLeg({leg,veh}){
       else if(K!=='p'){ go(T,[{transform:'none',opacity:1},{opacity:1,offset:.88},{transform:'translateY(-26px) scale(.12)',opacity:0}],v,2000,'cubic-bezier(.5,0,.6,1)'); back(T,v) }
     }
   }
-  return <div ref={root} className="tss-leg overflow-hidden rounded-xl border border-line bg-surface px-[18px] pb-3.5 pt-[18px] sm:pt-[34px]">
+  return <div ref={root} className="tss-leg overflow-hidden rounded-xl bg-surface px-[18px] pb-3.5 pt-[18px] sm:pt-[34px]">
     <div className="flex items-end gap-[14px] text-brandstrong" aria-hidden="true">
       <div ref={ra} className="flex-none" dangerouslySetInnerHTML={{__html:left}}/>
       <div className="relative h-11 flex-1"><div className="absolute bottom-0 left-0 right-0 h-[3px] rounded-sm bg-line"/><div ref={rp} className="absolute bottom-0 left-0 h-[3px] w-[21px] rounded-sm bg-[#F3C800]"/>
@@ -532,8 +547,8 @@ function TripLeg({leg,veh}){
     <div className="mt-2 flex justify-between gap-3 text-[14px] font-semibold leading-tight text-ink"><span className="min-w-0 break-words" style={{flexShrink:(leg.a||'').length>16?1:0}}>{noSplit(leg.a)}</span><span className="min-w-0 break-words text-right" style={{flexShrink:(leg.b||'').length>16?1:0}}>{noSplit(leg.b)}</span></div>
   </div>;
 }
-function TripDraw({legs,veh,cars,dur,info,price,sub,srLabel}){
-  return <div id="f-resumen-viaje" data-viaje="1" className="rounded-xl bg-sunken p-3.5">
+function TripDraw({legs,veh,cars,dur,info,price,sub,srLabel,id='f-resumen-viaje'}){
+  return <div id={id} data-viaje="1" className="rounded-xl bg-sunken p-3.5">
     <span className="sr-only">{srLabel}</span>
     {legs.map((l,i)=><div key={i} className={i?'mt-2 sm:mt-3':''}>{legs.length>1&&<div className="mb-0.5 text-[13px] font-semibold text-muted sm:mb-1">{i?tx.retTitle:tt('Ida')}</div>}<TripLeg leg={l} veh={veh}/></div>)}
     {(dur||info||price)&&<div className="mt-3 flex items-end justify-between gap-3">
@@ -554,7 +569,7 @@ function Notice({tone='warn',icon,title,children,action,onClick}){
   </Tag>;
 }
 
-const emptyForm = () => ({ss:null,retSs:undefined,oFrom:'',oTo:'',oRet:undefined,date:'',time:'',roundTrip:false,retDate:'',retTime:'',pax:2,veh:null,luggage:{h:0,s:0,m:0,l:0},noLug:false,extras:{},stopWhere:'',wa:null,
+const emptyForm = () => ({ss:null,retSs:undefined,oFrom:'',oTo:'',oRet:undefined,date:'',time:'',roundTrip:false,retDate:'',retTime:'',pax:2,veh:null,luggage:{h:0,d:0,s:0,m:0,l:0,bici:0,surf:0,instr:0},grp:{bags:false,big:false},lugDone:false,noLug:false,extras:{},stopWhere:'',wa:'no',
   wheelFoldable:true,petCarrier:null,help:false,otroTxt:'',plan:'full',name:'',prefix:'+34',phone:'',email:'',flight:'',retFlight:'',notes:'',payment:'online',terms:false,channel:'web'});
 
 const LANG = (()=>{try{const l=(new URLSearchParams(location.search).get('lang')||'').toLowerCase();return ['es','ca','en'].includes(l)?l:'es'}catch(e){return 'es'}})();
@@ -619,11 +634,9 @@ const I18N = {'Ver los otros correos':['Veure els altres correus','See the other
   'Hasta 13 kg, de espaldas a la marcha':['Fins a 13 kg, d\'esquena a la marxa','Up to 13 kg, rear-facing'],
   'Sois {n}. ¿Viaja alguien más?':['Sou {n}. Viatja algú més?','There are {n} of you. Is anyone else travelling?'],
   'Añadir persona':['Afegir persona','Add a person'],
-  'Precio fijo · Peajes incluidos · Cancelación gratis':['Preu fix · Peatges inclosos · Cancel·lació gratis','Fixed price · Tolls included · Free cancellation'],
   'Viajo con niños':['Viatjo amb nens','Travelling with children'],
   'Sillitas gratis para todas las edades':['Cadiretes gratis per a totes les edats','Free child seats for all ages'],
   'Llevo algo especial':['Porto alguna cosa especial','I’m bringing something special'],
-  'Precio fijo · Peajes incluidos · Cancelación gratis hasta 3 h antes':['Preu fix · Peatges inclosos · Cancel·lació gratis fins a 3 h abans','Fixed price · Tolls included · Free cancellation up to 3 h before'],
   'Continuar':['Continua','Continue'],
   'De 9 a 25 kg':['De 9 a 25 kg','9 to 25 kg'],
   'Más de 25 kg y menos de 135 cm':['Més de 25 kg i menys de 135 cm','Over 25 kg and under 135 cm'],
@@ -655,7 +668,6 @@ const I18N = {'Ver los otros correos':['Veure els altres correus','See the other
   'He leído y acepto las condiciones del servicio y la política de privacidad.':['He llegit i accepto les condicions del servei i la política de privacitat.','I have read and accept the terms of service and the privacy policy.'],
   'Resumen de la reserva':['Resum de la reserva','Booking summary'],
   'Resumen':['Resum','Summary'],
-  'Precio cerrado: peajes, IVA y propinas incluidos':['Preu tancat: peatges, IVA i propines inclosos','Fixed price: tolls, VAT and tips included'],
   'Elige desde dónde y a dónde vas para ver el precio.':['Tria des d\'on i cap on vas per veure el preu.','Choose where you are going from and to to see the price.'],
   'Recogida':['Recollida','Pick-up'],
   'Tu viaje':['El teu viatge','Your trip'],
@@ -684,7 +696,6 @@ const I18N = {'Ver los otros correos':['Veure els altres correus','See the other
   'Tarjeta, Bizum, Google Pay, Apple Pay o transferencia':['Targeta, Bizum, Google Pay, Apple Pay o transferència','Card, Bizum, Google Pay, Apple Pay or bank transfer'],
   'Ahorras {e} (−{p} %)':['Estalvies {e} (−{p} %)','You save {e} (−{p}%)'],
   'Ahorras {e} pagando ahora con tarjeta o Bizum':['Estalvies {e} pagant ara amb targeta o Bizum','You save {e} paying now by card'],
-  'Peajes incluidos, sin sorpresas ni taxímetro':['Peatges inclosos, sense sorpreses ni taxímetre','Tolls included, no surprises, no meter'],
   'Depósito':['Dipòsit','Deposit'],
   '{d} ahora':['{d} ara','{d} now'],
   'Y {r} en el coche. Sin descuento.':['I {r} al cotxe. Sense descompte.','And {r} in the car. No discount.'],
@@ -710,7 +721,6 @@ const I18N = {'Ver los otros correos':['Veure els altres correus','See the other
   'Cancelación gratis hasta 3 h antes':['Cancel·lació gratis fins a 3 h abans','Free cancellation up to 3 h before'],
   'Elige el viaje para ver el precio':['Tria el viatge per veure el preu','Choose your trip to see the price'],
   'incl. {x} de extras':['incl. {x} d\'extres','incl. {x} of extras'],
-  'Peajes, IVA y propinas incluidos · Cancelación gratis hasta 3 h antes':['Peatges, IVA i propines inclosos · Cancel·lació gratis fins a 3 h abans','Tolls, VAT and tips included · Free cancellation up to 3 h before'],
   'Copiar':['Copiar','Copy'],
   'Copiado':['Copiat','Copied'],
   'No se ha podido copiar: selecciona el texto':['No s\'ha pogut copiar: selecciona el text','Could not copy: select the text'],
@@ -917,16 +927,18 @@ function BookingForm({settings:liveSettings,onCreate,bookings,onStage}){
   const submitMode=useRef('pay'); const [sent,setSent]=useState(null);
   const [trip,setTripS]=useState(()=>open?open.data.trip:tripFromURL(settings.tarifas)); const [arrive,setArrive]=useState(trip.dir==='in');
   useEffect(()=>{writeTripURL(trip)},[trip]);
-  const [f,setF]=useState(()=>open?{...emptyForm(),...open.data.f}:emptyForm()); const [errors,setErrors]=useState({}); const [done,setDone]=useState(null); const [paying,setPaying]=useState(null);
+  const [f,setF]=useState(()=>open?{...emptyForm(),grp:undefined,...open.data.f}:emptyForm()); const [errors,setErrors]=useState({}); const [done,setDone]=useState(null); const [paying,setPaying]=useState(null);
   const [kidsT,setKidsT]=useState(false), [petT,setPetT]=useState(false), [mobT,setMobT]=useState(false);
   const [mstep,setMstep]=useState(1);
+  const desk=useDesk();
+  const [pinned]=useState(()=>{if(open||trip.kind!=='fixed')return false; try{return sessionStorage.getItem('tss-elegido')!==trip.id}catch(e){return true}});
   const stage = sent?'presupuesto':paying?'pago':done?'final':(qt&&qt.data&&qt.data.done)?'usado':'form';
   useEffect(()=>{if(onStage)onStage({stage,step:mstep})},[stage,mstep]);
   const [payNear,setPayNear]=useState(false); const [hintSel,setHintSel]=useState(null); const [notesOpen,setNotesOpen]=useState(false);
   useEffect(()=>{const on=()=>{const el=document.getElementById('f-pago');setPayNear(!!el&&el.getBoundingClientRect().top<window.innerHeight-90)};on();addEventListener('scroll',on,{passive:true});addEventListener('resize',on);return()=>{removeEventListener('scroll',on);removeEventListener('resize',on)}},[]);
   const setTrip=t=>{setTripS(t);setErrors(e=>{const n={...e};delete n.route;delete n.retPlace;return n})};
   const ERR_OF={ss:'route',oFrom:'route',oTo:'route',retSs:'retPlace',oRet:'retPlace',date:'date',time:'time',retDate:'ret',retTime:'ret',pax:'pax',luggage:'lug',noLug:'lug',otroTxt:'otro',wa:'wa',name:'name',phone:'phone',email:'email',terms:'terms'};
-  const set=(k,v)=>{setF(p=>({...p,[k]:v,...(k==='date'&&v&&p.retDate<v?{retDate:v}:{})}));if(k==='extras'||k==='pax'){setErrors(e=>{const n={...e};delete n.pax;delete n.chairs;return n})}const ek=ERR_OF[k];if(ek)setErrors(e=>{if(!e[ek])return e;const n={...e};delete n[ek];return n})};
+  const set=(k,v)=>{if(k==='noLug'||k==='grp'||k==='luggage'||k==='extras')setErrors(e=>{if(!e.lug)return e;const n={...e};delete n.lug;return n});setF(p=>({...p,[k]:v,...(k==='date'&&v&&p.retDate<v?{retDate:v}:{})}));if(k==='extras'||k==='pax'){setErrors(e=>{const n={...e};delete n.pax;delete n.chairs;return n})}const ek=ERR_OF[k];if(ek)setErrors(e=>{if(!e[ek])return e;const n={...e};delete n[ek];return n})};
   const ssOpts=useMemo(()=>PUNTOS_SS.map(n=>({key:'ss-'+n,label:n,type:'ss',group:'Santa Susanna'})),[]);
   const destOpts=useMemo(()=>settings.tarifas.map(t=>({key:t.id,label:t.name,type:'dest'})),[settings.tarifas]);
   const matchPlace=txt=>{const n=normTxt(txt);return n?[...ssOpts,...destOpts].find(o=>normTxt(o.label)===n||normTxt(placeName(o.label))===n)||null:null};
@@ -957,9 +969,16 @@ function BookingForm({settings:liveSettings,onCreate,bookings,onStage}){
   const isAirportTxt = x => /aeropuerto|aeroport|airport/.test(normTxt(x));
   const flightOnOut = dest ? dir==='in'&&/Aeropuerto/.test(dest.label) : noTariff&&isAirportTxt(f.oFrom);
   const flightOnRet = f.roundTrip && (dest ? retDir==='in'&&/Aeropuerto/.test(dest.label) : noTariff&&isAirportTxt(f.oTo));
-  const bags = f.luggage.h+f.luggage.s+f.luggage.m+f.luggage.l; const bigLug=(f.extras.otro||0);
+  const nBags = LUG_BAGS.reduce((a,x)=>a+lugCount(x[0],f.luggage,f.extras),0), nBig = LUG_BIG.reduce((a,x)=>a+lugCount(x[0],f.luggage,f.extras),0);
+  const grp = f.grp || {bags:nBags>0,big:nBig>0};
+  const lugOk = f.noLug || ((grp.bags||grp.big) && (!grp.bags||nBags>0) && (!grp.big||nBig>0));
+  const lugText = f.noLug?'Sin equipaje':[...lugList(LUG_BAGS,f.luggage,f.extras),...lugList(LUG_BIG,f.luggage,f.extras)].join(', ');
+  const lugNone = () => { const ex={...f.extras}; delete ex.otro; delete ex.carrito; setF(p=>({...p,noLug:!p.noLug,grp:{bags:false,big:false},luggage:emptyForm().luggage,extras:ex,otroTxt:''})); setErrors(e=>{const n={...e};delete n.lug;return n}); };
+  const lugGroup = k => { const on=!grp[k]; let lug=f.luggage, ex=f.extras;
+    if(!on){ if(k==='bags') lug={...lug,h:0,d:0,s:0,m:0,l:0}; else { lug={...lug,bici:0,surf:0,instr:0}; ex={...ex}; delete ex.otro; delete ex.carrito; } }
+    set('grp',{...grp,[k]:on}); if(lug!==f.luggage) set('luggage',lug); if(ex!==f.extras) set('extras',ex); if(f.noLug) set('noLug',false); };
   const quick = ['Aeropuerto Barcelona-El Prat','Aeropuerto Girona-Costa Brava','Barcelona Sants','Port de Barcelona'];
-  const pickQuick = t => { setTrip({kind:'fixed',dir:arrive?'in':'out',id:t.id}); setTimeout(()=>{const el=document.getElementById('f-lugar');el&&el.focus()},0); };
+  const pickQuick = t => { try{sessionStorage.setItem('tss-elegido',t.id)}catch(e){} setTrip({kind:'fixed',dir:arrive?'in':'out',id:t.id}); };
   const changeTrip = () => { setArrive(dir==='in'); setTrip({kind:'general'}); };
 
   function submit(e){
@@ -977,12 +996,10 @@ function BookingForm({settings:liveSettings,onCreate,bookings,onStage}){
     else if(f.roundTrip&&f.time&&(f.retDate+f.retTime)<=(f.date+f.time)) er.ret=tt('La vuelta tiene que ser después de la ida.');
     else if(pairClash) er.ret=tt('La vuelta es demasiado pronto: a esa hora aún estarás haciendo el viaje de ida.');
     if(consult) er.pax=tx.consultTitle(seats)+' '+tx.consultSub;
-    if(!f.noLug&&!bags&&!bigLug) er.lug=tx.errLug;
-    if(f.extras.otro>0&&!f.otroTxt.trim()) er.otro=tt('Dinos qué es el bulto.');
+    if(!lugOk) er.lug='Indica si lleváis equipaje';
     if(chairs>f.pax-1&&chairs>0) er.chairs=tx.errChairs(f.pax);
     if(!f.name.trim()) er.name=tt('Escribe tu nombre.');
     if(f.phone.replace(/\D/g,'').length<6) er.phone=tt('Escribe un teléfono válido.');
-    if(!f.wa) er.wa=tx.errWa;
     if(f.email.trim()&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) er.email=tt('Escribe un email válido.');
     else if(!f.email.trim()) er.email=tt('Necesitamos tu email para enviarte la confirmación.');
     if(!f.terms) er.terms=tt('Acepta las condiciones para reservar.');
@@ -1026,13 +1043,13 @@ function BookingForm({settings:liveSettings,onCreate,bookings,onStage}){
     [trip.kind==='general','#f-solo-ida'],[trip.kind==='fixed'&&!ss,'#f-lugar'],[noTariff&&!ask,'#f-otro-desde'],
     [!f.date,'#f-dia'],[!f.time,'#f-hora'],
     [!!(f.roundTrip&&(noTariff?(ask&&!retPlace.trim()):(dest&&ss&&!retSs))),'#f-lugar-v'],[f.roundTrip&&!f.retDate,'#f-dia-v'],[f.roundTrip&&!f.retTime,'#f-hora-v'],
-    [!f.noLug&&!bags&&!bigLug,'#f-sin-equipaje'],[f.extras.otro>0&&!f.otroTxt.trim(),'#f-otro-txt'],
-    [!f.name.trim(),'#f-nombre'],[f.phone.replace(/\D/g,'').length<6,'#f-tel'],[!f.wa,'#f-wa-yes'],[!emailOk,'#f-email'],[!f.terms,'#f-cond']
+    [!lugOk,'#f-sin-equipaje'],
+    [!f.name.trim(),'#f-nombre'],[f.phone.replace(/\D/g,'').length<6,'#f-tel'],[!emailOk,'#f-email'],[!f.terms,'#f-cond']
   ].filter(x=>x[0]);
 
   const HINTS={'#f-solo-ida':()=>tx.errPick,'#f-lugar':()=>dir==='in'?tx.errDrop:tx.errPickup,'#f-otro-desde':()=>tx.errOther,
     '#f-dia':()=>tt('Elige el día.'),'#f-hora':()=>tt('Elige la hora de recogida.'),'#f-lugar-v':()=>tx.errPlace,'#f-dia-v':()=>tt('Elige el día de la vuelta.'),'#f-hora-v':()=>tt('Elige la hora de la vuelta.'),
-    '#f-sin-equipaje':()=>tt('Dinos qué equipaje lleváis o marca')+(LANG==='en'?' “'+tx.noLug+'”.':' «'+tx.noLug+'».'),'#f-otro-txt':()=>tt('Dinos qué es el bulto.'),'#f-nombre':()=>tt('Escribe tu nombre y apellidos.'),'#f-tel':()=>tt('Escribe tu teléfono.'),
+    '#f-sin-equipaje':()=>'Indica si lleváis equipaje','#f-otro-txt':()=>tt('Dinos qué es el bulto.'),'#f-nombre':()=>tt('Escribe tu nombre y apellidos.'),'#f-tel':()=>tt('Escribe tu teléfono.'),
     '#f-wa-yes':()=>tx.errWa,'#f-email':()=>tt('Escribe tu email.'),'#f-cond':()=>tt('Acepta las condiciones para reservar.')};
   const todoKey=todo.map(x=>x[1]).join();
   useEffect(()=>{if(hintSel&&!todo.some(x=>x[1]===hintSel))setHintSel(null)},[hintSel,todoKey]);
@@ -1042,6 +1059,7 @@ function BookingForm({settings:liveSettings,onCreate,bookings,onStage}){
   const firstRun=useRef(true);
   useEffect(()=>{if(firstRun.current){firstRun.current=false;return} window.scrollTo(0,0)},[mstep]);
   const goStep=n=>{ if(n===mstep) return;
+    if(mstep===2&&n>2&&lugOk&&!f.lugDone) set('lugDone',true);
     if(n>mstep){try{history.pushState({...(history.state||{}),tssStep:n},'')}catch(e){} setMstep(n); return}
     if(history.state&&history.state.tssStep===mstep){history.back();return} setMstep(n) };
   const STEP_OF={'#f-solo-ida':1,'#f-lugar':1,'#f-otro-desde':1,'#f-dia':1,'#f-hora':1,'#f-lugar-v':1,'#f-dia-v':1,'#f-hora-v':1,'#f-sin-equipaje':2,'#f-otro-txt':2,'#f-nombre':3,'#f-tel':3,'#f-wa-yes':3,'#f-email':3,'#f-cond':3};
@@ -1060,122 +1078,220 @@ function BookingForm({settings:liveSettings,onCreate,bookings,onStage}){
   const goNext = () => { const el=todo[0]&&document.querySelector(todo[0][1]); if(!el) return; setHintSel(todo[0][1]);
     el.scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(()=>{try{el.focus({preventScroll:true})}catch(_){}},350); };
   const errCount=Object.keys(errors).length;
-  const actions = (compact) => <div className={compact?'grid grid-cols-2 gap-2':'grid gap-2'}>
-    <button type="submit" data-accion="pagar" onClick={()=>{submitMode.current='pay'}} className="min-h-[48px] w-full rounded-full bg-brandstrong px-3 py-1 font-bold leading-tight text-white hover:opacity-90">{tx.payNowBtn}{q&&!compact?` · ${money(pay.online)}`:''}</button>
-    <button type="submit" data-accion="correo" onClick={()=>{submitMode.current='mail'}} className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-brand bg-surface px-3 py-1 text-[15px] font-bold leading-tight text-ink hover:bg-sunken"><I.Mail size={16} className="shrink-0"/>{tx.mailBtn}</button>
-  </div>;
-  return <form onSubmit={submit} noValidate className="mx-auto grid max-w-2xl gap-5 md:max-w-none lg:grid-cols-[minmax(0,1fr)_300px] lg:items-start">
-    <div className="grid min-w-0 content-start gap-9 lg:gap-4">
-    <div id="f-progreso" className="sticky z-20 -mx-4 -mb-5 border-b border-line bg-bg px-4 pb-1.5 pt-2 lg:hidden" style={{top:'var(--mb)'}}>
-      <div role="progressbar" aria-valuemin={1} aria-valuemax={3} aria-valuenow={mstep} aria-label={tt('Paso {n} de 3').replace('{n}',mstep)} className="grid grid-cols-3 gap-1.5">{[1,2,3].map(n=><span key={n} data-tramo={n<=mstep?'on':'off'} className={`h-1.5 rounded-full ${n<=mstep?'bg-brandstrong':'bg-line'}`}/>)}</div>
-      <div className="mt-1.5 flex items-center gap-2">
-        {mstep>1&&<button type="button" id="f-atras" onClick={()=>goStep(mstep-1)} aria-label={tt('Volver al paso anterior')} className="-ml-1 grid h-11 w-11 shrink-0 place-items-center rounded-full border border-line bg-surface text-ink hover:border-brand"><I.Back size={18}/></button>}
-        <div className="min-w-0 flex-1 py-0.5"><div className="text-[13px] leading-tight text-muted">{tt('Paso {n} de 3').replace('{n}',mstep)}</div><div id="f-paso-nombre" className="truncate text-[15px] font-bold leading-tight">{STEP_NAMES[mstep-1]}</div></div>
+  const BTN='rounded-full bg-brandstrong px-6 font-bold text-white hover:opacity-90';
+  const nextButton = cls => consult?<a href={waVan} target="_blank" rel="noopener" className={`inline-flex h-12 shrink-0 items-center justify-center gap-2 ${BTN} ${cls}`}><I.Msg size={18}/>{tx.askPrice}</a>
+    :mstep<3?<button type="button" data-accion="continuar" onClick={onContinue} className={`h-12 shrink-0 ${BTN} ${cls}`}>{tt('Continuar')}</button>
+    :stepTodo(3).length?<button type="button" data-accion="continuar" onClick={onContinue} className={`h-12 shrink-0 ${BTN} ${cls}`}>{noTariff?tx.askPrice:'Pagar ahora'}</button>
+    :noTariff?<button type="submit" className={`h-12 shrink-0 ${BTN} ${cls}`}>{tx.askPrice}</button>
+    :<button type="submit" data-accion="pagar" onClick={()=>{submitMode.current='pay'}} className={`h-12 shrink-0 ${BTN} ${cls}`}>Pagar ahora</button>;
+  const termsBox = <label htmlFor="f-cond" className="flex items-start gap-3 text-[14px]" data-err={errors.terms?1:0}>
+    <input id="f-cond" type="checkbox" checked={f.terms} onChange={e=>set('terms',e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-[var(--brand-strong)]"/>
+    <span>{tt('He leído y acepto las condiciones del servicio y la política de privacidad.')}{(errors.terms||hint('#f-cond'))&&<span className="block font-semibold text-bad">{errors.terms||hint('#f-cond')}</span>}</span></label>;
+  const mailLink = q&&!consult&&!noTariff ? <button type="submit" data-accion="correo" onClick={()=>{submitMode.current='mail'}} className="min-h-[44px] w-full text-center text-[14px] text-muted underline underline-offset-2 hover:text-ink">Prefiero recibir el presupuesto por email</button> : null;
+
+  const tripLegs = trip.kind==='fixed'&&dest ? (()=>{const inn=dir==='in', pl=niceName(dest.label), sn=ss?placeName(ss.label):'Santa Susanna', rn=retSs?placeName(retSs.label):'Santa Susanna'; return mkLegs(dest.key,trKind(dest.label),inn,inn?pl:sn,inn?sn:pl,f.roundTrip,inn?rn:pl,inn?pl:rn)})()
+    : other&&q ? otherLegs(matchPlace(f.oFrom),matchPlace(f.oTo),f.roundTrip)
+    : ask ? mkLegs('ask','l',true,f.oFrom.trim(),f.oTo.trim(),f.roundTrip,f.oTo.trim(),f.oFrom.trim()) : null;
+  const tripDraw = (id,full) => tripLegs&&<TripDraw id={id} srLabel={routeLabel||(dir==='in'?tx.arrival:tx.departure)} legs={tripLegs} veh={q?vehKind(q.cars[0]):'taxi'}
+    cars={full&&q?q.cars.length:1} dur={full&&q?(q.tariff.info.split('·')[1]||'').trim():''} info={full&&q?(consult?tx.consultShort:`${tx[q.out.kind]}${f.roundTrip?` · ${tx.round.toLowerCase()}`:''}`):''}/>;
+
+  const flightBox = flightOnOut&&<Section title="Tu vuelo" icon={I.AirP}>
+    <Field label="Número de vuelo (opcional)" htmlFor="f-vuelo" hint={noTariff?'':tx.flightIn}><input id="f-vuelo" name="flight" autoCapitalize="characters" autoComplete="off" autoCorrect="off" spellCheck={false} enterKeyHint="next" value={f.flight} onChange={e=>set('flight',e.target.value.toUpperCase())} placeholder="VY 1234" className={inputCls}/></Field></Section>;
+
+  const DEST_ICON={a:I.AirP,t:I.Train,s:I.Ship};
+  const basePrice = q ? (q.options.find(v=>v.max>=seats&&v.price!==null)||{}).price : null;
+
+  const lugRow = ([k,label,,,dims]) => { const ex=k==='carrito'||k==='otro', n=lugCount(k,f.luggage,f.extras), e=ex?(k==='otro'?OTRO:settings.extras.find(x=>x.id===k)):null;
+    return <div key={k} data-extra={ex?k:undefined} className="flex min-h-[48px] items-center justify-between gap-3 px-3.5 py-1">
+      <div className="min-w-0 text-[15px] leading-snug">{label}{dims&&<span className="whitespace-nowrap text-[13px] text-muted tnum"> ({dims})</span>}{k==='otro'&&<div className="text-[13px] text-muted">Dinos qué en el comentario</div>}</div>
+      <Stepper id={ex?'f-ex-'+k:'f-mal-'+k} label={label.toLowerCase()} value={n} max={e?e.max:60} onChange={v=>ex?set('extras',{...f.extras,[k]:v}):set('luggage',{...f.luggage,[k]:v})}/>
+    </div>; };
+  const lugChip = (id,label,on,onClick) => <button type="button" id={id} aria-pressed={on} onClick={onClick}
+    className={`inline-flex min-h-[44px] items-center gap-1 rounded-full border px-3 text-[14px] font-semibold ${on?'border-[#007A41] bg-[#E3F1E9] text-[#002313]':'border-line bg-surface text-ink'}`}>{on&&<span aria-hidden="true">✓</span>}{label}</button>;
+  const lugBlock = f.lugDone&&lugOk
+    ? <div className="lista flex items-center justify-between gap-3 px-3.5 py-2" id="f-equipaje"><span id="f-equipaje-resumen" className="min-w-0 text-[15px]">{lugText}</span><button type="button" id="f-equipaje-cambiar" onClick={()=>set('lugDone',false)} className="min-h-[44px] shrink-0 px-1 text-[14px] font-semibold text-brandink underline underline-offset-2">Cambiar</button></div>
+    : <div id="f-equipaje" data-err={errors.lug?1:0}>
+      <div className="flex flex-wrap gap-2">{lugChip('f-sin-equipaje','Ninguno',f.noLug,lugNone)}{lugChip('f-grupo-maletas','Maletas y bolsas',grp.bags,()=>lugGroup('bags'))}{lugChip('f-grupo-bultos','Bultos grandes',grp.big,()=>lugGroup('big'))}</div>
+      {(errors.lug||hint('#f-sin-equipaje'))&&<p id="f-equipaje-aviso" className="mt-2 text-[13px] font-semibold text-bad" role="alert">{errors.lug||hint('#f-sin-equipaje')}</p>}
+      {(grp.bags||grp.big)&&<div className="grid gap-x-4 lg:grid-cols-2 lg:items-start">
+        {[['bags','Maletas y bolsas',LUG_BAGS],['big','Bultos grandes',LUG_BIG]].filter(g=>grp[g[0]]).map(([k,t,rows])=><div key={k} className="mt-3 min-w-0"><h3 className="mb-1 text-[12px] font-bold uppercase tracking-wider text-muted">{t}</h3><div className="lista">{rows.map(lugRow)}</div></div>)}
+      </div>}
+    </div>;
+
+  const extrasBlock = (()=>{
+    const G=ids=>ids.map(id=>settings.extras.find(e=>e.id===id)).filter(Boolean);
+    const kids=G(['portabebes','sillita','elevador']), pets=G(['mascota']), mob=G(['ruedas']);
+    const qty=arr=>arr.reduce((a,e)=>a+(f.extras[e.id]||0),0);
+    const kidsOn=kidsT||qty(kids)>0, petOn=petT||qty(pets)>0, mobOn=mobT||qty(mob)>0||f.help;
+    const zeroOf=(ex,arr)=>{const n={...ex};arr.forEach(e=>{delete n[e.id]});return n};
+    const sw=(id,on,setOn,clear,title,sub,icon)=><button type="button" role="switch" id={id} aria-checked={on}
+      onClick={()=>{if(on){setOn(false);clear()}else setOn(true)}} className="flex min-h-[60px] w-full items-center gap-3 px-3.5 py-2 text-left">
+      <span aria-hidden="true" className="shrink-0 text-muted">{icon}</span>
+      <span className="min-w-0 flex-1"><span className="block text-[15px] font-semibold leading-snug">{title}</span>{sub&&<span className="block text-[13px] leading-snug text-muted">{sub}</span>}</span>
+      <Switch on={on}/>
+    </button>;
+    const row=e=>{const v=f.extras[e.id]||0;
+      return <div key={e.id} data-extra={e.id} className="flex min-h-[48px] items-center justify-between gap-3 py-1">
+        <div className="min-w-0"><div className="text-[14px] leading-snug">{tt(e.name)}</div>{e.chair&&<div className="text-[12px] leading-snug text-muted">{e.price?`${eur(e.price)} · `:''}{tt(e.hint)}</div>}</div>
+        <Stepper id={'f-ex-'+e.id} label={tt(e.name).toLowerCase()} value={v} max={e.chair?Math.min(e.max,v+Math.max(0,chairsLeft)):e.max} onChange={n=>set('extras',{...f.extras,[e.id]:n})}/>
+      </div>};
+    const pill=on=>`min-h-[40px] rounded-full px-4 font-semibold ${on?'bg-deep text-white':'border border-line bg-surface'}`;
+    return <div className="lista lg:grid lg:grid-cols-3 lg:items-start lg:gap-3 lg:!bg-transparent lg:[&>*]:!border-0 lg:[&>*]:rounded-xl lg:[&>*]:bg-surface">
+      <div className="min-w-0">{sw('f-sw-ninos',kidsOn,setKidsT,()=>set('extras',zeroOf(f.extras,kids)),'Viajo con niños','Sillitas y elevadores',<I.Baby/>)}
+      {kidsOn&&<div id="f-bloque-ninos" className="px-3.5 pb-2">
+        {!errors.chairs&&chairsLeft<=0&&chairs<=f.pax-1
+          ?<div id="f-sillas-regla" aria-live="polite" className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1"><span className="text-[14px] font-semibold">{tt('Sois {n}. ¿Viaja alguien más?').replace('{n}',f.pax)}</span>
+            <button type="button" id="f-anadir-persona" disabled={f.pax>=40} onClick={()=>set('pax',f.pax+1)} className="inline-flex min-h-[40px] items-center gap-1.5 text-[14px] font-bold text-brandink underline underline-offset-2 disabled:opacity-40"><I.Plus size={16}/>{tt('Añadir persona')}</button></div>
+          :<p id="f-sillas-regla" data-err={errors.chairs?1:0} aria-live="polite" className={`text-[13px] ${errors.chairs?'font-semibold text-bad':'text-muted'}`}>{errors.chairs||(chairs>f.pax-1&&chairs>0?tx.errChairs(f.pax):tx.chairsMax(f.pax-1))}</p>}
+        {kids.map(row)}</div>}</div>
+      <div className="min-w-0">{sw('f-sw-mascota',petOn,setPetT,()=>setF(p=>({...p,extras:zeroOf(p.extras,pets),petCarrier:null})),'Viajo con mascota','',<I.Paw/>)}
+      {petOn&&<div id="f-bloque-mascota" className="px-3.5 pb-2">{pets.map(row)}
+        {f.extras.mascota>0&&<div className="flex flex-wrap items-center gap-2 py-1 text-[14px]"><span className="font-semibold">{tt('¿Va en transportín?')}</span>
+          {[true,false].map(v=><button type="button" key={String(v)} aria-pressed={f.petCarrier===v} onClick={()=>set('petCarrier',f.petCarrier===v?null:v)} className={pill(f.petCarrier===v)}>{v?tx.yes:tx.no}</button>)}</div>}</div>}</div>
+      <div className="min-w-0">{sw('f-sw-movilidad',mobOn,setMobT,()=>setF(p=>({...p,extras:zeroOf(p.extras,mob),help:false,wheelFoldable:true})),'Movilidad reducida','Ayuda al subir y bajar',<WheelIco/>)}
+      {mobOn&&<div id="f-bloque-movilidad" className="px-3.5 pb-2">{mob.map(row)}
+        {f.extras.ruedas>0&&<div className="flex flex-wrap items-center gap-2 py-1 text-[14px]"><span className="font-semibold">{tt('¿La silla de ruedas es plegable?')}</span>
+          {[true,false].map(v=><button type="button" key={String(v)} onClick={()=>set('wheelFoldable',v)} className={pill(f.wheelFoldable===v)}>{v?tx.yes:tx.no}</button>)}
+          {!f.wheelFoldable&&<span className="w-full text-warn">{tt('Buscaremos un taxi con rampa y te confirmaremos la disponibilidad.')}</span>}</div>}
+        <button type="button" role="checkbox" id="f-ayuda-subir" aria-checked={!!f.help} onClick={()=>set('help',!f.help)} className="flex min-h-[48px] w-full items-center gap-3 text-left">
+          <span aria-hidden="true" className={`grid h-6 w-6 shrink-0 place-items-center rounded-md border ${f.help?'border-brandstrong bg-brandstrong text-white':'border-line bg-surface'}`}>{f.help&&<I.Check size={16}/>}</span>
+          <span className="text-[14px] font-semibold leading-snug">{tt('Necesito ayuda para subir y bajar')}</span></button></div>}</div>
+    </div>})();
+
+  const resumen = desk&&<aside className="sticky min-w-0" style={{top:'calc(var(--mb) + 16px)'}} aria-label={tt('Resumen de la reserva')}>
+    <div className="rounded-xl bg-surface p-4">
+      <h2 className="text-[18px] font-bold">Tu reserva</h2>
+      {tripLegs&&<div className="mt-1 [&>div]:!bg-transparent [&>div]:!p-0 [&_.tss-leg]:!px-1 [&_.tss-leg]:!pt-4">{tripDraw('f-resumen-lateral',false)}</div>}
+      <dl className="mt-2 text-[14px] [&>div]:border-t [&>div]:border-[color:var(--sep)]">
+        {[[tt('Trayecto'),routeLabel||'—'],
+          [tt('Recogida'),f.date&&f.time?`${dayLabel(f.date)} ${tt('a las')} ${f.time}`:'—'],
+          ...(f.roundTrip?[[tx.back,f.retDate&&f.retTime?`${dayLabel(f.retDate)} ${tt('a las')} ${f.retTime}`:'—']]:[]),
+          ['Personas',`${f.pax}${q&&!consult?' · '+q.cars.map(vehLabelT).join(' + '):''}`],
+          ...(mstep>=2?[[tt('Equipaje'),lugOk?lugText:'—'],
+            ...(()=>{const L=exList({extras:Object.fromEntries(Object.entries(f.extras).filter(([k])=>k!=='otro'&&k!=='carrito')),petCarrier:f.petCarrier,wheelFoldable:f.wheelFoldable,help:f.help},LANG).map(x=>x.txt); return L.length?[[tt('Extras'),L.join(', ')]]:[]})()]:[]),
+          ...(q&&!consult&&plan==='deposit'&&mstep===3?[[tx.payCar,money(pay.car)]]:[]),
+        ].map(([k,v])=><div key={k} className="flex justify-between gap-3 py-2"><dt className="text-muted">{k}</dt><dd className="min-w-0 text-right font-semibold tnum">{v}</dd></div>)}
+      </dl>
+      <div className="mt-1 border-t pt-3" style={{borderColor:'var(--sep)'}}>
+        {noTariff?<div className="text-[18px] font-extrabold">{tx.byEmail}</div>:q?<>
+          <div className="flex items-baseline justify-between gap-3"><span className="text-[14px] text-muted">{mstep===3&&!consult?'Pagas ahora':tx.total}</span><span id="f-lateral-precio" className="text-[30px] font-extrabold leading-none tnum">{consult?tx.consultShort:mstep===3?money(pay.online):eur(q.total)}</span></div>
+          {!consult&&mstep<3&&<div id="f-lateral-online" className="mt-1 text-right text-[13px] font-semibold">{money(full.online)} pagando online</div>}</>
+          :<p className="text-[14px] text-muted">{tt('Elige el viaje para ver el precio')}</p>}
+        <div className="mt-3 grid gap-2">
+          {mstep===3&&termsBox}
+          {nextButton('w-full')}
+          {mstep===3&&mailLink}
+        </div>
       </div>
     </div>
-    {qt&&qt.missing&&<div id="f-enlace-aviso" className={mstep===1?'':'max-lg:hidden'}><Notice tone="warn" title={tx.qMissing}/></div>}
-    {open&&!open.expired&&<div id="f-enlace-aviso" className={mstep===1?'':'max-lg:hidden'}><Notice tone="ok" icon={<I.CheckC/>} title={tx.qValid(open.data.ids[0],fmtWhen(open.expiresAt))}/></div>}
-    {open&&open.expired&&<div id="f-enlace-aviso" className={mstep===1?'':'max-lg:hidden'}><Notice tone="warn" title={tx.qExpiredT(fmtWhen(open.expiresAt))}>{f.date&&f.time&&new Date(f.date+'T'+f.time)<new Date()?tx.qExpiredDate:q&&!consult?(q.total===open.data.total?tx.qExpiredSame(money(q.total)):tx.qExpiredDiff(money(open.data.total),money(q.total))):null}</Notice></div>}
+  </aside>;
+
+  return <form onSubmit={submit} noValidate className="mx-auto grid max-w-2xl gap-5 lg:max-w-none lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
+    <div className="grid min-w-0 content-start gap-7">
+    <div id="f-progreso" className="sticky z-20 -mx-4 -mb-3 bg-bg px-4 py-2 lg:static lg:mx-0 lg:px-0" style={{top:'var(--mb)'}}>
+      <div className="flex items-center gap-2">
+        {mstep>1&&<button type="button" id="f-atras" onClick={()=>goStep(mstep-1)} aria-label={tt('Volver al paso anterior')} className="-ml-1 grid h-10 w-10 shrink-0 place-items-center rounded-full text-ink hover:bg-sunken"><I.Back size={18}/></button>}
+        <div role="progressbar" aria-valuemin={1} aria-valuemax={3} aria-valuenow={mstep} aria-label={tt('Paso {n} de 3').replace('{n}',mstep)} className="grid flex-1 grid-cols-3 gap-1.5">{[1,2,3].map(n=><span key={n} data-tramo={n<=mstep?'on':'off'} className={`h-1.5 rounded-full ${n<=mstep?'bg-brandstrong':'bg-line'}`}/>)}</div>
+      </div>
+    </div>
+    {qt&&qt.missing&&<div id="f-enlace-aviso" className={mstep===1?'':'hidden'}><Notice tone="warn" title={tx.qMissing}/></div>}
+    {open&&!open.expired&&<div id="f-enlace-aviso" className={mstep===1?'':'hidden'}><Notice tone="ok" icon={<I.CheckC/>} title={tx.qValid(open.data.ids[0],fmtWhen(open.expiresAt))}/></div>}
+    {open&&open.expired&&<div id="f-enlace-aviso" className={mstep===1?'':'hidden'}><Notice tone="warn" title={tx.qExpiredT(fmtWhen(open.expiresAt))}>{f.date&&f.time&&new Date(f.date+'T'+f.time)<new Date()?tx.qExpiredDate:q&&!consult?(q.total===open.data.total?tx.qExpiredSame(money(q.total)):tx.qExpiredDiff(money(open.data.total),money(q.total))):null}</Notice></div>}
     {errCount>0&&<div role="alert"><Notice tone="bad" title={errCount===1?tt('Revisa el campo marcado'):tt('Revisa los {n} campos marcados').replace('{n}',errCount)}>{tt('Faltan datos para completar la reserva.')}</Notice></div>}
 
-    <div data-step="1" className={mstep===1?'contents':'hidden lg:contents'}>
-    <Section title={trip.kind==='fixed'?tx.yourTrip:tt('1. ¿A dónde vas?')} icon={I.Route} hideTitle={trip.kind==='fixed'}>
-      <div className="mb-4 grid grid-cols-2 gap-1 rounded-full bg-sunken p-1 max-[419px]:grid-cols-[2fr_3fr]" role="group" aria-label={tx.tripType}>
-        {[[false,tx.oneWay],[true,tx.round]].map(([v,l])=><button type="button" key={String(v)} id={v?'f-ida-vuelta':'f-solo-ida'} aria-pressed={f.roundTrip===v} onClick={()=>set('roundTrip',v)}
-          className={`flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2 text-[15px] font-semibold leading-tight sm:gap-2 sm:px-3 ${f.roundTrip===v?'bg-deep text-white':'text-ink hover:bg-surface'}`}><span className="max-sm:hidden">{v?<I.Repeat size={16}/>:<I.ArrowR size={16}/>}</span>{l}{v&&settings.discountsOn&&settings.discountRound>0&&<span id="f-etiqueta-descuento" className={`whitespace-nowrap rounded-full px-1.5 py-0.5 text-[13px] max-[419px]:px-1 max-[419px]:text-[11px] font-bold leading-none tnum ${f.roundTrip?'bg-white/20 text-white':'bg-surface text-ink'}`}>{tt('Hasta −{p} %').replace('{p}',settings.discountRound)}</span>}</button>)}
-      </div>
-      {f.roundTrip&&q&&!consult&&full.discount>0&&<p className="-mt-2 mb-4 text-[15px] font-semibold text-ink" id="f-mas-barato" role="status">{tt('Ahorras {e} pagando ahora con tarjeta o Bizum').replace('{e}',money(full.discount))}</p>}
-      {trip.kind==='general'&&<div data-err={errors.route?1:0}>
-        <h3 id="f-titulo-traslados" className="mb-2 text-[15px] font-bold text-ink">{arrive?tt('Traslados en taxi a Santa Susanna'):tt('Traslados en taxi desde Santa Susanna')}</h3>
+    <div data-step="1" className={mstep===1?'contents':'hidden'}>
+    <div className="grid grid-cols-2 gap-1 rounded-full bg-sunken p-1 max-[419px]:grid-cols-[2fr_3fr]" role="group" aria-label={tx.tripType}>
+      {[[false,tx.oneWay],[true,tx.round]].map(([v,l])=><button type="button" key={String(v)} id={v?'f-ida-vuelta':'f-solo-ida'} aria-pressed={f.roundTrip===v} onClick={()=>set('roundTrip',v)}
+        className={`flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2 text-[15px] font-semibold leading-tight sm:gap-2 sm:px-3 ${f.roundTrip===v?'bg-deep text-white':'text-ink hover:bg-surface'}`}>{l}{v&&settings.discountsOn&&settings.discountRound>0&&<span id="f-etiqueta-descuento" className={`whitespace-nowrap rounded-full px-1.5 py-0.5 text-[13px] max-[419px]:px-1 max-[419px]:text-[11px] font-bold leading-none tnum ${f.roundTrip?'bg-white/20 text-white':'bg-surface text-ink'}`}>{tt('Hasta −{p} %').replace('{p}',settings.discountRound)}</span>}</button>)}
+    </div>
+    {trip.kind==='general'&&<Section title="¿Adónde vas?" icon={I.Pin}>
+      <div data-err={errors.route?1:0}>
         <div className="mb-3 grid grid-cols-2 gap-1 rounded-full bg-sunken p-1" role="group" aria-label={tt('Sentido del viaje')}>
           {[[false,tt('Salgo de Santa Susanna')],[true,tt('Llego a Santa Susanna')]].map(([v,l])=><button type="button" key={l} aria-pressed={arrive===v} onClick={()=>setArrive(v)}
-            className={`min-h-[44px] rounded-full px-3 text-[15px] font-semibold leading-tight ${arrive===v?'bg-deep text-white':'text-ink hover:bg-surface'}`}>{l}</button>)}
+            className={`min-h-[44px] rounded-full px-3 text-[14px] font-semibold leading-tight ${arrive===v?'bg-deep text-white':'text-ink hover:bg-surface'}`}>{l}</button>)}
         </div>
-        <div className="grid grid-cols-2 gap-2">{quick.map(n=>{const t=settings.tarifas.find(x=>x.name===n);if(!t)return null;const dur=(t.info.split('·')[1]||'').trim();
-          return <button type="button" key={n} data-trayecto={t.id} onClick={()=>pickQuick(t)} className="flex min-w-0 flex-col rounded-xl border border-line p-3 text-left transition hover:border-brand">
-            <span className="block text-[13px] font-semibold text-muted">{arrive?tt('→ Santa Susanna desde').replace('→ ','→\u00A0'):'Santa Susanna\u00A0→'}</span><span className="block text-[15px] font-semibold leading-snug">{niceName(n)}</span>
-            <span className="mt-auto block pt-1"><span className="block text-[13px] text-muted">{tt('desde')} <b className="text-[15px] text-ink tnum">{eur(t.day)}</b></span>{dur&&<span className="block text-[13px] text-muted">{dur}</span>}</span></button>})}
-          <button type="button" id="f-otro" onClick={()=>setTrip({kind:'other'})} className="col-span-2 flex min-h-[56px] items-center gap-3 rounded-xl border border-dashed border-line p-3 text-left transition hover:border-brand">
-            <span className="text-muted"><I.Pin/></span><span className="min-w-0 flex-1"><span className="block text-[15px] font-semibold">{tx.other}</span><span className="block text-[13px] text-muted">{tx.otherHint}</span></span><I.Chev className="shrink-0 text-muted"/></button>
+        <div className="lista overflow-hidden">{quick.map(n=>{const t=settings.tarifas.find(x=>x.name===n);if(!t)return null; const dur=(t.info.split('·')[1]||'').trim(), Ic=DEST_ICON[trKind(n)]||I.Pin, top=n==='Aeropuerto Barcelona-El Prat';
+          return <button type="button" key={n} data-trayecto={t.id} onClick={()=>pickQuick(t)} className="flex min-h-[64px] w-full items-center gap-3 px-3.5 py-2.5 text-left hover:bg-sunken">
+            <span className="shrink-0 text-muted"><Ic/></span>
+            <span className="min-w-0 flex-1"><span className="flex flex-wrap items-center gap-x-2 text-[15px] font-semibold leading-snug">{niceName(n)}{top&&<span className="rounded-full bg-[#FFF6C7] px-2 py-0.5 text-[11px] font-bold text-[#6B5600]">Más pedido</span>}</span><span className="block text-[13px] text-muted">{top?'T1 y T2 · ':''}{dur}</span></span>
+            <span className="shrink-0 text-right leading-tight"><span className="block text-[12px] text-muted">{tt('desde')}</span><b className="text-[16px] tnum">{eur(t.day)}</b></span></button>})}
         </div>
+        <button type="button" id="f-otro" onClick={()=>setTrip({kind:'other'})} className="mt-3 flex min-h-[64px] w-full items-center gap-3 rounded-xl border-l-4 border-l-[#F3C800] bg-surface px-3.5 py-2 text-left">
+          <span className="min-w-0 flex-1"><span className="block text-[15px] font-semibold">¿Vas a otro sitio?</span><span className="block text-[13px] text-muted">Dinos de dónde a dónde y te damos precio</span></span><I.Chev className="shrink-0 text-muted"/></button>
         {(errors.route||hint('#f-solo-ida'))&&<p className="mt-2 text-[13px] font-semibold text-bad" role="alert">{errors.route||hint('#f-solo-ida')}</p>}
-      </div>}
-      {trip.kind==='fixed'&&dest&&q&&<>
-        <TripDraw srLabel={dir==='in'?tx.arrival:tx.departure}
-          legs={(()=>{const inn=dir==='in', pl=niceName(dest.label), sn=ss?placeName(ss.label):'Santa Susanna', rn=retSs?placeName(retSs.label):'Santa Susanna'; return mkLegs(dest.key,trKind(dest.label),inn,inn?pl:sn,inn?sn:pl,f.roundTrip,inn?rn:pl,inn?pl:rn)})()}
-          veh={vehKind(q.cars[0])} cars={q.cars.length} dur={(q.tariff.info.split('·')[1]||'').trim()}
-          info={consult?tx.consultShort:`${tx[q.out.kind]}${f.roundTrip?` · ${tx.round.toLowerCase()}`:''}`}
-          price={consult?<div className="text-[15px] font-bold text-ink">{tx.consultShort}</div>:<div className="max-lg:text-[18px] text-[24px] font-extrabold leading-none text-ink tnum">{eur(q.total)}</div>}
-          sub={greenLine}/>
-        <div className="mt-3" data-err={errors.route?1:0}>
-          <Field label={dir==='in'?tx.drop:tx.pickup} htmlFor="f-lugar" error={errors.route||hint('#f-lugar')}><Combo id="f-lugar" value={f.ss} onChange={v=>set('ss',v)} options={ssOpts} placeholder={tx.place} icon={I.Pin}/></Field>
-        </div>
-      </>}
-      {other&&<div data-err={errors.route?1:0}>
+      </div>
+    </Section>}
+    {other&&<Section title="¿Adónde vas?" icon={I.Pin}>
+      <div data-err={errors.route?1:0}>
         <datalist id="f-lugares">{[...ssOpts,...destOpts].map(o=><option key={o.key} value={placeName(o.label)}/>)}</datalist>
-        <div className="grid gap-3">
+        <div className="grid gap-3 lg:grid-cols-2">
           <Field label={tx.from} htmlFor="f-otro-desde" error={hint('#f-otro-desde')}><input id="f-otro-desde" list="f-lugares" autoComplete="off" autoCapitalize="words" autoCorrect="off" enterKeyHint="next" value={f.oFrom} onChange={e=>set('oFrom',e.target.value)} placeholder={tx.freePh} className={inputCls}/></Field>
           <Field label={tx.to} htmlFor="f-otro-hasta" error={errors.route}><input id="f-otro-hasta" list="f-lugares" autoComplete="off" autoCapitalize="words" autoCorrect="off" enterKeyHint="next" value={f.oTo} onChange={e=>set('oTo',e.target.value)} placeholder={tx.freePh} className={inputCls}/></Field>
         </div>
         <div aria-live="polite">
-          {q&&(()=>{const ma=matchPlace(f.oFrom), mb=matchPlace(f.oTo), kd=m=>m.type==='ss'?'hotel':placeKind(m.label); return <div className="mt-4"><TripDraw srLabel={routeLabel} legs={otherLegs(ma,mb,f.roundTrip)} veh={vehKind(q.cars[0])} cars={q.cars.length} dur={(q.tariff.info.split('·')[1]||'').trim()}
-            info={consult?tx.consultShort:`${tx[q.out.kind]}${f.roundTrip?` · ${tx.round.toLowerCase()}`:''}`}
-            price={consult?<div className="text-[15px] font-bold text-ink">{tx.consultShort}</div>:<div className="max-lg:text-[18px] text-[24px] font-extrabold leading-none text-ink tnum">{eur(q.total)}</div>} sub={greenLine}/></div>})()}
-          {ask&&f.oFrom.trim()&&f.oTo.trim()&&<div className="mt-4"><TripDraw srLabel={routeLabel} legs={mkLegs('ask','l',true,f.oFrom.trim(),f.oTo.trim(),f.roundTrip,f.oTo.trim(),f.oFrom.trim())} veh="taxi"/></div>}
-          {ask&&<div className="mt-4 flex items-start gap-3 rounded-xl bg-sunken p-3.5" id="f-por-correo">
+          {tripLegs&&<div className="mt-3">{tripDraw('f-resumen-viaje',true)}</div>}
+          {ask&&<div className="mt-3 flex items-start gap-3 rounded-xl bg-surface p-3.5" id="f-por-correo">
             <span className="mt-0.5 text-muted"><I.Mail/></span>
-            <div className="min-w-0 text-[15px]"><b className="block text-[15px] text-ink">{tx.byEmail}</b><span className="text-ink">{tx.byEmailSub}</span></div>
-          </div>}
+            <div className="min-w-0 text-[15px]"><b className="block text-[15px] text-ink">{tx.byEmail}</b><span className="text-ink">{tx.byEmailSub}</span></div></div>}
         </div>
-      </div>}
-      <div className="mt-3 border-t border-line pt-3" id="f-personas" data-err={errors.pax?1:0}>
-        <div className="flex items-center justify-between gap-3">
-          <div><div className="font-semibold">{tx.people}</div><div className="text-[13px] text-muted">{tx.peopleSub}</div></div>
-          <Stepper id="f-pax" label={tt('personas')} value={f.pax} min={1} max={40} onChange={v=>set('pax',v)}/>
+        <button type="button" id="f-cambiar" onClick={changeTrip} className="min-h-[44px] px-1 text-[14px] font-semibold text-muted underline underline-offset-2 hover:text-ink">{tx.change}</button>
+      </div>
+    </Section>}
+    {trip.kind==='fixed'&&dest&&q&&<div>
+      {tripDraw('f-resumen-viaje',true)}
+      {!pinned&&<button type="button" id="f-cambiar" onClick={changeTrip} className="min-h-[44px] px-1 text-[14px] font-semibold text-muted underline underline-offset-2 hover:text-ink">{tx.change}</button>}
+    </div>}
+    {flightBox}
+    {trip.kind==='fixed'&&<Section title={dir==='in'?'¿Dónde te dejamos?':'¿Dónde te recogemos?'} icon={I.Hotel}>
+      <div data-err={errors.route?1:0}>
+        <Field label={<span className="sr-only">{dir==='in'?tx.drop:tx.pickup}</span>} htmlFor="f-lugar" error={errors.route||hint('#f-lugar')}><Combo id="f-lugar" value={f.ss} onChange={v=>set('ss',v)} options={ssOpts} placeholder={tx.place} icon={I.Pin}/></Field>
+      </div>
+    </Section>}
+
+    <Section title="¿Cuántos sois?" icon={I.Users}>
+      <div id="f-personas" data-err={errors.pax?1:0}>
+        <div className="lista">
+          <div className="flex min-h-[56px] items-center justify-between gap-3 px-3.5 py-1">
+            <div><div className="font-semibold">{tx.people}</div><div className="text-[13px] text-muted">{tx.peopleSub}</div></div>
+            <Stepper id="f-pax" label={tt('personas')} value={f.pax} min={1} max={40} onChange={v=>set('pax',v)}/>
+          </div>
+          {(!q||q.cars.length===1||consult)&&<div role="radiogroup" aria-label={tx.vehicle}>{(q?q.options:vehs).map((v,i)=>{
+              const small=v.max<seats, noPrice=q&&v.price===null, off=small||noPrice||consult;
+              const on=!off&&(q?q.cars.length===1&&q.cars[0].id===v.id:(f.veh===v.id||(!vehs.some(x=>x.id===f.veh&&x.max>=seats)&&v.id===(vehs.find(x=>x.max>=seats)||{}).id)));
+              const diff = q&&!off ? Math.round((v.price-basePrice)*100)/100 : 0;
+              return <label key={v.id} data-vehiculo={vehLabel(v)} style={i?{borderTop:'1px solid var(--sep)'}:undefined} className={`flex min-h-[48px] items-center gap-3 px-3.5 py-1 focus-within:ring-2 focus-within:ring-brand ${off?'text-muted':'cursor-pointer'}`}>
+                <input type="radio" name="f-vehiculo" value={v.id} checked={on} disabled={off} onChange={()=>set('veh',v.id)} className="h-5 w-5 shrink-0 accent-[var(--brand-strong)]"/>
+                <span className="min-w-0 flex-1 text-[15px]"><b>{tt(v.name)}</b> · {v.min}-{v.max}</span>
+                <span className="shrink-0 text-[14px] tnum">{small?tx.tooSmall:!q?'':noPrice||consult?tx.consultShort:diff===0?'incluido':(diff>0?'+':'−')+eur(Math.abs(diff))}</span>
+              </label>})}</div>}
         </div>
-        {(!q||q.cars.length===1||consult)&&<fieldset className="mt-3 min-w-0">
-          <legend className="mb-1.5 text-[15px] font-semibold text-ink">{tx.vehicle}</legend>
-          <div className="grid gap-2">{(q?q.options:vehs).map(v=>{
-            const small=v.max<seats, noPrice=q&&v.price===null, off=small||noPrice||consult;
-            const on=!off&&(q?q.cars.length===1&&q.cars[0].id===v.id:(f.veh===v.id||(!vehs.some(x=>x.id===f.veh&&x.max>=seats)&&v.id===(vehs.find(x=>x.max>=seats)||{}).id)));
-            return <label key={v.id} data-vehiculo={vehLabel(v)} className={`flex min-h-[48px] items-center gap-2 rounded-xl border px-2.5 py-1 focus-within:ring-2 focus-within:ring-brand sm:gap-2.5 sm:px-3 ${on?'border-brand bg-brandsoft':off?'border-line bg-sunken':'cursor-pointer border-line hover:border-brand'}`}>
-              <input type="radio" name="f-vehiculo" value={v.id} checked={on} disabled={off} onChange={()=>set('veh',v.id)} className="h-5 w-5 shrink-0 accent-[var(--brand-strong)] max-sm:sr-only"/>
-              <span className="flex w-10 shrink-0 items-center justify-center"><VehIcon kind={vehKind(v)} className={on?'text-brandstrong':'text-muted'}/></span>
-              <span className={`flex min-w-0 flex-1 flex-nowrap items-baseline justify-between gap-x-2 text-[15px] ${off?'text-muted':''}`}><span className="min-w-0"><b>{tt(v.name)}</b><span className="text-[13px]"> · {tx.range(v.min,v.max)}</span></span><b className="tnum">{small?tx.tooSmall:!q?'':noPrice||consult?tx.consultShort:eur(v.price)}</b></span>
-            </label>})}</div>
-          {!q&&<p className="mt-2 text-[13px] text-muted">{noTariff?tx.byEmail:tx.pickTrip}</p>}
-        </fieldset>}
-        {q&&!consult&&q.cars.length>1&&<div className="mt-3 rounded-xl bg-sunken p-3.5 text-[15px]" id="f-coches">
+        {!q&&<p className="mt-2 text-[13px] text-muted">{noTariff?tx.byEmail:tx.pickTrip}</p>}
+        {q&&!consult&&q.cars.length>1&&<div className="mt-3 rounded-xl bg-surface p-3.5 text-[15px]" id="f-coches">
           <b className="block">{tx.multiTitle(seats,q.cars.length)}</b>
-          <ul className="mt-2 grid gap-1">{q.cars.map((v,i)=><li key={i} data-coche className="flex justify-between gap-3"><span>{tx.car} {i+1} · {tt(v.name)} ({tx.range(v.min,v.max)})</span><span className="shrink-0 text-right font-semibold tnum">{eur(q.out.per[i])}{q.ret&&<> + {eur(q.ret.per[i])}</>}</span></li>)}</ul>
-          <div className="mt-2 flex justify-between gap-3 border-t border-line pt-2 font-bold"><span>{tx.total}{q.ret?` · ${tx.out.toLowerCase()} + ${tx.back.toLowerCase()}`:''}</span><span className="tnum">{eur(q.out.price+(q.ret?q.ret.price:0))}</span></div>
+          <ul className="mt-2 grid gap-1">{q.cars.map((v,i)=><li key={i} data-coche>{tx.car} {i+1} · {tt(v.name)} ({tx.range(v.min,v.max)})</li>)}</ul>
         </div>}
         {consult&&<div className="mt-3 rounded-xl bg-badsoft p-3.5 text-[15px] text-bad" id="f-consultar"><b>{tx.consultTitle(seats)}</b> {tx.consultSub}
           <span className="mt-2 flex flex-wrap gap-2">
             <a href={waVan} target="_blank" rel="noopener" className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-brandstrong px-4 text-[15px] font-semibold text-white"><I.Msg size={16}/>{tx.waBtn}</a>
             <a href="tel:+34937678571" className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-line bg-surface px-4 text-[15px] font-semibold text-ink"><I.Phone size={16}/>{tx.call}</a></span>
         </div>}
-        {stopP&&stopN>0&&<div className="mt-3 rounded-xl bg-sunken p-3">
-            <div className="flex items-center justify-between gap-3"><div className="min-w-0"><div className="font-semibold">{tx.stopName}</div><div className="text-[13px] text-muted">{tx.stopHint(eur(stopP.price))}</div></div>
-              <Stepper id="f-ex-parada" label={tx.stopName.toLowerCase()} value={stopN} max={stopP.max} onChange={x=>set('extras',{...f.extras,parada:x})}/></div>
-            <div className="mt-3"><Field label={tx.stopWhere} htmlFor="f-parada"><input id="f-parada" autoCapitalize="words" autoComplete="off" enterKeyHint="next" value={f.stopWhere} onChange={e=>set('stopWhere',e.target.value)} placeholder={tx.freePh} className={inputCls}/></Field></div>
-          </div>}
-      </div>
-      <div className="flex flex-wrap items-center justify-between gap-x-3">
-        {stopP&&stopN===0?<button type="button" id="f-anadir-parada" onClick={()=>set('extras',{...f.extras,parada:1})} className="inline-flex min-h-[44px] items-center gap-2 text-[15px] font-semibold text-ink underline underline-offset-2"><I.Plus size={16}/>{tx.stopAdd} · {eur(stopP.price)}</button>:<span/>}
-        {trip.kind!=='general'&&<button type="button" id="f-cambiar" onClick={changeTrip} className="min-h-[44px] px-1 text-[13px] font-semibold text-muted underline underline-offset-2 hover:text-ink">{tx.change}</button>}
+        {stopP&&stopN>0&&<div className="mt-3 rounded-xl bg-surface p-3.5">
+          <div className="flex items-center justify-between gap-3"><div className="min-w-0"><div className="font-semibold">{tx.stopName}</div><div className="text-[13px] text-muted">{tx.stopHint(eur(stopP.price))}</div></div>
+            <Stepper id="f-ex-parada" label={tx.stopName.toLowerCase()} value={stopN} max={stopP.max} onChange={x=>set('extras',{...f.extras,parada:x})}/></div>
+          <div className="mt-3"><Field label={tx.stopWhere} htmlFor="f-parada"><input id="f-parada" autoCapitalize="words" autoComplete="off" enterKeyHint="next" value={f.stopWhere} onChange={e=>set('stopWhere',e.target.value)} placeholder={tx.freePh} className={inputCls}/></Field></div>
+        </div>}
+        {stopP&&stopN===0&&<button type="button" id="f-anadir-parada" onClick={()=>set('extras',{...f.extras,parada:1})} className="inline-flex min-h-[44px] items-center gap-2 text-[14px] font-semibold text-brandink underline underline-offset-2"><I.Plus size={16}/>{tx.stopAdd} · {eur(stopP.price)}</button>}
       </div>
     </Section>
 
-    <Section title={tt('2. ¿Cuándo te recogemos?')} icon={I.Cal}>
+    <Section title="¿Cuándo te recogemos?" icon={I.Cal}>
       <div className="grid grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] gap-3">
         <Field label={tt('Día')} htmlFor="f-dia" error={errors.date||hint('#f-dia')}><input id="f-dia" type="date" min={TODAY} value={f.date} onChange={e=>set('date',e.target.value)} className={inputCls+' !px-3'} data-err={errors.date?1:0}/></Field>
         <Field label={tt('Hora de recogida')} htmlFor="f-hora" error={errors.time||hint('#f-hora')}>
           <input id="f-hora" type="time" value={f.time} onChange={e=>set('time',e.target.value)} className={inputCls+' !px-3'} data-err={errors.time?1:0}/></Field>
       </div>
       {f.time&&<p className="mt-2 text-[13px] text-muted">{isHoliday(f.date,settings)?tt('Tarifa de fin de semana y festivos'):isNight(f.time,settings,f.date)?tt('Tarifa de noche (de {a} a {b})').replace('{a}',settings.nightFrom).replace('{b}',settings.nightTo):tt('Tarifa de día')}</p>}
-      {flightOnOut&&<div className="mt-3"><Field label={tx.flight+' ('+tt('opcional')+')'} htmlFor="f-vuelo" hint={noTariff?'':tx.flightIn}><input id="f-vuelo" name="flight" autoCapitalize="characters" autoComplete="off" autoCorrect="off" spellCheck={false} enterKeyHint="next" value={f.flight} onChange={e=>set('flight',e.target.value.toUpperCase())} placeholder="VY 1234" className={inputCls}/></Field></div>}
-      {f.roundTrip&&trip.kind!=='general'&&<div className="mt-4 rounded-xl bg-sunken p-3.5" role="group" aria-labelledby="f-vuelta-t">
+      {f.roundTrip&&trip.kind!=='general'&&<div className="mt-4 rounded-xl bg-surface p-3.5" role="group" aria-labelledby="f-vuelta-t">
         <h3 id="f-vuelta-t" className="flex items-center gap-2 font-semibold"><I.Repeat/>{tx.retTitle}</h3>
         {(dest||ask)&&<p className="mt-1 text-[13px] text-muted">{dest?tripName({dir:retDir,ss:retSs?retSs.label:'Santa Susanna',dest:dest.label}):`${f.oTo.trim()} → ${retPlace.trim()}`}</p>}
         <div className="mt-3" data-err={errors.retPlace?1:0}>
@@ -1192,160 +1308,57 @@ function BookingForm({settings:liveSettings,onCreate,bookings,onStage}){
     </Section>
     </div>
 
-    <div data-step="2" className={mstep===2?'contents':'hidden lg:contents'}>
-    <div className="grid items-stretch gap-9 lg:gap-4 xl:grid-cols-2">
-    <Section title={tx.lugTitle} icon={I.Lug}>
-      <div data-err={errors.lug?1:0} id="f-equipaje">
-      <button type="button" id="f-sin-equipaje" aria-pressed={f.noLug} onClick={()=>{const on=!f.noLug;set('noLug',on);if(on){set('luggage',{h:0,s:0,m:0,l:0});const n={...f.extras};delete n.otro;set('extras',n);set('otroTxt','')}}}
-        className={`flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border px-3 text-[15px] font-semibold ${f.noLug?'border-brand bg-brandsoft text-ink':errors.lug?'border-bad':'border-line hover:border-brand'}`}>{f.noLug&&<I.Check/>}{tx.noLug}</button>
-      {(errors.lug||hint('#f-sin-equipaje'))&&<p className="mt-2 text-[13px] font-semibold text-bad" role="alert">{errors.lug||hint('#f-sin-equipaje')}</p>}
-      <p className="mb-1 mt-3 text-[15px] text-muted">{tx.lugQ}</p>
-      {[{id:'h',label:tx.hand},...MALETAS.map(m=>({id:m.id,label:tt('Maleta '+m.name.toLowerCase()),dims:m.dims}))].map(m=><div key={m.id} className="flex min-h-[52px] items-center justify-between gap-3 border-b border-line py-1 last:border-b-0">
-        <div className="flex min-w-0 items-center gap-3"><span className="text-muted">{m.id==='h'?<I.Backpack/>:<I.Lug/>}</span><div className="min-w-0"><div className="font-semibold leading-snug">{m.label}</div>{m.dims&&<div className="text-[13px] leading-snug text-muted tnum">{m.dims}</div>}</div></div>
-        <Stepper id={'f-mal-'+m.id} label={m.label.toLowerCase()} value={f.luggage[m.id]} max={60} onChange={v=>{set('luggage',{...f.luggage,[m.id]:v});if(f.noLug)set('noLug',false)}}/>
-      </div>)}
-      {[OTRO].map(e=><div key={e.id} data-extra={e.id} className="flex min-h-[52px] items-center justify-between gap-3 border-b border-line py-1 last:border-b-0">
-        <div className="flex min-w-0 items-center gap-3"><span className="text-muted"><I.Package/></span><div className="min-w-0"><div className="font-semibold leading-snug">{tt(e.name)}</div><div className="text-[13px] leading-snug text-muted">{e.price?`${eur(e.price)} · `:''}{tt(e.hint)}</div></div></div>
-        <Stepper id={'f-ex-'+e.id} label={tt(e.name).toLowerCase()} value={f.extras[e.id]||0} max={e.max} onChange={v=>{set('extras',{...f.extras,[e.id]:v});if(f.noLug)set('noLug',false);if(e.id==='otro'&&!v)set('otroTxt','')}}/>
-      </div>)}
-      {f.extras.otro>0&&<div className="mt-2" data-err={errors.otro?1:0}><label htmlFor="f-otro-txt" className="mb-1 block text-[15px] font-semibold">{tt('¿Qué es?')}</label>
-        <input id="f-otro-txt" type="text" value={f.otroTxt} maxLength={80} autoComplete="off" enterKeyHint="done" onChange={e=>set('otroTxt',e.target.value)} className={`h-12 w-full rounded-xl border bg-surface px-3.5 ${errors.otro?'border-bad':'border-line'}`}/>
-        {(errors.otro||hint('#f-otro-txt'))&&<p className="mt-1 text-[13px] font-semibold text-bad" role="alert">{errors.otro||hint('#f-otro-txt')}</p>}</div>}
-      </div>
-    </Section>
-
-    <Section title={tt('4. ¿Necesitas algo más?')} icon={I.Extra}>
-      {(()=>{
-        const G=ids=>ids.map(id=>settings.extras.find(e=>e.id===id)).filter(Boolean);
-        const kids=G(['portabebes','sillita','elevador','carrito']), pets=G(['mascota']), mob=G(['ruedas']);
-        const qty=arr=>arr.reduce((a,e)=>a+(f.extras[e.id]||0),0);
-        const kidsOn=kidsT||qty(kids)>0, petOn=petT||qty(pets)>0, mobOn=mobT||qty(mob)>0||f.help;
-        const zeroOf=(ex,arr)=>{const n={...ex};arr.forEach(e=>{delete n[e.id]});return n};
-        const sw=(id,on,setOn,clear,title,sub,icon)=><button type="button" role="switch" id={id} aria-checked={on}
-          onClick={()=>{if(on){setOn(false);clear()}else setOn(true)}}
-          className={`flex min-h-[64px] w-full items-center gap-3 rounded-xl border px-3.5 py-2 text-left ${on?'border-brand bg-brandsoft':'border-line hover:border-brand'}`}>
-          <span aria-hidden="true" className="shrink-0 text-muted">{icon}</span>
-          <span className="min-w-0 flex-1"><span className="block text-[15px] font-semibold">{title}</span><span className="block text-[13px] leading-snug text-muted">{sub}</span></span>
-          <span aria-hidden="true" className={`relative h-7 w-12 shrink-0 rounded-full transition-colors ${on?'bg-brandstrong':'bg-[#7B8A81]'}`}><span className={`absolute top-0.5 h-6 w-6 rounded-full bg-white shadow transition-all ${on?'left-[22px]':'left-0.5'}`}/></span>
-        </button>;
-        const row=e=>{const v=f.extras[e.id]||0;
-          return <div key={e.id} data-extra={e.id} className="flex min-h-[52px] items-center justify-between gap-3 border-b border-line py-1 last:border-b-0">
-            <div className="min-w-0"><div className="text-[15px] font-semibold leading-snug">{tt(e.name)}</div>{(e.price>0||(e.id!=='ruedas'&&e.id!=='mascota'))&&<div className="text-[13px] leading-snug text-muted">{e.price?`${eur(e.price)} · `:''}{tt(e.id==='mascota'?'Sin coste':e.hint)}</div>}</div>
-            <Stepper id={'f-ex-'+e.id} label={tt(e.name).toLowerCase()} value={v} max={e.chair?Math.min(e.max,v+Math.max(0,chairsLeft)):e.max} onChange={n=>set('extras',{...f.extras,[e.id]:n})}/>
-          </div>};
-        const yn=(val,key)=>[true,false].map(v=><button type="button" key={String(v)} aria-pressed={val===v} onClick={()=>set(key,val===v&&key==='petCarrier'?null:v)} className={`min-h-[44px] rounded-full px-4 font-semibold ${val===v?'bg-deep text-white':'bg-surface border border-line'}`}>{v?tx.yes:tx.no}</button>);
-        return <div className="grid gap-2">
-          {sw('f-sw-ninos',kidsOn,setKidsT,()=>set('extras',zeroOf(f.extras,kids)),tt('Viajo con niños'),tt('Sillitas gratis para todas las edades'),<I.Baby/>)}
-          {kidsOn&&<div id="f-bloque-ninos" className="px-1">
-            {!errors.chairs&&chairsLeft<=0&&chairs<=f.pax-1
-              ?<div id="f-sillas-regla" aria-live="polite" className="mb-1 mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-xl bg-sunken px-3 py-1.5"><span className="text-[15px] font-semibold">{tt('Sois {n}. ¿Viaja alguien más?').replace('{n}',f.pax)}</span>
-                <button type="button" id="f-anadir-persona" disabled={f.pax>=40} onClick={()=>set('pax',f.pax+1)} className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-brand bg-surface px-4 text-[15px] font-bold text-ink hover:bg-brandsoft disabled:opacity-40"><I.Plus size={16}/>{tt('Añadir persona')}</button></div>
-              :<p id="f-sillas-regla" data-err={errors.chairs?1:0} aria-live="polite" className={`mb-1 mt-2 text-[13px] ${errors.chairs?'font-semibold text-bad':'text-muted'}`}>{errors.chairs||(chairs>f.pax-1&&chairs>0?tx.errChairs(f.pax):tx.chairsMax(f.pax-1))}</p>}
-            {kids.map(row)}</div>}
-          {sw('f-sw-mascota',petOn,setPetT,()=>setF(p=>({...p,extras:zeroOf(p.extras,pets),petCarrier:null})),tt('Viajo con mascota'),tt('Sin coste'),<I.Paw/>)}
-          {petOn&&<div id="f-bloque-mascota" className="px-1">{pets.map(row)}
-            {f.extras.mascota>0&&<div className="my-2 flex flex-wrap items-center gap-3 rounded-xl bg-sunken p-3.5 text-[15px]">
-              <span className="font-semibold">{tt('¿Va en transportín?')}</span>{yn(f.petCarrier,'petCarrier')}</div>}</div>}
-          {sw('f-sw-movilidad',mobOn,setMobT,()=>setF(p=>({...p,extras:zeroOf(p.extras,mob),help:false,wheelFoldable:true})),tt('Silla de ruedas o movilidad reducida'),tt('Silla de ruedas y ayuda al subir y bajar'),<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 13a5 5 0 0 0 8 6"/><path d="M9 11h4"/><path d="M9 8v6a1 1 0 0 0 1 1h5.256a1 1 0 0 1 .958.713l1.072 3.574a1 1 0 0 0 .958.713H19"/><circle cx="9" cy="4" r="1" fill="currentColor"/></svg>)}
-          {mobOn&&<div id="f-bloque-movilidad" className="px-1">{mob.map(row)}
-            {f.extras.ruedas>0&&<div className="my-2 flex flex-wrap items-center gap-3 rounded-xl bg-sunken p-3.5 text-[15px]">
-              <span className="font-semibold">{tt('¿La silla de ruedas es plegable?')}</span>
-              {[true,false].map(v=><button type="button" key={String(v)} onClick={()=>set('wheelFoldable',v)} className={`min-h-[44px] rounded-full px-4 font-semibold ${f.wheelFoldable===v?'bg-deep text-white':'bg-surface border border-line'}`}>{v?tx.yes:tx.no}</button>)}
-              {!f.wheelFoldable&&<span className="w-full text-warn">{tt('Buscaremos un taxi con rampa y te confirmaremos la disponibilidad.')}</span>}
-            </div>}
-            <button type="button" role="checkbox" id="f-ayuda-subir" aria-checked={!!f.help} onClick={()=>set('help',!f.help)} className="flex min-h-[52px] w-full items-center gap-3 py-1 text-left">
-              <span aria-hidden="true" className={`grid h-6 w-6 shrink-0 place-items-center rounded-md border ${f.help?'border-brandstrong bg-brandstrong text-white':'border-line bg-surface'}`}>{f.help&&<I.Check size={16}/>}</span>
-              <span className="text-[15px] font-semibold leading-snug">{tt('Necesito ayuda para subir y bajar')}</span></button></div>}
-        </div>})()}
-    </Section>
-    </div>
+    <div data-step="2" className={mstep===2?'contents':'hidden'}>
+    <Section title={tt('Equipaje')} icon={I.Lug}>{lugBlock}</Section>
+    <Section title={tt('¿Necesitas algo más?')} icon={I.Extra} aside={<span className="shrink-0 rounded-full bg-[#E3F1E9] px-2.5 py-1 text-[12px] font-bold text-[#007A41]">Sin coste</span>}>{extrasBlock}</Section>
     </div>
 
-    <div data-step="3" className={mstep===3?'contents':'hidden lg:contents'}>
-    <Section title={tt('5. Tus datos')} icon={I.Contacts}>
-      <div className="grid gap-3 sm:grid-cols-2">
+    <div data-step="3" className={mstep===3?'contents':'hidden'}>
+    <Section title="Tus datos" icon={I.User}>
+      <div className="grid gap-3 sm:grid-cols-2 sm:items-start">
         <Field label={tt('Nombre y apellidos')} htmlFor="f-nombre" error={errors.name||hint('#f-nombre')}><input id="f-nombre" name="name" type="text" autoComplete="name" autoCapitalize="words" autoCorrect="off" enterKeyHint="next" value={f.name} onChange={e=>set('name',e.target.value)} className={inputCls} data-err={errors.name?1:0}/></Field>
-        <Field label={tx.phone} htmlFor="f-tel" error={errors.phone||hint('#f-tel')}>
-          <div className="flex gap-2"><PrefixPicker id="f-prefijo" value={f.prefix} onChange={v=>set('prefix',v)}/>
-          <input id="f-tel" name="tel" type="tel" autoComplete="tel-national" inputMode="tel" enterKeyHint="next" value={f.phone} onChange={e=>set('phone',e.target.value)} onBlur={()=>{if(f.phone.trim()&&f.phone.replace(/\D/g,'').length<6)setErrors(e=>({...e,phone:tt('Escribe un teléfono válido.')}))}} aria-invalid={!!errors.phone} className={inputCls} data-err={errors.phone?1:0}/></div></Field>
-        <fieldset className="min-w-0" data-err={errors.wa?1:0}>
-          <legend className="mb-1.5 text-[15px] font-semibold text-ink">{tx.waQ}</legend>
-          <div className="grid grid-cols-2 gap-2 sm:max-w-xs">{[['yes',tx.yes],['no',tx.no]].map(([k,l])=><label key={k} className={`flex min-h-[48px] cursor-pointer items-center gap-3 rounded-xl border px-3 text-[15px] font-semibold ${f.wa===k?'border-brand bg-brandsoft':errors.wa?'border-bad':'border-line hover:border-brand'}`}>
-            <input type="radio" name="f-wa" id={'f-wa-'+k} checked={f.wa===k} onChange={()=>set('wa',k)} className="h-5 w-5 shrink-0 accent-[var(--brand-strong)]"/>{l}</label>)}</div>
-          {(errors.wa||hint('#f-wa-yes'))&&<p className="mt-1.5 text-[13px] font-semibold text-bad">{errors.wa||hint('#f-wa-yes')}</p>}
-        </fieldset>
         <div className="min-w-0">
+          <Field label={tx.phone} htmlFor="f-tel" error={errors.phone||hint('#f-tel')}>
+            <div className="flex gap-2"><PrefixPicker id="f-prefijo" value={f.prefix} onChange={v=>set('prefix',v)}/>
+            <input id="f-tel" name="tel" type="tel" autoComplete="tel-national" inputMode="tel" enterKeyHint="next" value={f.phone} onChange={e=>set('phone',e.target.value)} onBlur={()=>{if(f.phone.trim()&&f.phone.replace(/\D/g,'').length<6)setErrors(e=>({...e,phone:tt('Escribe un teléfono válido.')}))}} aria-invalid={!!errors.phone} className={inputCls} data-err={errors.phone?1:0}/></div></Field>
+          <button type="button" role="switch" id="f-wa" aria-checked={f.wa==='yes'} onClick={()=>set('wa',f.wa==='yes'?'no':'yes')} className="mt-1 flex min-h-[44px] w-full items-center justify-between gap-3 text-left text-[14px]"><span>Avisarme también por WhatsApp</span><Switch on={f.wa==='yes'}/></button>
+        </div>
+        <div className="min-w-0 sm:col-span-2">
           <Field label={tt('Email')} htmlFor="f-email" error={errors.email||hint('#f-email')} hint={<span className="hidden sm:inline">{tt('Te enviamos aquí la confirmación')}</span>}><input id="f-email" name="email" type="email" autoComplete="email" inputMode="email" autoCapitalize="none" autoCorrect="off" spellCheck={false} enterKeyHint="next" value={f.email} onChange={e=>set('email',e.target.value)} onBlur={()=>{if(f.email.trim()&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim()))setErrors(e=>({...e,email:tt('Revisa el email: parece que falta algo (ej. nombre@gmail.com).')}))}} aria-invalid={!!errors.email} className={inputCls} data-err={errors.email?1:0}/></Field>
         </div>
-        <div className="sm:col-span-2">{!(notesOpen||f.notes)?<button type="button" id="f-add-nota" onClick={()=>setNotesOpen(true)} className="inline-flex min-h-[44px] items-center gap-1.5 text-[15px] font-semibold text-ink underline underline-offset-2"><span aria-hidden="true">+</span>{tt('Añadir comentario')}</button>:<Field label={tt('Comentarios (opcional)')} htmlFor="f-notas"><textarea id="f-notas" rows={1} autoFocus={notesOpen&&!f.notes} autoCapitalize="sentences" enterKeyHint="done" value={f.notes} onChange={e=>set('notes',e.target.value)} className="w-full rounded-xl border border-line bg-surface p-3.5 text-[15px] outline-none placeholder:text-[14px] focus:border-brand" placeholder={tt('Punto de encuentro, cómo llegar…')}/></Field>}</div>
+        <div className="sm:col-span-2">{!(notesOpen||f.notes)?<button type="button" id="f-add-nota" onClick={()=>setNotesOpen(true)} className="inline-flex min-h-[44px] items-center text-[14px] font-semibold text-brandink">+ Añadir comentario</button>:<Field label={tt('Comentarios (opcional)')} htmlFor="f-notas"><textarea id="f-notas" rows={1} autoFocus={notesOpen&&!f.notes} autoCapitalize="sentences" enterKeyHint="done" value={f.notes} onChange={e=>set('notes',e.target.value)} className="w-full rounded-xl border border-line bg-surface p-3.5 text-[15px] outline-none placeholder:text-[14px] focus:border-brand" placeholder={tt('Punto de encuentro, cómo llegar…')}/></Field>}</div>
       </div>
     </Section>
 
-    <Section id="f-pago" title={noTariff?`6. ${tx.price}`:tt('6. Pago seguro')} icon={noTariff?I.Mail:I.Lock}>
-      {q&&!consult&&<fieldset className="mb-3 min-w-0">
-        <legend className="mb-2 text-[15px] font-semibold text-ink max-sm:sr-only">{tx.howPay}</legend>
-        <div className="grid gap-2">
-          {[['full',discountText(tt('Tarjeta, Bizum, Google Pay, Apple Pay o transferencia'),transferOk),money(full.online),full.pct?tt('Ahorras {e} (−{p} %)').replace('{e}',money(full.discount)).replace('{p}',full.pct):tx.payFullPlain],
-            ['paypal','PayPal',money(cents(q.total)),''],
-            ...(canDeposit?[['deposit',tt('Depósito'),tt('{d} ahora').replace('{d}',money(depTotal)),(nCars>1?tt('{n} coches × {d} por coche.').replace('{n}',nCars).replace('{d}',money(settings.deposit))+' ':'')+tt('Y {r} en el coche. Sin descuento.').replace('{r}',money(cents(q.total-depTotal)))]]:[])].map(([k,l,amt,sub])=>
-            <label key={k} className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3 ${plan===k?'border-brand bg-brandsoft':'border-line hover:border-brand'}`}>
-              <input type="radio" name="f-plan" id={'f-plan-'+k} checked={plan===k} onChange={()=>set('plan',k)} className="mt-1 h-5 w-5 shrink-0 accent-[var(--brand-strong)]"/>
-              <span className="min-w-0 flex-1"><span className="flex items-baseline justify-between gap-x-3"><b className="min-w-0 text-[15px]">{l}</b><b className="shrink-0 text-[15px] tnum">{amt}</b></span>{sub&&<span className="mt-0.5 block text-[13px] text-ink">{sub}</span>}</span>
+    <Section id="f-pago" title={noTariff?tx.price:'Pago seguro'} icon={noTariff?I.Mail:I.Lock}>
+      {q&&!consult&&!noTariff&&<fieldset className="min-w-0"><legend className="sr-only">{tx.howPay}</legend>
+        <div className="lista">
+          {[['full','Tarjeta o Bizum',money(full.online),<>{full.pct>0&&<span className="block text-[13px] font-semibold text-brandink">−{full.pct} % de descuento</span>}<span className="mt-1.5 flex flex-wrap items-center gap-1.5">{[LogoVisa,LogoMC,LogoBizum,LogoApplePay,LogoGPay].map((Lg,i)=><span key={i} className="rounded bg-white px-1 py-0.5"><Lg/></span>)}</span></>],
+            ['paypal','PayPal',money(cents(q.total)),<span className="mt-1.5 inline-block rounded bg-white px-1 py-0.5"><LogoPayPal/></span>],
+            ...(canDeposit?[['deposit',tt('Depósito'),money(depTotal),<span className="block text-[13px] text-muted">{money(depTotal)} ahora y el resto en el coche</span>]]:[])].map(([k,l,amt,sub],i)=>
+            <label key={k} style={i?{borderTop:'1px solid var(--sep)'}:undefined} className="flex cursor-pointer items-start gap-3 px-3.5 py-3">
+              <input type="radio" name="f-plan" id={'f-plan-'+k} checked={plan===k} onChange={()=>set('plan',k)} className="mt-0.5 h-5 w-5 shrink-0 accent-[var(--brand-strong)]"/>
+              <span className="min-w-0 flex-1"><b className="block text-[15px]">{l}</b>{sub}</span><b className="shrink-0 text-[15px] tnum">{amt}</b>
             </label>)}
         </div>
       </fieldset>}
-      {noTariff?<div className="rounded-xl border border-line bg-surface p-3.5 text-[15px]"><b className="block text-[15px]">{tx.byEmail}</b><span className="text-muted">{tx.noPay}</span></div>:
-      <div>
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-          <span className="flex items-center gap-2 text-[15px] font-bold"><span className="text-muted"><I.Lock size={16}/></span>{tt('Pago 100 % seguro')}{q&&!consult?` · ${money(pay.online)}`:''}</span>
-        </div>
-      </div>}
-      <label htmlFor="f-cond" className="mt-4 flex items-start gap-3 text-[15px]" data-err={errors.terms?1:0}>
-        <input id="f-cond" type="checkbox" checked={f.terms} onChange={e=>set('terms',e.target.checked)} className="mt-1 h-5 w-5 shrink-0 accent-[var(--brand-strong)]"/>
-        <span>{tt('He leído y acepto las condiciones del servicio y la política de privacidad.')}{(errors.terms||hint('#f-cond'))&&<span className="block font-semibold text-bad">{errors.terms||hint('#f-cond')}</span>}</span></label>
-      {q&&!consult&&!noTariff&&<button type="submit" data-accion="correo" onClick={()=>{submitMode.current='mail'}} className="mt-3 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-brand bg-surface px-3 text-[15px] font-bold text-ink hover:bg-sunken lg:hidden"><I.Mail size={16} className="shrink-0"/>{tx.mailBtn}</button>}
+      {noTariff&&<div className="rounded-xl bg-surface p-3.5 text-[15px]"><b className="block text-[15px]">{tx.byEmail}</b><span className="text-muted">{tx.noPay}</span></div>}
+      {!desk&&<div className="mt-4">{termsBox}{mailLink}</div>}
     </Section>
     </div>
     </div>
 
-    <aside className="hidden lg:sticky lg:block" style={{top:"calc(var(--mb) + 16px)"}} aria-label={tt('Resumen de la reserva')}>
-      <div className="overflow-hidden rounded-2xl border border-line bg-surface">
-        <div className="bg-deep p-5 text-white">
-          <div className="text-[13px] font-bold uppercase tracking-wider text-[#FFD940]">{tt('Resumen')}</div>
-          {noTariff?<>{routeLabel&&<div className="mt-2 break-words text-[15px] font-semibold leading-snug">{routeLabel}</div>}<div className="mt-3 max-lg:text-[18px] text-[20px] font-extrabold leading-tight">{tx.byEmail}</div></>:q?<><div className="mt-2 text-[15px] font-semibold leading-snug">{routeLabel}</div>
-            {consult?<div className="mt-3 max-lg:text-[18px] text-[26px] font-extrabold leading-none">{tx.consultShort}</div>:<><div className="mt-3 max-lg:text-[18px] text-[34px] font-extrabold leading-none tnum">{eur(q.total)}</div>{greenLine&&<div className="mt-1 text-[13px] font-semibold text-white">{greenLine}</div>}</>}</>
-            :<p className="mt-2 text-[15px] text-ondeep">{tt('Elige desde dónde y a dónde vas para ver el precio.')}</p>}
-        </div>
-        <dl className="divide-y divide-line px-5 text-[15px]">
-          {[
-            [tt('Recogida'), !f.date?tt('Falta el día'):!f.time?tt('Falta la hora'):`${dayLabel(f.date)} ${tt('a las')} ${f.time}`],
-            ...(!consult&&q?[[tx.out,`${eur(q.out.price)} · ${q.out.kind==='weekend'?tt('fin de semana y festivos'):q.out.kind==='night'?tt('noche'):tt('día')}`]]:[]),
-            ...(!consult&&q&&q.ret?[[tx.back,`${eur(q.ret.price)} · ${q.ret.kind==='weekend'?tt('fin de semana y festivos'):q.ret.kind==='night'?tt('noche'):tt('día')}`]]:[]),
-            ...(()=>{const L=exList({extras:f.extras,petCarrier:f.petCarrier,wheelFoldable:f.wheelFoldable,help:f.help,otro:f.otroTxt.trim()},LANG).map(x=>x.txt), pr=!consult&&q&&q.extras>0?eur(q.extras):''; return L.length||pr?[[tt('Extras'),[...L,pr].filter(Boolean).join(' · ')]]:[]})(),
-            [tx.people,String(f.pax)],
-            ...(q&&!consult?[[tx.vehicle,q.cars.map(vehLabelT).join(' + ')]]:[]),
-            [tt('Equipaje'),f.noLug?tx.noLug:bags?`${bags} ${bags===1?tt('bulto'):tt('bultos')}`:tx.lugMissing],
-            ...(noTariff||consult||!q?[]:plan==='deposit'?[[tx.payNow,money(pay.online)],[tx.payCar,money(pay.car)]]:[...(pay.discount>0?[[tx.discount,'−'+money(pay.discount)]]:[]),[tx.payNow,money(pay.online)]]),
-          ].map(([k,v])=><div key={k} className="flex justify-between gap-3 py-2.5"><dt className="text-muted">{k}</dt><dd className={`text-right font-semibold tnum ${v===tt('Falta la hora')||v===tt('Falta el día')?'text-warn':''}`}>{v}</dd></div>)}
-        </dl>
-        <div className="p-5 pt-2">{consult?<a href={waVan} target="_blank" rel="noopener" className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-brandstrong font-bold text-white hover:opacity-90"><I.Msg size={18}/>{tx.waBtn}</a>:noTariff?<button type="submit" className="h-12 w-full rounded-full bg-brandstrong font-bold text-white hover:opacity-90">{tx.askPrice}</button>:actions(false)}
-          {consult?<p className="mt-2 text-center text-[13px] text-muted">{tt('Te contestamos con el precio cerrado')}</p>:noTariff?<p className="mt-2 text-center text-[13px] text-muted">{tx.noPay}</p>:<></>}</div>
-      </div>
-    </aside>
+    {resumen}
 
     <div id="f-barra" ref={medirBarra} className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-surface lg:hidden" style={{paddingTop:8,paddingBottom:'max(12px, env(safe-area-inset-bottom, 0px))',paddingLeft:'max(16px, env(safe-area-inset-left, 0px))',paddingRight:'max(16px, env(safe-area-inset-right, 0px))'}}>
       <div className="mx-auto flex max-w-2xl items-center justify-between gap-3">
         <div className="min-w-0">{noTariff?<div className="text-[15px] font-extrabold leading-tight">{tx.byEmail}</div>:q?<>
             {!consult&&mstep===3
-              ?<><div className="truncate text-[13px] leading-tight text-muted">{tx.payNow}</div><div id="f-barra-ahora" className="max-lg:text-[18px] text-[22px] font-extrabold leading-tight tnum">{money(pay.online)}</div></>
-              :<><div className="max-lg:text-[18px] text-[22px] font-extrabold leading-tight tnum">{consult?tx.consultShort:eur(q.total)}</div>
-                {!consult&&(greenLine?<div id="f-barra-online" className="truncate text-[13px] font-semibold leading-tight text-ink">{greenLine}</div>:<div className="truncate text-[13px] leading-tight text-muted">{plan==='deposit'?`${tx.payNow}: ${money(pay.online)}`:q.extras>0?tt('incl. {x} de extras').replace('{x}',eur(q.extras)):tx.fixed}</div>)}</>}</>
+              ?<><div id="f-barra-ahora" className="text-[20px] font-extrabold leading-tight tnum">{money(pay.online)}</div><div className="truncate text-[13px] leading-tight text-muted">Pago 100 % seguro</div></>
+              :<><div className="text-[20px] font-extrabold leading-tight tnum">{consult?tx.consultShort:eur(q.total)}</div>
+                {!consult&&greenLine&&<div id="f-barra-online" className="truncate text-[13px] font-semibold leading-tight text-ink">{greenLine}</div>}</>}</>
           :<div className="text-[15px] font-semibold leading-tight">{tt('Elige el viaje para ver el precio')}</div>}</div>
-        {consult?<a href={waVan} target="_blank" rel="noopener" className="inline-flex h-12 shrink-0 items-center gap-2 rounded-full bg-brandstrong px-6 font-bold text-white hover:opacity-90"><I.Msg size={18}/>{tx.askPrice}</a>
-          :mstep<3?<button type="button" data-accion="continuar" onClick={onContinue} className="h-12 min-w-[132px] shrink-0 rounded-full bg-brandstrong px-6 font-bold text-white hover:opacity-90">{tt('Continuar')}</button>
-          :stepTodo(3).length?<button type="button" data-accion="continuar" onClick={onContinue} className="h-12 min-w-[132px] shrink-0 rounded-full bg-brandstrong px-6 font-bold text-white hover:opacity-90">{noTariff?tx.askPrice:tx.payNowBtn}</button>
-          :noTariff?<button type="submit" className="h-12 shrink-0 rounded-full bg-brandstrong px-6 font-bold text-white hover:opacity-90">{tx.askPrice}</button>
-          :<button type="submit" data-accion="pagar" onClick={()=>{submitMode.current='pay'}} className="h-12 min-w-[132px] shrink-0 rounded-full bg-brandstrong px-6 font-bold text-white hover:opacity-90">{tx.payNowBtn}</button>}
+        {nextButton('min-w-[132px]')}
       </div>
     </div>
   </form>;
@@ -1421,7 +1434,7 @@ const MP_READY = (()=>{ const jobs=[];
 const mimg = (k,alt) => { const s=MP_SIZE[k]||[1,1]; return `<img src="${MP[k]||''}" width="${s[0]}" height="${s[1]}" alt="${mesc(alt||'')}" style="display:block;border:0;width:${s[0]}px;height:${s[1]}px">`; };
 
 const exName = {
-  es:{portabebes:'Portabebés (hasta 13 kg)',sillita:'Sillita (9-25 kg)',elevador:'Elevador (más de 25 kg)',carrito:'Carrito de niño',ruedas:'Silla de ruedas',mascota:'Mascota',parada:'Parada adicional',otro:'Otro bulto grande'},
+  es:{portabebes:'Portabebés (hasta 13 kg)',sillita:'Sillita (9-25 kg)',elevador:'Elevador (más de 25 kg)',carrito:'Carrito de bebé',ruedas:'Silla de ruedas',mascota:'Mascota',parada:'Parada adicional',otro:'Otro bulto grande'},
   ca:{portabebes:'Capelleta (fins a 13 kg)',sillita:'Cadireta (9-25 kg)',elevador:'Elevador (més de 25 kg)',carrito:'Cotxet de nen',ruedas:'Cadira de rodes',mascota:'Mascota',parada:'Parada addicional',otro:'Un altre embalum gran'},
   en:{portabebes:'Baby carrier (up to 13 kg)',sillita:'Child seat (9-25 kg)',elevador:'Booster seat (over 25 kg)',carrito:'Pushchair',ruedas:'Wheelchair',mascota:'Pet',parada:'Additional stop',otro:'Another large item'},
 };
@@ -1528,6 +1541,8 @@ function tripRows(b,lg,legs){
   rows.push([T.pax,String(b.pax)]);
   if(nb) rows.push([T.bags,String(nb)]);
   if(lug.h) rows.push([T.hand,String(lug.h)]);
+  if(lug.d) rows.push(['Bolsas de viaje',String(lug.d)]);
+  LUG_BIG.slice(0,3).forEach(x=>{ if(lug[x[0]]) rows.push([x[1],String(lug[x[0]])]); });
   if(b.cars&&b.cars.length) rows.push([T.veh,b.cars.map(x=>tt(x.replace(/\s*\d+-\d+$/,''),lg)).join(' + ')]);
   rows.push(...extraRows(b,lg));
   legs.forEach((l,i)=>{ if(l.flight) rows.push([i&&legs.some((x,j)=>!j&&x.flight)?T.rflight:(i?T.rflight:T.flight),l.flight]); });
@@ -1796,12 +1811,12 @@ function EmailCliente({b}){
   </section>;
 }
 
-const LogoVisa=()=><svg viewBox="0 7.4 24 9.2" className="h-[15px] w-auto" role="img" aria-label="Visa"><path fill="#1A1F71" d="M9.112 8.262L5.97 15.758H3.92L2.374 9.775c-.094-.368-.175-.503-.461-.658C1.447 8.864.677 8.627 0 8.479l.046-.217h3.3a.904.904 0 01.894.764l.817 4.338 2.018-5.102zm8.033 5.049c.008-1.979-2.736-2.088-2.717-2.972.006-.269.262-.555.822-.628a3.66 3.66 0 011.913.336l.34-1.59a5.207 5.207 0 00-1.814-.333c-1.917 0-3.266 1.02-3.278 2.479-.012 1.079.963 1.68 1.698 2.04.756.367 1.01.603 1.006.931-.005.504-.602.725-1.16.734-.975.015-1.54-.263-1.992-.473l-.351 1.642c.453.208 1.289.39 2.156.398 2.037 0 3.37-1.006 3.377-2.564m5.061 2.447H24l-1.565-7.496h-1.656a.883.883 0 00-.826.55l-2.909 6.946h2.036l.405-1.12h2.488zm-2.163-2.656l1.02-2.815.588 2.815zm-8.16-4.84l-1.603 7.496H8.34l1.605-7.496z"/></svg>;
-const LogoMC=()=><svg viewBox="0 0 40 24" className="h-[22px] w-auto" role="img" aria-label="Mastercard"><circle cx="15" cy="12" r="10" fill="#EB001B"/><circle cx="25" cy="12" r="10" fill="#F79E1B"/><path fill="#FF5F00" d="M20 3.34A10 10 0 0 1 20 20.66A10 10 0 0 1 20 3.34Z"/></svg>;
-const LogoPayPal=()=><span role="img" aria-label="PayPal" className="flex items-center gap-1"><svg viewBox="0 0 24 24" className="h-[18px] w-auto" aria-hidden="true"><path fill="#003087" d="M7.016 19.198h-4.2a.562.562 0 0 1-.555-.65L5.093.584A.692.692 0 0 1 5.776 0h7.222c3.417 0 5.904 2.488 5.846 5.5-.006.25-.027.5-.066.747A6.794 6.794 0 0 1 12.071 12H8.743a.69.69 0 0 0-.682.583l-.325 2.056-.013.083-.692 4.39-.015.087zM19.79 6.142c-.01.087-.01.175-.023.261a7.76 7.76 0 0 1-7.695 6.598H9.007l-.283 1.795-.013.083-.692 4.39-.134.843-.014.088H6.86l-.497 3.15a.562.562 0 0 0 .555.65h3.612c.34 0 .63-.249.683-.585l.952-6.031a.692.692 0 0 1 .683-.584h2.126a6.793 6.793 0 0 0 6.707-5.752c.306-1.95-.466-3.744-1.89-4.906z"/></svg><span aria-hidden="true" className="text-[15px] font-extrabold italic leading-none tracking-tight"><span className="text-[#003087]">Pay</span><span className="text-[#0070BA]">Pal</span></span></span>;
-const LogoBizum=()=><span role="img" aria-label="Bizum" className="text-[15px] font-extrabold leading-none tracking-tight text-[#0B6E7F]">bizum</span>;
-const LogoGPay=()=><span role="img" aria-label="Google Pay" className="text-[14px] font-semibold leading-none text-[#3C4043]">Google Pay</span>;
-const LogoApplePay=()=><span role="img" aria-label="Apple Pay" className="text-[14px] font-semibold leading-none text-black">Apple Pay</span>;
+const LogoVisa=()=><img alt="Visa" className="h-[16px] w-auto" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9Im5vIj8+CjwhLS0gR2VuZXJhdG9yOiBBZG9iZSBJbGx1c3RyYXRvciAxNi4wLjAsIFNWRyBFeHBvcnQgUGx1Zy1JbiAuIFNWRyBWZXJzaW9uOiA2LjAwIEJ1aWxkIDApICAtLT4KCjxzdmcKICAgeG1sbnM6ZGM9Imh0dHA6Ly9wdXJsLm9yZy9kYy9lbGVtZW50cy8xLjEvIgogICB4bWxuczpjYz0iaHR0cDovL2NyZWF0aXZlY29tbW9ucy5vcmcvbnMjIgogICB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiCiAgIHhtbG5zOnN2Zz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIKICAgeG1sbnM6c29kaXBvZGk9Imh0dHA6Ly9zb2RpcG9kaS5zb3VyY2Vmb3JnZS5uZXQvRFREL3NvZGlwb2RpLTAuZHRkIgogICB4bWxuczppbmtzY2FwZT0iaHR0cDovL3d3dy5pbmtzY2FwZS5vcmcvbmFtZXNwYWNlcy9pbmtzY2FwZSIKICAgdmVyc2lvbj0iMS4xIgogICBpZD0iTGF5ZXJfMSIKICAgeD0iMHB4IgogICB5PSIwcHgiCiAgIHdpZHRoPSIxMDAwLjA0NiIKICAgaGVpZ2h0PSIzMjMuNjUzMDIiCiAgIHZpZXdCb3g9IjAgMCAxMDAwLjA0NiAzMjMuNjUzIgogICBlbmFibGUtYmFja2dyb3VuZD0ibmV3IDAgMCAyNTguMzgxIDE2MS4xNTQiCiAgIHhtbDpzcGFjZT0icHJlc2VydmUiCiAgIGlua3NjYXBlOnZlcnNpb249IjAuOTEgcjEzNzI1IgogICBzb2RpcG9kaTpkb2NuYW1lPSJWaXNhXzIwMDYuc3ZnIj48bWV0YWRhdGEKICAgaWQ9Im1ldGFkYXRhMjMiPjxyZGY6UkRGPjxjYzpXb3JrCiAgICAgICByZGY6YWJvdXQ9IiI+PGRjOmZvcm1hdD5pbWFnZS9zdmcreG1sPC9kYzpmb3JtYXQ+PGRjOnR5cGUKICAgICAgICAgcmRmOnJlc291cmNlPSJodHRwOi8vcHVybC5vcmcvZGMvZGNtaXR5cGUvU3RpbGxJbWFnZSIgLz48ZGM6dGl0bGU+PC9kYzp0aXRsZT48L2NjOldvcms+PC9yZGY6UkRGPjwvbWV0YWRhdGE+PGRlZnMKICAgaWQ9ImRlZnMyMSI+CgkKCQoJCgkKCQoJCgkKPC9kZWZzPjxzb2RpcG9kaTpuYW1lZHZpZXcKICAgcGFnZWNvbG9yPSIjZmZmZmZmIgogICBib3JkZXJjb2xvcj0iIzY2NjY2NiIKICAgYm9yZGVyb3BhY2l0eT0iMSIKICAgb2JqZWN0dG9sZXJhbmNlPSIxMCIKICAgZ3JpZHRvbGVyYW5jZT0iMTAiCiAgIGd1aWRldG9sZXJhbmNlPSIxMCIKICAgaW5rc2NhcGU6cGFnZW9wYWNpdHk9IjAiCiAgIGlua3NjYXBlOnBhZ2VzaGFkb3c9IjIiCiAgIGlua3NjYXBlOndpbmRvdy13aWR0aD0iMTM2NiIKICAgaW5rc2NhcGU6d2luZG93LWhlaWdodD0iNzA1IgogICBpZD0ibmFtZWR2aWV3MTkiCiAgIHNob3dncmlkPSJmYWxzZSIKICAgaW5rc2NhcGU6em9vbT0iMC4zNTM1NTMzOSIKICAgaW5rc2NhcGU6Y3g9IjM0LjY5MDg5NyIKICAgaW5rc2NhcGU6Y3k9IjEzMS4xNTQ4MyIKICAgaW5rc2NhcGU6d2luZG93LXg9Ii04IgogICBpbmtzY2FwZTp3aW5kb3cteT0iLTgiCiAgIGlua3NjYXBlOndpbmRvdy1tYXhpbWl6ZWQ9IjEiCiAgIGlua3NjYXBlOmN1cnJlbnQtbGF5ZXI9IkxheWVyXzEiIC8+CjxnCiAgIGlkPSJnNDE1OCIKICAgdHJhbnNmb3JtPSJtYXRyaXgoNC40Mjk5NjMxLDAsMCw0LjQyOTk2MzEsLTgxLjE2NTc4MywtMTA1LjA0NzgzKSI+PHBvbHlnb24KICAgICBwb2ludHM9IjExNi4xNDUsOTUuNzE5IDk3Ljg1OCw5NS43MTkgMTA5LjI5NiwyNC45OTUgMTI3LjU4MiwyNC45OTUgIgogICAgIGlkPSJwb2x5Z29uOSIKICAgICBzdHlsZT0iZmlsbDojMDA1NzlmIiAvPjxwYXRoCiAgICAgZD0ibSAxODIuNDM3LDI2LjcyNCBjIC0zLjYwNywtMS40MzEgLTkuMzI4LC0zLjAxMSAtMTYuNDAyLC0zLjAxMSAtMTguMDU5LDAgLTMwLjc3Niw5LjYzIC0zMC44NTQsMjMuMzk4IC0wLjE1LDEwLjE1OCA5LjEwNSwxNS44IDE2LjAyNywxOS4xODcgNy4wNzUsMy40NjEgOS40OCw1LjcyIDkuNDgsOC44MDUgLTAuMDcyLDQuNzM4IC01LjcxNyw2LjkyMiAtMTAuOTgyLDYuOTIyIC03LjMwMSwwIC0xMS4yMTMsLTEuMTI2IC0xNy4xNTgsLTMuNzYyIGwgLTIuNDA4LC0xLjEzIC0yLjU1OSwxNS44NzYgYyA0LjI4OSwxLjk1NCAxMi4xOTEsMy42ODggMjAuMzk1LDMuNzY0IDE5LjE4OCwwIDMxLjY4LC05LjQ4MSAzMS44MjgsLTI0LjE1MyAwLjA3MywtOC4wNTEgLTQuODE0LC0xNC4yMiAtMTUuMzUsLTE5LjI2MSAtNi4zOTYsLTMuMjM2IC0xMC4zMTMsLTUuNDE4IC0xMC4zMTMsLTguNzI5IDAuMDc1LC0zLjAxIDMuMzEzLC02LjA5MyAxMC41MzMsLTYuMDkzIDUuOTQ1LC0wLjE1MSAxMC4zMTMsMS4yNzggMTMuNjIyLDIuNzA4IGwgMS42NTQsMC43NTEgMi40ODcsLTE1LjI3MiAwLDAgeiIKICAgICBpZD0icGF0aDExIgogICAgIGlua3NjYXBlOmNvbm5lY3Rvci1jdXJ2YXR1cmU9IjAiCiAgICAgc3R5bGU9ImZpbGw6IzAwNTc5ZiIgLz48cGF0aAogICAgIGQ9Im0gMjA2Ljc0Miw3MC42NjQgYyAxLjUwNiwtNC4wNjMgNy4zMDEsLTE5Ljc4OCA3LjMwMSwtMTkuNzg4IC0wLjA3NiwwLjE1MSAxLjUwMywtNC4xMzggMi40MDYsLTYuNzcxIGwgMS4yNzgsNi4wOTQgYyAwLDAgMy40NjMsMTYuOTI5IDQuMjE1LDIwLjQ2NSAtMi44NTgsMCAtMTEuNTg4LDAgLTE1LjIsMCBsIDAsMCB6IG0gMjIuNTczLC00NS42NjkgLTE0LjE0NSwwIGMgLTQuMzYyLDAgLTcuNjc2LDEuMjc4IC05LjU1OCw1Ljg2OCBsIC0yNy4xNjMsNjQuODU1IDE5LjE4OCwwIGMgMCwwIDMuMTU5LC04LjcyOSAzLjgzOCwtMTAuNjA5IDIuMTA1LDAgMjAuNzcxLDAgMjMuNDc5LDAgMC41MjUsMi40ODMgMi4xODIsMTAuNjA5IDIuMTgyLDEwLjYwOSBsIDE2LjkzMiwwIC0xNC43NTMsLTcwLjcyMyAwLDAgeiIKICAgICBpZD0icGF0aDEzIgogICAgIGlua3NjYXBlOmNvbm5lY3Rvci1jdXJ2YXR1cmU9IjAiCiAgICAgc3R5bGU9ImZpbGw6IzAwNTc5ZiIgLz48cGF0aAogICAgIGQ9Ik0gODIuNTg0LDI0Ljk5NSA2NC42NzUsNzMuMjIyIDYyLjcxOCw2My40NDEgQyA1OS40MDcsNTIuMTU1IDQ5LjAyMywzOS44OTMgMzcuNDM1LDMzLjc5NiBsIDE2LjQwNCw2MS44NDggMTkuMzM4LDAgMjguNzQ0LC03MC42NDkgLTE5LjMzNywwIDAsMCB6IgogICAgIGlkPSJwYXRoMTUiCiAgICAgaW5rc2NhcGU6Y29ubmVjdG9yLWN1cnZhdHVyZT0iMCIKICAgICBzdHlsZT0iZmlsbDojMDA1NzlmIiAvPjxwYXRoCiAgICAgZD0ibSA0OC4wNDUsMjQuOTk1IC0yOS40MjIsMCAtMC4zMDEsMS40MjkgYyAyMi45NTEsNS44NjkgMzguMTUxLDIwLjAxNiA0NC4zOTYsMzcuMDIgTCA1Ni4zMjIsMzAuOTQgYyAtMS4wNTMsLTQuNTE3IC00LjI4OSwtNS43OTYgLTguMjc3LC01Ljk0NSBsIDAsMCB6IgogICAgIGlkPSJwYXRoMTciCiAgICAgaW5rc2NhcGU6Y29ubmVjdG9yLWN1cnZhdHVyZT0iMCIKICAgICBzdHlsZT0iZmlsbDojZmFhNjFhIiAvPjwvZz4KPC9zdmc+"/>;
+const LogoMC=()=><img alt="Mastercard" className="h-[18px] w-auto" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPCEtLSBHZW5lcmF0b3I6IEFkb2JlIElsbHVzdHJhdG9yIDIzLjAuMSwgU1ZHIEV4cG9ydCBQbHVnLUluIC4gU1ZHIFZlcnNpb246IDYuMDAgQnVpbGQgMCkgIC0tPgo8c3ZnIHZlcnNpb249IjEuMSIKCSBpZD0ic3ZnMzQwOSIgaW5rc2NhcGU6dmVyc2lvbj0iMC45MSByMTM3MjUiIHNvZGlwb2RpOmRvY25hbWU9Ik1hc3RlckNhcmQgMjAxNi5zdmciIHhtbG5zOmNjPSJodHRwOi8vY3JlYXRpdmVjb21tb25zLm9yZy9ucyMiIHhtbG5zOmRjPSJodHRwOi8vcHVybC5vcmcvZGMvZWxlbWVudHMvMS4xLyIgeG1sbnM6aW5rc2NhcGU9Imh0dHA6Ly93d3cuaW5rc2NhcGUub3JnL25hbWVzcGFjZXMvaW5rc2NhcGUiIHhtbG5zOnJkZj0iaHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyIgeG1sbnM6c29kaXBvZGk9Imh0dHA6Ly9zb2RpcG9kaS5zb3VyY2Vmb3JnZS5uZXQvRFREL3NvZGlwb2RpLTAuZHRkIiB4bWxuczpzdmc9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgoJIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHg9IjBweCIgeT0iMHB4IiB3aWR0aD0iOTk5LjJweCIgaGVpZ2h0PSI3NzZweCIKCSB2aWV3Qm94PSIwIDAgOTk5LjIgNzc2IiBlbmFibGUtYmFja2dyb3VuZD0ibmV3IDAgMCA5OTkuMiA3NzYiIHhtbDpzcGFjZT0icHJlc2VydmUiPgo8cGF0aCBpZD0iWE1MSURfMTc3NV8iIGlua3NjYXBlOmNvbm5lY3Rvci1jdXJ2YXR1cmU9IjAiIGQ9Ik0xODEuMSw3NzQuM3YtNTEuNWMwLTE5LjctMTItMzIuNi0zMi42LTMyLjYKCWMtMTAuMywwLTIxLjUsMy40LTI5LjIsMTQuNmMtNi05LjQtMTQuNi0xNC42LTI3LjUtMTQuNmMtOC42LDAtMTcuMiwyLjYtMjQsMTJ2LTEwLjNoLTE4djgyLjRoMTh2LTQ1LjVjMC0xNC42LDcuNy0yMS41LDE5LjctMjEuNQoJczE4LDcuNywxOCwyMS41djQ1LjVoMTh2LTQ1LjVjMC0xNC42LDguNi0yMS41LDE5LjctMjEuNWMxMiwwLDE4LDcuNywxOCwyMS41djQ1LjVIMTgxLjF6IE00NDguMSw2OTEuOWgtMjkuMlY2NjdoLTE4djI0LjloLTE2LjMKCXYxNi4zaDE2LjN2MzcuOGMwLDE4LjksNy43LDMwLDI4LjMsMzBjNy43LDAsMTYuMy0yLjYsMjIuMy02bC01LjItMTUuNWMtNS4yLDMuNC0xMS4yLDQuMy0xNS41LDQuM2MtOC42LDAtMTItNS4yLTEyLTEzLjd2LTM2LjkKCWgyOS4yVjY5MS45eiBNNjAwLjksNjkwLjFjLTEwLjMsMC0xNy4yLDUuMi0yMS41LDEydi0xMC4zaC0xOHY4Mi40aDE4di00Ni40YzAtMTMuNyw2LTIxLjUsMTcuMi0yMS41YzMuNCwwLDcuNywwLjksMTEuMiwxLjcKCWw1LjItMTcuMkM2MDkuNCw2OTAuMSw2MDQuMyw2OTAuMSw2MDAuOSw2OTAuMUw2MDAuOSw2OTAuMXogTTM3MCw2OTguN2MtOC42LTYtMjAuNi04LjYtMzMuNS04LjZjLTIwLjYsMC0zNC4zLDEwLjMtMzQuMywyNi42CgljMCwxMy43LDEwLjMsMjEuNSwyOC4zLDI0bDguNiwwLjljOS40LDEuNywxNC42LDQuMywxNC42LDguNmMwLDYtNi45LDEwLjMtMTguOSwxMC4zYy0xMiwwLTIxLjUtNC4zLTI3LjUtOC42bC04LjYsMTMuNwoJYzkuNCw2LjksMjIuMywxMC4zLDM1LjIsMTAuM2MyNCwwLDM3LjgtMTEuMiwzNy44LTI2LjZjMC0xNC42LTExLjItMjIuMy0yOC4zLTI0LjlsLTguNi0wLjljLTcuNy0wLjktMTMuNy0yLjYtMTMuNy03LjcKCWMwLTYsNi05LjQsMTUuNS05LjRjMTAuMywwLDIwLjYsNC4zLDI1LjgsNi45TDM3MCw2OTguN0wzNzAsNjk4Ljd6IE04NDguOSw2OTAuMWMtMTAuMywwLTE3LjIsNS4yLTIxLjUsMTJ2LTEwLjNoLTE4djgyLjRoMTh2LTQ2LjQKCWMwLTEzLjcsNi0yMS41LDE3LjItMjEuNWMzLjQsMCw3LjcsMC45LDExLjIsMS43TDg2MSw2OTFDODU3LjUsNjkwLjEsODUyLjQsNjkwLjEsODQ4LjksNjkwLjFMODQ4LjksNjkwLjF6IE02MTguOSw3MzMuMQoJYzAsMjQuOSwxNy4yLDQyLjksNDMuOCw0Mi45YzEyLDAsMjAuNi0yLjYsMjkuMi05LjRsLTguNi0xNC42Yy02LjksNS4yLTEzLjcsNy43LTIxLjUsNy43Yy0xNC42LDAtMjQuOS0xMC4zLTI0LjktMjYuNgoJYzAtMTUuNSwxMC4zLTI1LjgsMjQuOS0yNi42YzcuNywwLDE0LjYsMi42LDIxLjUsNy43bDguNi0xNC42Yy04LjYtNi45LTE3LjItOS40LTI5LjItOS40QzYzNi4xLDY5MC4xLDYxOC45LDcwOC4yLDYxOC45LDczMy4xCglMNjE4LjksNzMzLjFMNjE4LjksNzMzLjF6IE03ODUuNCw3MzMuMXYtNDEuMmgtMTh2MTAuM2MtNi03LjctMTQuNi0xMi0yNS44LTEyYy0yMy4yLDAtNDEuMiwxOC00MS4yLDQyLjljMCwyNC45LDE4LDQyLjksNDEuMiw0Mi45CgljMTIsMCwyMC42LTQuMywyNS44LTEydjEwLjNoMThWNzMzLjFMNzg1LjQsNzMzLjF6IE03MTkuMyw3MzMuMWMwLTE0LjYsOS40LTI2LjYsMjQuOS0yNi42YzE0LjYsMCwyNC45LDExLjIsMjQuOSwyNi42CgljMCwxNC42LTEwLjMsMjYuNi0yNC45LDI2LjZDNzI4LjgsNzU4LjgsNzE5LjMsNzQ3LjYsNzE5LjMsNzMzLjFMNzE5LjMsNzMzLjF6IE01MDMuOSw2OTAuMWMtMjQsMC00MS4yLDE3LjItNDEuMiw0Mi45CgljMCwyNS44LDE3LjIsNDIuOSw0Mi4xLDQyLjljMTIsMCwyNC0zLjQsMzMuNS0xMS4ybC04LjYtMTIuOWMtNi45LDUuMi0xNS41LDguNi0yNCw4LjZjLTExLjIsMC0yMi4zLTUuMi0yNC45LTE5LjdoNjAuOQoJYzAtMi42LDAtNC4zLDAtNi45QzU0Mi41LDcwNy4zLDUyNyw2OTAuMSw1MDMuOSw2OTAuMUw1MDMuOSw2OTAuMUw1MDMuOSw2OTAuMXogTTUwMy45LDcwNS42YzExLjIsMCwxOC45LDYuOSwyMC42LDE5LjdoLTQyLjkKCUM0ODMuMyw3MTQuMiw0OTEsNzA1LjYsNTAzLjksNzA1LjZMNTAzLjksNzA1LjZ6IE05NTEuMSw3MzMuMXYtNzMuOGgtMTh2NDIuOWMtNi03LjctMTQuNi0xMi0yNS44LTEyYy0yMy4yLDAtNDEuMiwxOC00MS4yLDQyLjkKCWMwLDI0LjksMTgsNDIuOSw0MS4yLDQyLjljMTIsMCwyMC42LTQuMywyNS44LTEydjEwLjNoMThWNzMzLjFMOTUxLjEsNzMzLjF6IE04ODUsNzMzLjFjMC0xNC42LDkuNC0yNi42LDI0LjktMjYuNgoJYzE0LjYsMCwyNC45LDExLjIsMjQuOSwyNi42YzAsMTQuNi0xMC4zLDI2LjYtMjQuOSwyNi42Qzg5NC40LDc1OC44LDg4NSw3NDcuNiw4ODUsNzMzLjFMODg1LDczMy4xeiBNMjgyLjQsNzMzLjF2LTQxLjJoLTE4djEwLjMKCWMtNi03LjctMTQuNi0xMi0yNS44LTEyYy0yMy4yLDAtNDEuMiwxOC00MS4yLDQyLjljMCwyNC45LDE4LDQyLjksNDEuMiw0Mi45YzEyLDAsMjAuNi00LjMsMjUuOC0xMnYxMC4zaDE4VjczMy4xTDI4Mi40LDczMy4xegoJIE0yMTUuNSw3MzMuMWMwLTE0LjYsOS40LTI2LjYsMjQuOS0yNi42YzE0LjYsMCwyNC45LDExLjIsMjQuOSwyNi42YzAsMTQuNi0xMC4zLDI2LjYtMjQuOSwyNi42CglDMjI0LjksNzU4LjgsMjE1LjUsNzQ3LjYsMjE1LjUsNzMzLjF6Ii8+CjxnPgoJPHJlY3QgaWQ9InJlY3QxOSIgeD0iMzY0IiB5PSI2Ni4xIiBmaWxsPSIjRkY1QTAwIiB3aWR0aD0iMjcwLjQiIGhlaWdodD0iNDg1LjgiLz4KCTxwYXRoIGlkPSJYTUxJRF8zMzBfIiBpbmtzY2FwZTpjb25uZWN0b3ItY3VydmF0dXJlPSIwIiBmaWxsPSIjRUIwMDFCIiBkPSJNMzgyLDMwOWMwLTk4LjcsNDYuNC0xODYuMywxMTcuNi0yNDIuOQoJCUM0NDcuMiwyNC45LDM4MS4xLDAsMzA5LDBDMTM4LjIsMCwwLDEzOC4yLDAsMzA5czEzOC4yLDMwOSwzMDksMzA5YzcyLjEsMCwxMzguMi0yNC45LDE5MC42LTY2LjFDNDI4LjMsNDk2LjEsMzgyLDQwNy43LDM4MiwzMDl6IgoJCS8+Cgk8cGF0aCBpZD0icGF0aDIyIiBpbmtzY2FwZTpjb25uZWN0b3ItY3VydmF0dXJlPSIwIiBmaWxsPSIjRjc5RTFCIiBkPSJNOTk5LjIsMzA5YzAsMTcwLjgtMTM4LjIsMzA5LTMwOSwzMDkKCQljLTcyLjEsMC0xMzguMi0yNC45LTE5MC42LTY2LjFjNzIuMS01Ni43LDExNy42LTE0NC4yLDExNy42LTI0Mi45UzU3MC44LDEyMi43LDQ5OS42LDY2LjFDNTUxLjksMjQuOSw2MTgsMCw2OTAuMSwwCgkJQzg2MSwwLDk5OS4yLDEzOS4xLDk5OS4yLDMwOXoiLz4KPC9nPgo8L3N2Zz4K"/>;
+const LogoPayPal=()=><img alt="PayPal" className="h-[18px] w-auto" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjwhLS0gR2VuZXJhdG9yOiBBZG9iZSBJbGx1c3RyYXRvciAxNi4wLjQsIFNWRyBFeHBvcnQgUGx1Zy1JbiAuIFNWRyBWZXJzaW9uOiA2LjAwIEJ1aWxkIDApICAtLT4NCjwhRE9DVFlQRSBzdmcgUFVCTElDICItLy9XM0MvL0RURCBTVkcgMS4xLy9FTiIgImh0dHA6Ly93d3cudzMub3JnL0dyYXBoaWNzL1NWRy8xLjEvRFREL3N2ZzExLmR0ZCI+DQo8c3ZnIHZlcnNpb249IjEuMSIgaWQ9IkxheWVyXzEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHg9IjBweCIgeT0iMHB4Ig0KCSB3aWR0aD0iMTI0cHgiIGhlaWdodD0iMzNweCIgdmlld0JveD0iMCAwIDEyNCAzMyIgZW5hYmxlLWJhY2tncm91bmQ9Im5ldyAwIDAgMTI0IDMzIiB4bWw6c3BhY2U9InByZXNlcnZlIj4NCjxwYXRoIGZpbGw9IiMyNTNCODAiIGQ9Ik00Ni4yMTEsNi43NDloLTYuODM5Yy0wLjQ2OCwwLTAuODY2LDAuMzQtMC45MzksMC44MDJsLTIuNzY2LDE3LjUzN2MtMC4wNTUsMC4zNDYsMC4yMTMsMC42NTgsMC41NjQsMC42NTgNCgloMy4yNjVjMC40NjgsMCwwLjg2Ni0wLjM0LDAuOTM5LTAuODAzbDAuNzQ2LTQuNzNjMC4wNzItMC40NjMsMC40NzEtMC44MDMsMC45MzgtMC44MDNoMi4xNjVjNC41MDUsMCw3LjEwNS0yLjE4LDcuNzg0LTYuNQ0KCWMwLjMwNi0xLjg5LDAuMDEzLTMuMzc1LTAuODcyLTQuNDE1QzUwLjIyNCw3LjM1Myw0OC41LDYuNzQ5LDQ2LjIxMSw2Ljc0OXogTTQ3LDEzLjE1NGMtMC4zNzQsMi40NTQtMi4yNDksMi40NTQtNC4wNjIsMi40NTQNCgloLTEuMDMybDAuNzI0LTQuNTgzYzAuMDQzLTAuMjc3LDAuMjgzLTAuNDgxLDAuNTYzLTAuNDgxaDAuNDczYzEuMjM1LDAsMi40LDAsMy4wMDIsMC43MDRDNDcuMDI3LDExLjY2OCw0Ny4xMzcsMTIuMjkyLDQ3LDEzLjE1NHoiDQoJLz4NCjxwYXRoIGZpbGw9IiMyNTNCODAiIGQ9Ik02Ni42NTQsMTMuMDc1aC0zLjI3NWMtMC4yNzksMC0wLjUyLDAuMjA0LTAuNTYzLDAuNDgxbC0wLjE0NSwwLjkxNmwtMC4yMjktMC4zMzINCgljLTAuNzA5LTEuMDI5LTIuMjktMS4zNzMtMy44NjgtMS4zNzNjLTMuNjE5LDAtNi43MSwyLjc0MS03LjMxMiw2LjU4NmMtMC4zMTMsMS45MTgsMC4xMzIsMy43NTIsMS4yMiw1LjAzMQ0KCWMwLjk5OCwxLjE3NiwyLjQyNiwxLjY2Niw0LjEyNSwxLjY2NmMyLjkxNiwwLDQuNTMzLTEuODc1LDQuNTMzLTEuODc1bC0wLjE0NiwwLjkxYy0wLjA1NSwwLjM0OCwwLjIxMywwLjY2LDAuNTYyLDAuNjZoMi45NQ0KCWMwLjQ2OSwwLDAuODY1LTAuMzQsMC45MzktMC44MDNsMS43Ny0xMS4yMDlDNjcuMjcxLDEzLjM4OCw2Ny4wMDQsMTMuMDc1LDY2LjY1NCwxMy4wNzV6IE02Mi4wODksMTkuNDQ5DQoJYy0wLjMxNiwxLjg3MS0xLjgwMSwzLjEyNy0zLjY5NSwzLjEyN2MtMC45NTEsMC0xLjcxMS0wLjMwNS0yLjE5OS0wLjg4M2MtMC40ODQtMC41NzQtMC42NjgtMS4zOTEtMC41MTQtMi4zMDENCgljMC4yOTUtMS44NTUsMS44MDUtMy4xNTIsMy42Ny0zLjE1MmMwLjkzLDAsMS42ODYsMC4zMDksMi4xODQsMC44OTJDNjIuMDM0LDE3LjcyMSw2Mi4yMzIsMTguNTQzLDYyLjA4OSwxOS40NDl6Ii8+DQo8cGF0aCBmaWxsPSIjMjUzQjgwIiBkPSJNODQuMDk2LDEzLjA3NWgtMy4yOTFjLTAuMzE0LDAtMC42MDksMC4xNTYtMC43ODcsMC40MTdsLTQuNTM5LDYuNjg2bC0xLjkyNC02LjQyNQ0KCWMtMC4xMjEtMC40MDItMC40OTItMC42NzgtMC45MTItMC42NzhoLTMuMjM0Yy0wLjM5MywwLTAuNjY2LDAuMzg0LTAuNTQxLDAuNzU0bDMuNjI1LDEwLjYzOGwtMy40MDgsNC44MTENCgljLTAuMjY4LDAuMzc5LDAuMDAyLDAuOSwwLjQ2NSwwLjloMy4yODdjMC4zMTIsMCwwLjYwNC0wLjE1MiwwLjc4MS0wLjQwOEw4NC41NjQsMTMuOTdDODQuODI2LDEzLjU5Miw4NC41NTcsMTMuMDc1LDg0LjA5NiwxMy4wNzV6DQoJIi8+DQo8cGF0aCBmaWxsPSIjMTc5QkQ3IiBkPSJNOTQuOTkyLDYuNzQ5aC02Ljg0Yy0wLjQ2NywwLTAuODY1LDAuMzQtMC45MzgsMC44MDJsLTIuNzY2LDE3LjUzN2MtMC4wNTUsMC4zNDYsMC4yMTMsMC42NTgsMC41NjIsMC42NTgNCgloMy41MWMwLjMyNiwwLDAuNjA1LTAuMjM4LDAuNjU2LTAuNTYybDAuNzg1LTQuOTcxYzAuMDcyLTAuNDYzLDAuNDcxLTAuODAzLDAuOTM4LTAuODAzaDIuMTY0YzQuNTA2LDAsNy4xMDUtMi4xOCw3Ljc4NS02LjUNCgljMC4zMDctMS44OSwwLjAxMi0zLjM3NS0wLjg3My00LjQxNUM5OS4wMDQsNy4zNTMsOTcuMjgxLDYuNzQ5LDk0Ljk5Miw2Ljc0OXogTTk1Ljc4MSwxMy4xNTRjLTAuMzczLDIuNDU0LTIuMjQ4LDIuNDU0LTQuMDYyLDIuNDU0DQoJaC0xLjAzMWwwLjcyNS00LjU4M2MwLjA0My0wLjI3NywwLjI4MS0wLjQ4MSwwLjU2Mi0wLjQ4MWgwLjQ3M2MxLjIzNCwwLDIuNCwwLDMuMDAyLDAuNzA0DQoJQzk1LjgwOSwxMS42NjgsOTUuOTE4LDEyLjI5Miw5NS43ODEsMTMuMTU0eiIvPg0KPHBhdGggZmlsbD0iIzE3OUJENyIgZD0iTTExNS40MzQsMTMuMDc1aC0zLjI3M2MtMC4yODEsMC0wLjUyLDAuMjA0LTAuNTYyLDAuNDgxbC0wLjE0NSwwLjkxNmwtMC4yMy0wLjMzMg0KCWMtMC43MDktMS4wMjktMi4yODktMS4zNzMtMy44NjctMS4zNzNjLTMuNjE5LDAtNi43MDksMi43NDEtNy4zMTEsNi41ODZjLTAuMzEyLDEuOTE4LDAuMTMxLDMuNzUyLDEuMjE5LDUuMDMxDQoJYzEsMS4xNzYsMi40MjYsMS42NjYsNC4xMjUsMS42NjZjMi45MTYsMCw0LjUzMy0xLjg3NSw0LjUzMy0xLjg3NWwtMC4xNDYsMC45MWMtMC4wNTUsMC4zNDgsMC4yMTMsMC42NiwwLjU2NCwwLjY2aDIuOTQ5DQoJYzAuNDY3LDAsMC44NjUtMC4zNCwwLjkzOC0wLjgwM2wxLjc3MS0xMS4yMDlDMTE2LjA1MywxMy4zODgsMTE1Ljc4NSwxMy4wNzUsMTE1LjQzNCwxMy4wNzV6IE0xMTAuODY5LDE5LjQ0OQ0KCWMtMC4zMTQsMS44NzEtMS44MDEsMy4xMjctMy42OTUsMy4xMjdjLTAuOTQ5LDAtMS43MTEtMC4zMDUtMi4xOTktMC44ODNjLTAuNDg0LTAuNTc0LTAuNjY2LTEuMzkxLTAuNTE0LTIuMzAxDQoJYzAuMjk3LTEuODU1LDEuODA1LTMuMTUyLDMuNjctMy4xNTJjMC45MywwLDEuNjg2LDAuMzA5LDIuMTg0LDAuODkyQzExMC44MTYsMTcuNzIxLDExMS4wMTQsMTguNTQzLDExMC44NjksMTkuNDQ5eiIvPg0KPHBhdGggZmlsbD0iIzE3OUJENyIgZD0iTTExOS4yOTUsNy4yM2wtMi44MDcsMTcuODU4Yy0wLjA1NSwwLjM0NiwwLjIxMywwLjY1OCwwLjU2MiwwLjY1OGgyLjgyMmMwLjQ2OSwwLDAuODY3LTAuMzQsMC45MzktMC44MDMNCglsMi43NjgtMTcuNTM2YzAuMDU1LTAuMzQ2LTAuMjEzLTAuNjU5LTAuNTYyLTAuNjU5aC0zLjE2QzExOS41NzgsNi43NDksMTE5LjMzOCw2Ljk1MywxMTkuMjk1LDcuMjN6Ii8+DQo8cGF0aCBmaWxsPSIjMjUzQjgwIiBkPSJNNy4yNjYsMjkuMTU0bDAuNTIzLTMuMzIybC0xLjE2NS0wLjAyN0gxLjA2MUw0LjkyNywxLjI5MkM0LjkzOSwxLjIxOCw0Ljk3OCwxLjE0OSw1LjAzNSwxLjENCgljMC4wNTctMC4wNDksMC4xMy0wLjA3NiwwLjIwNi0wLjA3Nmg5LjM4YzMuMTE0LDAsNS4yNjMsMC42NDgsNi4zODUsMS45MjdjMC41MjYsMC42LDAuODYxLDEuMjI3LDEuMDIzLDEuOTE3DQoJYzAuMTcsMC43MjQsMC4xNzMsMS41ODksMC4wMDcsMi42NDRsLTAuMDEyLDAuMDc3djAuNjc2bDAuNTI2LDAuMjk4YzAuNDQzLDAuMjM1LDAuNzk1LDAuNTA0LDEuMDY1LDAuODEyDQoJYzAuNDUsMC41MTMsMC43NDEsMS4xNjUsMC44NjQsMS45MzhjMC4xMjcsMC43OTUsMC4wODUsMS43NDEtMC4xMjMsMi44MTJjLTAuMjQsMS4yMzItMC42MjgsMi4zMDUtMS4xNTIsMy4xODMNCgljLTAuNDgyLDAuODA5LTEuMDk2LDEuNDgtMS44MjUsMmMtMC42OTYsMC40OTQtMS41MjMsMC44NjktMi40NTgsMS4xMDljLTAuOTA2LDAuMjM2LTEuOTM5LDAuMzU1LTMuMDcyLDAuMzU1aC0wLjczDQoJYy0wLjUyMiwwLTEuMDI5LDAuMTg4LTEuNDI3LDAuNTI1Yy0wLjM5OSwwLjM0NC0wLjY2MywwLjgxNC0wLjc0NCwxLjMyOGwtMC4wNTUsMC4yOTlsLTAuOTI0LDUuODU1bC0wLjA0MiwwLjIxNQ0KCWMtMC4wMTEsMC4wNjgtMC4wMywwLjEwMi0wLjA1OCwwLjEyNWMtMC4wMjUsMC4wMjEtMC4wNjEsMC4wMzUtMC4wOTYsMC4wMzVINy4yNjZ6Ii8+DQo8cGF0aCBmaWxsPSIjMTc5QkQ3IiBkPSJNMjMuMDQ4LDcuNjY3TDIzLjA0OCw3LjY2N0wyMy4wNDgsNy42NjdjLTAuMDI4LDAuMTc5LTAuMDYsMC4zNjItMC4wOTYsMC41NQ0KCWMtMS4yMzcsNi4zNTEtNS40NjksOC41NDUtMTAuODc0LDguNTQ1SDkuMzI2Yy0wLjY2MSwwLTEuMjE4LDAuNDgtMS4zMjEsMS4xMzJsMCwwbDAsMEw2LjU5NiwyNi44M2wtMC4zOTksMi41MzMNCgljLTAuMDY3LDAuNDI4LDAuMjYzLDAuODE0LDAuNjk1LDAuODE0aDQuODgxYzAuNTc4LDAsMS4wNjktMC40MiwxLjE2LTAuOTlsMC4wNDgtMC4yNDhsMC45MTktNS44MzJsMC4wNTktMC4zMg0KCWMwLjA5LTAuNTcyLDAuNTgyLTAuOTkyLDEuMTYtMC45OTJoMC43M2M0LjcyOSwwLDguNDMxLTEuOTIsOS41MTMtNy40NzZjMC40NTItMi4zMjEsMC4yMTgtNC4yNTktMC45NzgtNS42MjINCglDMjQuMDIyLDguMjg2LDIzLjU3Myw3Ljk0NSwyMy4wNDgsNy42Njd6Ii8+DQo8cGF0aCBmaWxsPSIjMjIyRDY1IiBkPSJNMjEuNzU0LDcuMTUxYy0wLjE4OS0wLjA1NS0wLjM4NC0wLjEwNS0wLjU4NC0wLjE1Yy0wLjIwMS0wLjA0NC0wLjQwNy0wLjA4My0wLjYxOS0wLjExNw0KCWMtMC43NDItMC4xMi0xLjU1NS0wLjE3Ny0yLjQyNi0wLjE3N2gtNy4zNTJjLTAuMTgxLDAtMC4zNTMsMC4wNDEtMC41MDcsMC4xMTVDOS45MjcsNi45ODUsOS42NzUsNy4zMDYsOS42MTQsNy42OTlMOC4wNSwxNy42MDUNCglsLTAuMDQ1LDAuMjg5YzAuMTAzLTAuNjUyLDAuNjYtMS4xMzIsMS4zMjEtMS4xMzJoMi43NTJjNS40MDUsMCw5LjYzNy0yLjE5NSwxMC44NzQtOC41NDVjMC4wMzctMC4xODgsMC4wNjgtMC4zNzEsMC4wOTYtMC41NQ0KCWMtMC4zMTMtMC4xNjYtMC42NTItMC4zMDgtMS4wMTctMC40MjlDMjEuOTQxLDcuMjA4LDIxLjg0OCw3LjE3OSwyMS43NTQsNy4xNTF6Ii8+DQo8cGF0aCBmaWxsPSIjMjUzQjgwIiBkPSJNOS42MTQsNy42OTljMC4wNjEtMC4zOTMsMC4zMTMtMC43MTQsMC42NTItMC44NzZjMC4xNTUtMC4wNzQsMC4zMjYtMC4xMTUsMC41MDctMC4xMTVoNy4zNTINCgljMC44NzEsMCwxLjY4NCwwLjA1NywyLjQyNiwwLjE3N2MwLjIxMiwwLjAzNCwwLjQxOCwwLjA3MywwLjYxOSwwLjExN2MwLjIsMC4wNDUsMC4zOTUsMC4wOTUsMC41ODQsMC4xNQ0KCWMwLjA5NCwwLjAyOCwwLjE4NywwLjA1NywwLjI3OCwwLjA4NmMwLjM2NSwwLjEyMSwwLjcwNCwwLjI2NCwxLjAxNywwLjQyOWMwLjM2OC0yLjM0Ny0wLjAwMy0zLjk0NS0xLjI3Mi01LjM5Mg0KCUMyMC4zNzgsMC42ODIsMTcuODUzLDAsMTQuNjIyLDBoLTkuMzhjLTAuNjYsMC0xLjIyMywwLjQ4LTEuMzI1LDEuMTMzTDAuMDEsMjUuODk4Yy0wLjA3NywwLjQ5LDAuMzAxLDAuOTMyLDAuNzk1LDAuOTMyaDUuNzkxDQoJbDEuNDU0LTkuMjI1TDkuNjE0LDcuNjk5eiIvPg0KPC9zdmc+DQo="/>;
+const LogoBizum=()=><img alt="Bizum" className="h-[18px] w-auto" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIyIiBoZWlnaHQ9IjM2IiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgogIDxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNNTkuODYyNSAxMi44MjU3Yy0xLjAzNDcgMC0xLjg3MDQuODM1OC0xLjg3MDQgMS44MzA4djEzLjgxMTNjMCAxLjAzNDguODM1NyAxLjg3MDcgMS44NzA0IDEuODcwN3MxLjg3MDQtLjgzNTkgMS44NzA0LTEuODcwN1YxNC42NTY1YzAtLjk5NS0uODM1Ny0xLjgzMDgtMS44NzA0LTEuODMwOFptLS4wMDAxLTYuODg1NjFjLTEuMTU0IDAtMi4xMDkxLjk1NTI0LTIuMTA5MSAyLjEwOTUgMCAxLjE1NDI1Ljk1NTEgMi4xNDkzMSAyLjEwOTEgMi4xNDkzMSAxLjE1NDEgMCAyLjEwOTItLjk1NTI2IDIuMTA5Mi0yLjE0OTMxIDAtMS4xNTQyNi0uOTU1MS0yLjEwOTUtMi4xMDkyLTIuMTA5NVpNNzguMDg5IDE0LjY1NjZjMC0xLjE1NDMtLjkxNTMtMS41OTIxLTEuNzUxLTEuNTkyMWgtOS4yNzI1Yy0uOTE1MyAwLTEuNjMxNi43MTY0LTEuNjMxNiAxLjU5MjEgMCAuOTE1NC43MTYzIDEuNjMxOSAxLjYzMTYgMS42MzE5aDYuMDg4OGwtNy44Nzk2IDEwLjk4NTNjLS4yMzg4LjMxODQtLjM1ODEuNzU2Mi0uMzU4MSAxLjExNDQgMCAxLjE1NDMuOTE1MyAxLjc5MTEgMS43MTEyIDEuNzkxMWg5LjgyOTZjLjkxNTMgMCAxLjYzMTYtLjcxNjQgMS42MzE2LTEuNjMxOSAwLS45MTU0LS43MTYzLTEuNjMxOC0xLjYzMTYtMS42MzE4aC02LjYwNjJsNy43MjA0LTEwLjc0NjZjLjM5OC0uNTU3Mi41MTc0LTEuMDM0OC41MTc0LTEuNTEyNFptLTI3LjMgOC42NzY5YzAgMi4yNjg3LS45OTQ5IDMuNjYxOC0zLjI2MzMgMy42NjE4LTIuMjY4MyAwLTMuMjIzNC0xLjM5MzEtMy4yMjM0LTMuNjYxOHYtNy4wNDVoMy4zODI2YzIuNzQ1OSAwIDMuMTA0MSAxLjUxMjUgMy4xMDQxIDMuMTg0MnYzLjg2MDhabTMuNzQwOC0zLjk0MDRjMC0zLjg2MDgtMi4wMjk2LTYuMzY4My02Ljc2NTMtNi4zNjgzaC0zLjQyMjRWNy44MTA3OGMwLTEuMDM0ODUtLjgzNTctMS44NzA2OS0xLjgzMDYtMS44NzA2OS0xLjAzNDcgMC0xLjg3MDQuODM1ODQtMS44NzA0IDEuODcwNjlWMjMuMzMzNWMwIDMuODYwOCAyLjA2OTMgNy4wMDUxIDYuOTY0MiA3LjAwNTEgNC44NTUxIDAgNi45NjQzLTMuMTg0MSA2Ljk2NDMtNy4wMDUxdi0zLjk0MDRoLS4wMzk4Wm0zOC4xNjQyLTYuNTY3NGMtMS4wMzQ2IDAtMS44NzA0LjgzNTgtMS44NzA0IDEuODcwNnY4LjYzNzFjMCAyLjI2ODctLjk5NDkgMy42NjE3LTMuMjYzMiAzLjY2MTctMi4yNjg0IDAtMy4yMjM1LTEuMzkzLTMuMjIzNS0zLjY2MTd2LTguNjM3MWMwLTEuMDM0OC0uODM1Ny0xLjg3MDYtMS44MzA2LTEuODcwNi0xLjAzNDcgMC0xLjg3MDQuODM1OC0xLjg3MDQgMS44NzA2djguNjM3MWMwIDMuODYwNyAyLjA2OTQgNy4wMDUxIDYuOTY0MyA3LjAwNTEgNC44NTUxIDAgNi45NjQyLTMuMTg0MiA2Ljk2NDItNy4wMDUxdi04LjYzNzFjLS4wMzk3LTEuMDM0OC0uODc1NS0xLjg3MDYtMS44NzA0LTEuODcwNlptMjguMzc0IDcuMDQ1MWMwLTMuODYwOC0xLjc5LTcuMDA1Mi02LjY0NS03LjAwNTItMi4xODkgMC0zLjc0MS42MzY5LTQuODE2IDEuNzExNS0xLjA3NC0xLjAzNDgtMi42MjYtMS43MTE1LTQuODE1LTEuNzExNS00Ljg1NTIgMC02LjY0NiAzLjE4NDItNi42NDYgNy4wMDUydjguNjM3YzAgMS4wMzQ4LjgzNTcgMS44NzA3IDEuODMwNiAxLjg3MDcgMS4wMzQ0IDAgMS44NzA0LS44MzU5IDEuODcwNC0xLjg3MDd2LTguNjM3YzAtMi4yNjg3LjcxNi0zLjY2MTggMi45NDUtMy42NjE4IDIuMjY4IDAgMi45NDUgMS4zOTMxIDIuOTQ1IDMuNjYxOHY4LjYzN2MwIDEuMDM0OC44MzYgMS44NzA3IDEuODMgMS44NzA3IDEuMDM1IDAgMS44NzEtLjgzNTkgMS44NzEtMS44NzA3di04LjYzN2MwLTIuMjY4Ny43MTYtMy42NjE4IDIuOTQ1LTMuNjYxOCAyLjI2OCAwIDIuOTQ1IDEuMzkzMSAyLjk0NSAzLjY2MTh2OC42MzdjMCAxLjAzNDguODM1IDEuODcwNyAxLjgzIDEuODcwNyAxLjAzNSAwIDEuODcxLS44MzU5IDEuODcxLTEuODcwN2wuMDM5LTguNjM3Wk02LjYxNTY3IDEyLjg2NTVjMS4zMTMyNy45NTUzIDMuMTQzODcuNjc2NyA0LjA5ODkzLS42MzY4bDMuNDIyNS00LjczNjQzYy45NTUxLTEuMzEzNDYuNjc2NS0zLjE0NDM0LS42MzY3LTQuMDk5NTktMS4zMTMzLS45NTUyNC0zLjE0MzktLjY3NjYzLTQuMDk5MDIuNjM2ODNMNS45MzkxNCA4Ljc2NTkzYy0uOTE1MyAxLjMxMzQ3LS42MzY3MyAzLjE0NDM3LjY3NjUzIDQuMDk5NTdaTTIyLjI5NTIgNi4xNzg4MWMtMS4zMTMzLS45NTUyNC0zLjE0MzktLjY3NjYzLTQuMDk5LjYzNjgzTDQuNDI2ODUgMjUuNzYxM2MtLjk1NTEgMS4zMTM1LS42NzY1MyAzLjE0NDQuNjM2NzMgNC4wOTk2IDEuMzEzMjYuOTU1MyAzLjE0Mzg3LjY3NjcgNC4wOTg5Ny0uNjM2OEwyMi45MzE5IDEwLjI3ODRjLjk5NDktMS4zMTM0NS42NzY1LTMuMTQ0MzQtLjYzNjctNC4wOTk1OVpNNS4zMDI0IDQuNjY2MzdjLjk1NTEtMS4zMTM0Ni42NzY1Mi0zLjE0NDM1LS42MzY3NC00LjA5OTU5MUMzLjM1MjQtLjM4ODQ2NiAxLjUyMTc5LS4xMDk4NTMuNTY2NjkzIDEuMjAzNjFjLS45NTUxIDEuMzEzNDYtLjY3NjUyOSAzLjE0NDM1LjYzNjczNyA0LjA5OTU5IDEuMzEzMjYuOTU1MjUgMy4xNDM4Ny42NzY2MyA0LjA5ODk3LS42MzY4M1pNMjYuMTk1MiAzMC42OTY4Yy0xLjMxMzItLjk1NTMtMy4xNDM4LS42NzY2LTQuMDk4OS42MzY4LS45NTUxIDEuMzEzNS0uNjc2NiAzLjE0NDQuNjM2NyA0LjA5OTYgMS4zMTMzLjk1NTMgMy4xNDM5LjY3NjYgNC4wOTktLjYzNjguOTU1MS0xLjMxMzUuNjc2NS0zLjE0NDQtLjYzNjgtNC4wOTk2Wm0tNS4zNzI0LTcuNTIyNmMtMS4zMTMyLS45NTUyLTMuMTQzOC0uNjc2Ni00LjA5ODkuNjM2OWwtMy40NjIzIDQuNzM2NGMtLjk1NTEgMS4zMTM0LS42NzY1IDMuMTQ0My42MzY3IDQuMDk5NiAxLjMxMzMuOTU1MiAzLjE0MzkuNjc2NiA0LjA5OS0uNjM2OWwzLjQ2MjMtNC43MzY0Yy45NTUxLTEuMzEzNC42NzY1LTMuMTQ0My0uNjM2OC00LjA5OTZaIiBmaWxsPSIjMDVDMEM3Ii8+Cjwvc3ZnPgo="/>;
+const LogoGPay=()=><img alt="Google Pay" className="h-[18px] w-auto" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9Im5vIj8+CjxzdmcKICAgd2lkdGg9IjY0IgogICBoZWlnaHQ9IjIzLjk5OTk5OCIKICAgdmlld0JveD0iMCAwIDY0IDIzLjk5OTk5OCIKICAgZmlsbD0ibm9uZSIKICAgdmVyc2lvbj0iMS4xIgogICBpZD0ic3ZnNCIKICAgc29kaXBvZGk6ZG9jbmFtZT0iZ29vZ2xlLXBheS1ncmFkaWVudC5zdmciCiAgIGlua3NjYXBlOnZlcnNpb249IjEuNC4zICgwZDE1Zjc1LCAyMDI1LTEyLTI1KSIKICAgeG1sbnM6aW5rc2NhcGU9Imh0dHA6Ly93d3cuaW5rc2NhcGUub3JnL25hbWVzcGFjZXMvaW5rc2NhcGUiCiAgIHhtbG5zOnNvZGlwb2RpPSJodHRwOi8vc29kaXBvZGkuc291cmNlZm9yZ2UubmV0L0RURC9zb2RpcG9kaS0wLmR0ZCIKICAgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiCiAgIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIKICAgeG1sbnM6c3ZnPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPHNvZGlwb2RpOm5hbWVkdmlldwogICAgIGlkPSJuYW1lZHZpZXc0IgogICAgIHBhZ2Vjb2xvcj0iI2ZmZmZmZiIKICAgICBib3JkZXJjb2xvcj0iIzAwMDAwMCIKICAgICBib3JkZXJvcGFjaXR5PSIwLjI1IgogICAgIGlua3NjYXBlOnNob3dwYWdlc2hhZG93PSIyIgogICAgIGlua3NjYXBlOnBhZ2VvcGFjaXR5PSIwLjAiCiAgICAgaW5rc2NhcGU6cGFnZWNoZWNrZXJib2FyZD0iMCIKICAgICBpbmtzY2FwZTpkZXNrY29sb3I9IiNkMWQxZDEiCiAgICAgaW5rc2NhcGU6em9vbT0iMjIuNjI3NDE3IgogICAgIGlua3NjYXBlOmN4PSIzMC4yOTUxMDYiCiAgICAgaW5rc2NhcGU6Y3k9IjI2Ljk1ODQ0NiIKICAgICBpbmtzY2FwZTp3aW5kb3ctd2lkdGg9IjI0OTYiCiAgICAgaW5rc2NhcGU6d2luZG93LWhlaWdodD0iMTU1OCIKICAgICBpbmtzY2FwZTp3aW5kb3cteD0iLTExIgogICAgIGlua3NjYXBlOndpbmRvdy15PSItMTEiCiAgICAgaW5rc2NhcGU6d2luZG93LW1heGltaXplZD0iMSIKICAgICBpbmtzY2FwZTpjdXJyZW50LWxheWVyPSJnMSIgLz4KICA8bWFzawogICAgIGlkPSJtYXNrMF83MzMyXzI1NjkiCiAgICAgbWFza1VuaXRzPSJ1c2VyU3BhY2VPblVzZSIKICAgICB4PSIyIgogICAgIHk9IjIiCiAgICAgd2lkdGg9IjIwIgogICAgIGhlaWdodD0iMjAiPgogICAgPHBhdGgKICAgICAgIGQ9Im0gMjEuMjk5MywxMC4xNzY1IGggLTkuMzYwNSB2IDMuNjM4IGggNS4zODUgYyAtMC4xNzE3LDEuMzM2OSAtMC45NzU4LDIuNTM3NSAtMi4wMzI5LDMuMjQ2OSAtMC44ODU1LDAuNjAwMyAtMi4wMTQ5LDAuOTY0MSAtMy4zNTIxLDAuOTY0MSAtMi41ODQxMSwwIC00Ljc3OTY3LC0xLjc1NTQgLTUuNTY1NzQsLTQuMTIwMSAtMC4xOTg3NywtMC42MDAyIC0wLjMxNjIzLC0xLjIzNjkgLTAuMzE2MjMsLTEuOTAwOCAwLC0wLjY2NCAwLjExNzQ2LC0xLjMwMDYgMC4zMTYyMywtMS45MDA5IDAuNzg2MDcsLTIuMzY0NzEgMi45ODE2MywtNC4xMjAwNSA1LjU2NTc0LC00LjEyMDA1IDEuNDYzNywwIDIuNzY0OCwwLjUwOTMyIDMuODAzOCwxLjQ5MTU5IEwgMTguNTg4Nyw0LjYxMDMgQyAxNi44NjMsMi45OTEzOSAxNC42MjIyLDIuMDAwMDMgMTEuOTM4OCwyLjAwMDAzIDguMDUzNjIsMS45OTA5MyA0LjcwMTU0LDQuMjM3NDEgMy4wNjYxNiw3LjUxMTYyIDIuMzg4NTIsOC44NTc2OCAyLDEwLjM3NjYgMiwxMS45OTU1IDIsMTMuNjE0NCAyLjM4ODUyLDE1LjEzMzMgMy4wNjYxNiwxNi40NzkzIDQuNzAxNTQsMTkuNzUzNSA4LjA1MzYyLDIyIDExLjkzODgsMjIgYyAyLjY4MzQsMCA0LjkzMzIsLTAuODkxMyA2LjU3NzYsLTIuNDE5MyAxLjg3OTQsLTEuNzQ2MiAyLjk2MzYsLTQuMzExIDIuOTYzNiwtNy4zNTc5IDAsLTAuNzA5NCAtMC4wNjMyLC0xLjM5MTUgLTAuMTgwNywtMi4wNDYzIHoiCiAgICAgICBmaWxsPSIjZmZmZmZmIgogICAgICAgaWQ9InBhdGgxIiAvPgogIDwvbWFzaz4KICA8ZwogICAgIG1hc2s9InVybCgjbWFzazBfNzMzMl8yNTY5KSIKICAgICBpZD0iZzEiCiAgICAgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTIsLTIuMDAwMDAyNSkiPgogICAgPHJlY3QKICAgICAgIHg9IjEuMDk2NjgiCiAgICAgICB5PSIxLjA4MTU0IgogICAgICAgd2lkdGg9IjIxLjY4NDYwMSIKICAgICAgIGhlaWdodD0iMjEuODI4MSIKICAgICAgIGZpbGw9InVybCgjcGF0dGVybjBfNzMzMl8yNTY5KSIKICAgICAgIGlkPSJyZWN0MSIgLz4KICA8L2c+CiAgPHBhdGgKICAgICBkPSJNIDI2LDE4LjY2OTQ5OCBWIDAuOTk5OTk3NTUgaCA1Ljk5OCBjIDEuMDU2NiwwIDIuMDE1NiwwLjIzMDMyOTk1IDIuODc3MSwwLjY5MDk4OTk1IDAuODYxNSwwLjQ0NDIgMS41NDQyLDEuMDc3NjEgMi4wNDgxLDEuOTAwMjEgMC41MjAyLDAuODA2MTUgMC43ODAyLDEuNzQzOTIgMC43ODAyLDIuODEzMzEgMCwxLjA1MjkzIC0wLjI2LDEuOTkwNjkgLTAuNzgwMiwyLjgxMzI5IC0wLjUwMzksMC44MjI2MDA1IC0xLjE4NjYsMS40NjQyMDA1IC0yLjA0ODEsMS45MjQ5MDA1IC0wLjg2MTUsMC40NDQyIC0xLjgyMDUsMC42NjYzIC0yLjg3NzEsMC42NjYzIGggLTMuMzE2IHYgNi44NjA1IHogbSAyLjY4MiwtOS40MjcwMDA1IGggMy4zODkyIGMgMC42MzM5LDAgMS4xNzAzLC0wLjEzMTYgMS42MDkyLC0wLjM5NDkgMC40Mzg5LC0wLjI3OTYgMC43NzIxLC0wLjYzMzQgMC45OTk3LC0xLjA2MTEyIDAuMjQzOCwtMC40NDQyMSAwLjM2NTcsLTAuOTA0ODYgMC4zNjU3LC0xLjM4MTk3IDAsLTAuNDc3MTEgLTAuMTIxOSwtMC45Mjk1NSAtMC4zNjU3LC0xLjM1NzMgLTAuMjI3NiwtMC40Mjc3NSAtMC41NjA4LC0wLjc4MTQ3IC0wLjk5OTcsLTEuMDYxMTYgLTAuNDM4OSwtMC4yNzk2OCAtMC45NzUzLC0wLjQxOTUzIC0xLjYwOTIsLTAuNDE5NTMgSCAyOC42ODIgWiIKICAgICBmaWxsPSIjMjAyMTI0IgogICAgIGlkPSJwYXRoMiIgLz4KICA8cGF0aAogICAgIGQ9Im0gNDMuNDQwMywxOS4wNjQzOTggYyAtMC45MTAzLDAgLTEuNzA2NywtMC4xODEgLTIuMzg5NSwtMC41NDI5IC0wLjY4MjcsLTAuMzYyIC0xLjIyNzIsLTAuODU1NiAtMS42MzM2LC0xLjQ4MDcgLTAuMzkwMSwtMC42NDE3IC0wLjU4NTEsLTEuMzczOCAtMC41ODUxLC0yLjE5NjQgMCwtMC45MDQ4IDAuMjI3NSwtMS42Njk5IDAuNjgyNywtMi4yOTUgMC40NzE0LC0wLjYyNTIgMS4wODksLTEuMTAyMyAxLjg1MywtMS40MzE0IDAuNzgwMiwtMC4zMjkgMS42NDE4LC0wLjQ5MzUgMi41ODQ1LC0wLjQ5MzUgMC41MzY0LDAgMS4wMjQxLDAuMDQxMSAxLjQ2MywwLjEyMzQgMC40Mzg4LDAuMDY1OCAwLjgyOSwwLjE0OCAxLjE3MDMsMC4yNDY3IDAuMzQxNCwwLjA5ODcgMC42MDk2LDAuMjA1NyAwLjgwNDYsMC4zMjA5IHYgLTAuNjY2NCBjIDAsLTAuODIyNjAwNSAtMC4yOTI2LC0xLjQ4MDYwMDUgLTAuODc3NywtMS45NzQyMDA1IC0wLjU4NTIsLTAuNDkzNiAtMS4zNDExLC0wLjc0MDM1IC0yLjI2NzYsLTAuNzQwMzUgLTAuNjMzOSwwIC0xLjIzNTMsMC4xNDgwNSAtMS44MDQzLDAuNDQ0MjUgLTAuNTY4OSwwLjI3OTYgLTEuMDMyMSwwLjY2NjMgLTEuMzg5OCwxLjE1OTggbCAtMS43Nzk4LC0xLjQwNjYgYyAwLjM1NzYsLTAuNTEwMDQgMC43ODgzLC0wLjk0NjAyIDEuMjkyMiwtMS4zMDc5NyAwLjUyMDIsLTAuMzYxOTQgMS4wOTcyLC0wLjY0MTYzIDEuNzMxMSwtMC44MzkwNSAwLjYzNCwtMC4xOTc0MyAxLjMwODYsLTAuMjk2MTQgMi4wMjM4LC0wLjI5NjE0IDEuNzg4LDAgMy4xNjk2LDAuNDUyNDMgNC4xNDQ5LDEuMzU3MyAwLjk3NTMsMC44ODg0MSAxLjQ2MywyLjEzODc2IDEuNDYzLDMuNzUxMDYwNSB2IDcuODcyMyBoIC0yLjUzNTggdiAtMS41NTQ3IGggLTAuMTQ2MyBjIC0wLjIyNzUsMC4zMjkgLTAuNTI4MywwLjY0MTYgLTAuOTAyMSwwLjkzNzggLTAuMzU3NiwwLjI5NjEgLTAuNzgwMiwwLjUzNDcgLTEuMjY3OSwwLjcxNTYgLTAuNDg3NiwwLjE5NzUgLTEuMDMyMiwwLjI5NjIgLTEuNjMzNiwwLjI5NjIgeiBtIDAuNDYzMywtMi4xNzE3IGMgMC42ODI3LDAgMS4yODQxLC0wLjE2NDUgMS44MDQyLC0wLjQ5MzYgMC41MjAyLC0wLjMyOSAwLjkyNjYsLTAuNzU2OCAxLjIxOTIsLTEuMjgzMiAwLjMwODgsLTAuNTQyOSAwLjQ2MzIsLTEuMTI3IDAuNDYzMiwtMS43NTIyIC0wLjM3MzgsLTAuMjEzOCAtMC44MTI3LC0wLjM4NjYgLTEuMzE2NiwtMC41MTgyIC0wLjUwMzksLTAuMTQ4MSAtMS4wNDg1LC0wLjIyMjEgLTEuNjMzNiwtMC4yMjIxIC0xLjA1NjYsMCAtMS44MTI0LDAuMjEzOSAtMi4yNjc2LDAuNjQxNiAtMC40NTUxLDAuNDI3OCAtMC42ODI3LDAuOTYyNSAtMC42ODI3LDEuNjA0MSAwLDAuNTkyMyAwLjIxMTMsMS4wNzc2IDAuNjM0LDEuNDU2IDAuNDM4OCwwLjM3ODQgMS4wMzIxLDAuNTY3NiAxLjc3OTksMC41Njc2IHoiCiAgICAgZmlsbD0iIzIwMjEyNCIKICAgICBpZD0icGF0aDMiIC8+CiAgPHBhdGgKICAgICBkPSJtIDU2LjU4NzgsMjMuMzgyOTk4IGMgLTAuMDQ4NywwLjExNTIgLTAuMTA1NiwwLjIzMDQgLTAuMTcwNywwLjM0NTUgLTAuMDQ4NywwLjEzMTcgLTAuMDgxMiwwLjIyMjEgLTAuMDk3NSwwLjI3MTUgaCAtMi44MDM5IGMgMC4wODEyLC0wLjE4MSAwLjE5NSwtMC40MzYgMC4zNDEzLC0wLjc2NSAwLjE2MjYsLTAuMzI5MSAwLjMxNywtMC42NTgxIDAuNDYzMywtMC45ODcxIDAuMDk3NSwtMC4yMTM5IDAuMTk1LC0wLjQ0NDMgMC4yOTI2LC0wLjY5MSAwLjExMzcsLTAuMjQ2OCAwLjIyNzUsLTAuNTAxOCAwLjM0MTMsLTAuNzY1MSAwLjEzMDEsLTAuMjYzMiAwLjI1MiwtMC41MTgyIDAuMzY1NywtMC43NjUgbCAwLjkyNjYsLTIuMDQ4MyAtNS4xOTM0LC0xMS44OTQ4MTA1IGggMi45MjU4IGwgMy41NTk4LDguNTg4MDEwNSBoIDAuMTIxOSBMIDYxLjA5ODUsNi4wODM2ODc1IEggNjQgTCA1Ny41NjMxLDIxLjA4Nzk5OCBjIC0wLjExMzgsMC4yNzk3IC0wLjI0MzgsMC41NzU4IC0wLjM5MDEsMC44ODg0IC0wLjEzLDAuMzEyNiAtMC4yNTIsMC41OTIzIC0wLjM2NTcsMC44MzkgLTAuMDk3NiwwLjI2MzMgLTAuMTcwNywwLjQ1MjUgLTAuMjE5NSwwLjU2NzYgeiIKICAgICBmaWxsPSIjMjAyMTI0IgogICAgIGlkPSJwYXRoNCIgLz4KICA8ZGVmcwogICAgIGlkPSJkZWZzNCI+CiAgICA8cGF0dGVybgogICAgICAgaWQ9InBhdHRlcm4wXzczMzJfMjU2OSIKICAgICAgIHBhdHRlcm5Db250ZW50VW5pdHM9Im9iamVjdEJvdW5kaW5nQm94IgogICAgICAgd2lkdGg9IjEiCiAgICAgICBoZWlnaHQ9IjEiPgogICAgICA8dXNlCiAgICAgICAgIHhsaW5rOmhyZWY9IiNpbWFnZTBfNzMzMl8yNTY5IgogICAgICAgICB0cmFuc2Zvcm09InNjYWxlKDAuMDQxNjY2NykiCiAgICAgICAgIGlkPSJ1c2U0IiAvPgogICAgPC9wYXR0ZXJuPgogICAgPGltYWdlCiAgICAgICBpZD0iaW1hZ2UwXzczMzJfMjU2OSIKICAgICAgIHdpZHRoPSIyNCIKICAgICAgIGhlaWdodD0iMjQiCiAgICAgICBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIgogICAgICAgeGxpbms6aHJlZj0iZGF0YTppbWFnZS9wbmc7YmFzZTY0LGlWQk9SdzBLR2dvQUFBQU5TVWhFVWdBQUFCZ0FBQUFZQ0FZQUFBRGdkejM0QUFBQUNYQklXWE1BQUFzU0FBQUxFZ0hTM1g3OEFBQUQva2xFUVZSSWlZV1ZUMjhjUlJERmY5WGRzenV6WHNkMkhNbE9pQ1VRQWlGdUhMam55a2ZpZy9FSk9DRXUvQkVTUWtBZ0N0aHgvTis3TzdzejAvVTR6SHAzSGNtaHBOYlV6UFM4cW5yMXFzZjA5Y2ZpdW9RbVFqYTRxYUFMdmQ4a0VJREIzVVVBQVRBVUJrQkdHRmlBV0dIS3lCS1dHd1FrOXVmOXgzV0NlWUt5NllIYkNObEJCbTVMY091aldBUWlSc0JqaVN6MEFRQlp4RENVS29TUjJKdURBKzBXN0MyRFhRVW92QWZPb2M5NEJiN00xaUpZZ3BENmIwTEJuUWtRaHJrVFZ1VnZMMVlicU5xMWYvZitmYmJNL2wxVFNDU2V6Q0MxUFQxMWhPZ3dHOERNbDMxUXY5cTQ0aDdyQzlJS2VKMkVWdmVHTEJCNDNNTEJISkxEMHhvT2FraUNKM040MUVBVVZMbC90bVJKSzFpeDBmblZjNEJzQVJGWTE3YS9RZEZkTHdES2J1MEgzV2RNNzhMZXQyeEdZaFFoQVNOQm15SFZNR3VncmlHMitNa1QzcVpEVHFwblhHb1hwMWVRTFBKUi9XYWxvSmZWMFVaVkFBRlpJSkVTQkljT0dBRzVneUpEVThDakJXM252Rnc4NTV2QlYvd1dQcUZoc09LNHozOHBZWXdnRVhCTUlpbHowRnlTVnZXTWdBYW9CRkdvenN4dmgzVGJOZGZEeE90d3lGOTJSR1BEQnlreENhTmZ5VE92eXFja2ViUFVNMWhwNEtBaFhFd2U4MGY1T2Q4dFhuQVNQK1NNUFRyaWcrQjMzZEN5dWh3Q0JuMEFDNmt2MlFJS2dpeXV5MTErTHI3Z3gvQWxwenpua3YwbC8rOHhlMmRtcEEyS05zeVRZYU9XNDNURTIzVElhWDVHNnc5VDgyQkZaaVFCcGc0UmNEa05RZ3FjeTZoMmYySXZCdXJacDF6ZmZrYmJQRVlxbG5RNG14Tmg5L1M3OXBNQWwrT0ltY1NOWUNhWUZjZU1kcjdsZyszdm1WKytZTjVXdE8wT3FOZ0FGLzkzbENTQVRrNjNJVDJBZWJoaHU1eXk3eVhIMVZOaW1HSG93Ykc2SDJwOWx5WnVUQ1ZxeEZ4d0lpTVQrTVdIWEdqSWhWZWNxdVJtL0RzVEcrQmVrbjBBU2xnZVlWNWdLdWpNS1hMRklBOEJFZFMzTjUwNlhFaVVCbjg3VEFWWEdITmwvdldTUzkvaVpERGhZdmNIYm5kL0pXdEFiZzZnMjhZV2gxZzNKblpqWXQ0aStJU3R4UzZZR0xaYkJJVzFpczU4ZVZYZ1VwRXJDczY4NUVvbEY3R2hIcjJpMDZoZjBhRzdoY0V0Vmg4UjI0YllaYXI1UGsycUdlU3liN1VDNmFXTE04RkV4aFRqbFZkY01lUmFKU2Q2eE5USFpDVmF5cjVsS2docGlwUWd6c0dINUxEQTQ0SWlENGs0MHpqSHphbWFNZWxQd1ptTUljWnJEZmxIWTBUZ2pYYTU4aDFFcEdHTU5FUkVVbWpKYnVTd0lKamo2UWJhSFJoY1VxdEFZWS9PQWprNFFiWStyaSswbnRLSjFrUFZiUGhoUTBNaGJCenB4ZFY2ZjVxdmR0WEZoSFRzeGprRHBpcVlxZUJNWTZZYUxkY1dMU1dkQmt2VkJ5UXc2N0Fna0tPd0FOdUNPRU94UmtxNFRlaHlRY0JKNXlUT05VUUVyaGh6bzIxYUZkUjZ4RUlWSWkzUG9QN1BaU1pNd2trRXk1QW11Q0pTUWRZQXpHbVZ5QmplanZrUFdQa1hqbldMbFhnQUFBQUFTVVZPUks1Q1lJST0iIC8+CiAgPC9kZWZzPgo8L3N2Zz4K"/>;
+const LogoApplePay=()=><img alt="Apple Pay" className="h-[17px] w-auto" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPCEtLSBHZW5lcmF0b3I6IEFkb2JlIElsbHVzdHJhdG9yIDIxLjAuMCwgU1ZHIEV4cG9ydCBQbHVnLUluIC4gU1ZHIFZlcnNpb246IDYuMDAgQnVpbGQgMCkgIC0tPgo8c3ZnIHZlcnNpb249IjEuMSIgYmFzZVByb2ZpbGU9InRpbnkiIGlkPSJMYXllcl8xIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIgoJIHg9IjBweCIgeT0iMHB4IiB2aWV3Qm94PSIwIDAgNTEyIDIxMC4yIiB4bWw6c3BhY2U9InByZXNlcnZlIj4KPHBhdGggaWQ9IlhNTElEXzM0XyIgZD0iTTkzLjYsMjcuMUM4Ny42LDM0LjIsNzgsMzkuOCw2OC40LDM5Yy0xLjItOS42LDMuNS0xOS44LDktMjYuMWM2LTcuMywxNi41LTEyLjUsMjUtMTIuOQoJQzEwMy40LDEwLDk5LjUsMTkuOCw5My42LDI3LjEgTTEwMi4zLDQwLjljLTEzLjktMC44LTI1LjgsNy45LTMyLjQsNy45Yy02LjcsMC0xNi44LTcuNS0yNy44LTcuM2MtMTQuMywwLjItMjcuNiw4LjMtMzQuOSwyMS4yCgljLTE1LDI1LjgtMy45LDY0LDEwLjYsODVjNy4xLDEwLjQsMTUuNiwyMS44LDI2LjgsMjEuNGMxMC42LTAuNCwxNC44LTYuOSwyNy42LTYuOWMxMi45LDAsMTYuNiw2LjksMjcuOCw2LjcKCWMxMS42LTAuMiwxOC45LTEwLjQsMjYtMjAuOGM4LjEtMTEuOCwxMS40LTIzLjMsMTEuNi0yMy45Yy0wLjItMC4yLTIyLjQtOC43LTIyLjYtMzQuM2MtMC4yLTIxLjQsMTcuNS0zMS42LDE4LjMtMzIuMgoJQzEyMy4zLDQyLjksMTA3LjcsNDEuMywxMDIuMyw0MC45IE0xODIuNiwxMS45djE1NS45aDI0LjJ2LTUzLjNoMzMuNWMzMC42LDAsNTIuMS0yMSw1Mi4xLTUxLjRjMC0zMC40LTIxLjEtNTEuMi01MS4zLTUxLjJIMTgyLjZ6CgkgTTIwNi44LDMyLjNoMjcuOWMyMSwwLDMzLDExLjIsMzMsMzAuOWMwLDE5LjctMTIsMzEtMzMuMSwzMWgtMjcuOFYzMi4zeiBNMzM2LjYsMTY5YzE1LjIsMCwyOS4zLTcuNywzNS43LTE5LjloMC41djE4LjdoMjIuNFY5MC4yCgljMC0yMi41LTE4LTM3LTQ1LjctMzdjLTI1LjcsMC00NC43LDE0LjctNDUuNCwzNC45aDIxLjhjMS44LTkuNiwxMC43LTE1LjksMjIuOS0xNS45YzE0LjgsMCwyMy4xLDYuOSwyMy4xLDE5LjZ2OC42bC0zMC4yLDEuOAoJYy0yOC4xLDEuNy00My4zLDEzLjItNDMuMywzMy4yQzI5OC40LDE1NS42LDMxNC4xLDE2OSwzMzYuNiwxNjl6IE0zNDMuMSwxNTAuNWMtMTIuOSwwLTIxLjEtNi4yLTIxLjEtMTUuN2MwLTkuOCw3LjktMTUuNSwyMy0xNi40CglsMjYuOS0xLjd2OC44QzM3MS45LDE0MC4xLDM1OS41LDE1MC41LDM0My4xLDE1MC41eiBNNDI1LjEsMjEwLjJjMjMuNiwwLDM0LjctOSw0NC40LTM2LjNMNTEyLDU0LjdoLTI0LjZsLTI4LjUsOTIuMWgtMC41CglsLTI4LjUtOTIuMWgtMjUuM2w0MSwxMTMuNWwtMi4yLDYuOWMtMy43LDExLjctOS43LDE2LjItMjAuNCwxNi4yYy0xLjksMC01LjYtMC4yLTcuMS0wLjR2MTguN0M0MTcuMywyMTAsNDIzLjMsMjEwLjIsNDI1LjEsMjEwLjJ6CgkiLz4KPGc+CjwvZz4KPGc+CjwvZz4KPGc+CjwvZz4KPGc+CjwvZz4KPGc+CjwvZz4KPGc+CjwvZz4KPC9zdmc+Cg=="/>;
 const LogoTransfer=()=><span className="text-[14px] font-semibold leading-none text-[#13201A]">{tx.transfer}</span>;
 const PAY_LOGOS=[['visa',LogoVisa],['mc',LogoMC],['bizum',LogoBizum],['gpay',LogoGPay],['applepay',LogoApplePay],['transfer',LogoTransfer],['paypal',LogoPayPal]];
 function PayBadges({className='',noTransfer=false,small=false}){
@@ -1868,6 +1883,8 @@ function centralEmail(b,bookings){
     `Pasajeros: ${b.pax}`,
     ...(b.cars&&b.cars.length?[`Vehículos: ${b.cars.join(' + ')}`]:[]),
     ...(lug.h?[`Equipaje de mano o mochilas: ${lug.h}`]:[]),
+    ...(lug.d?[`Bolsas de viaje: ${lug.d}`]:[]),
+    ...LUG_BIG.slice(0,3).filter(x=>lug[x[0]]).map(x=>`${x[1]}: ${lug[x[0]]}`),
     `Maletas: ${lug.s} pequeña${lug.s===1?'':'s'} · ${lug.m} mediana${lug.m===1?'':'s'} · ${lug.l} grande${lug.l===1?'':'s'}`,
     `Extras: ${ex.length?ex.join(', '):'ninguno'}`,
     `Vuelo: ${b.flight||'-'}`,
@@ -1922,32 +1939,23 @@ function ThemeSwitch({theme,setTheme,compact}){
   </div>;
 }
 
-function TrustBlock(){
-  const cards=[[I.Tag,tt('Precio fijo'),tt('Peajes incluidos, sin sorpresas ni taxímetro')],[I.CarSide,tt('Taxi grande'),tt('Vans de hasta 8 plazas')],[I.ShieldOk,tt('Seguridad niños'),tt('Sillitas y elevadores infantiles')],[I.Lock,tt('Pago seguro'),tt('Tarjeta, Bizum, Apple Pay, Google Pay…')]];
-  const shadow='0 4px 16px rgba(0,143,76,.06)';
-  return <section id="f-garantia" aria-labelledby="incluye-t" className="mb-3 lg:mb-6">
-    <h2 id="incluye-t" className="mb-3 text-center text-[15px] font-extrabold uppercase tracking-[.06em] text-brandink max-lg:sr-only">{tt('Qué incluye tu reserva')}</h2>
-    <div className="trust-cards-grid grid grid-cols-2 gap-2 md:grid-cols-4 md:gap-3 xl:grid-cols-6">
-      <div className="col-span-2 flex flex-col overflow-hidden rounded-[14px] border md:col-span-4 xl:col-span-2" style={{borderColor:'rgba(243,200,0,.45)',boxShadow:shadow}}>
-        <div className="px-4 py-1.5 text-[14px] font-black uppercase tracking-[2.5px] text-[#002313] md:px-[18px] md:py-2" style={{background:'linear-gradient(90deg,#F3C800,#FFD940)'}}>{tt('Garantía reserva web')}</div>
-        <div className="grid flex-1 grid-cols-1 gap-y-1.5 px-4 py-2.5 text-white md:grid-cols-[1fr_auto_1fr] md:gap-x-6 md:px-[18px] md:py-[18px] xl:grid-cols-1 xl:gap-y-3" style={{background:'linear-gradient(135deg,#002313 0%,#004726 55%,#006435 100%)'}}>
-          <div><h3 className="text-[15px] font-bold md:text-[18px]"><span aria-hidden="true" className="mr-1 text-[#FFD940]">✓</span>{tt('Modifica o cancela sin cargos')}</h3><p className="mt-1 text-[13px] leading-snug text-white/90 md:text-[15px]">{tt('Hasta')} <b className="text-[#FFD940]">{tt('3h antes')}</b> {tt('sin penalización.')}</p></div>
-          <div aria-hidden="true" className="h-px w-full bg-gradient-to-r from-white/25 to-transparent md:h-auto md:w-px md:self-stretch md:bg-white/25 xl:h-px xl:w-full xl:self-auto xl:bg-gradient-to-r xl:from-white/25 xl:to-transparent"/>
-          <div><h3 className="text-[15px] font-bold md:text-[18px]"><span aria-hidden="true" className="mr-1 text-[#FFD940]">✓</span>{tt('Garantía de servicio')}</h3><p className="mt-1 text-[13px] leading-snug text-white/90 md:text-[15px]">{tt('Si te fallamos, te devolvemos el')} <b className="text-[#FFD940]">150&nbsp;%</b> {tt('del viaje')}</p></div>
-        </div>
-      </div>
-      {cards.map(([Ic,t,d])=><div key={t} className="relative grid grid-cols-[auto_1fr] items-center gap-x-2 gap-y-0.5 rounded-[14px] border bg-surface px-3 py-2 text-left md:flex md:flex-col md:px-[18px] md:pb-[22px] md:pt-6 md:text-center" style={{borderColor:'var(--tc-line)',boxShadow:shadow}}>
-        <span aria-hidden="true" className="absolute left-0 top-0 hidden h-[3px] w-[40%] md:block" style={{background:'linear-gradient(90deg,#008F4C,#F3C800)'}}/>
-        <span aria-hidden="true" className="grid h-12 w-12 shrink-0 place-items-center rounded-full md:h-[72px] md:w-[72px] md:border-[1.5px] md:border-dashed" style={{'--tc-b':'var(--tc-ring)'}}>
-          <span className="grid h-12 w-12 place-items-center rounded-full md:h-[60px] md:w-[60px]" style={{background:'var(--tc-circle)',color:'var(--tc-ico)'}}><Ic size={28} strokeWidth={2}/></span></span>
-        <h3 className="text-[15px] font-bold leading-tight md:mt-3 md:text-[18px]"><span aria-hidden="true" className="mr-1 max-md:hidden" style={{color:'var(--tc-tick)'}}>✓</span>{t}</h3>
-        <p className="col-span-2 text-[13px] leading-snug text-muted md:mt-1.5 md:text-[15px]">{d}</p>
-      </div>)}
+const VanIco = () => <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML={{__html:'<path d="M13 6v5a1 1 0 0 0 1 1h6.102a1 1 0 0 1 .712.298l.898.91a1 1 0 0 1 .288.702V17a1 1 0 0 1-1 1h-3"/><path d="M5 18H3a1 1 0 0 1-1-1V8a2 2 0 0 1 2-2h12c1.1 0 2.1.8 2.4 1.8l1.176 4.2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>'}}/>;
+function Garantias(){
+  const desk=useDesk(), [more,setMore]=useState(false);
+  const L=[[I.Cal,'Modifica o cancela sin cargos','hasta 3 h antes'],[I.ShieldOk,'Garantía de servicio','si no vamos, te devolvemos el 150 % del viaje'],[I.Tag,'Precio fijo','el que ves es el que pagas'],[VanIco,'Taxi grande','vans de hasta 8 plazas'],[I.Baby,'Seguridad para los niños','sillitas y elevadores gratis'],[I.Lock,'Pago seguro','tarjeta, Bizum o PayPal']];
+  return <section id="f-garantia" aria-label="Qué incluye tu reserva" className="border-b-[3px] border-[#F3C800] bg-[#004726] text-white">
+    <div className="mx-auto max-w-6xl px-4 py-1.5 lg:py-3">
+      {desk?<ul className="grid grid-cols-6 gap-4">{L.map(([Ic,t,d])=><li key={t} className="flex items-start gap-2"><span className="mt-0.5 shrink-0 text-[#F3C800]"><Ic/></span><span className="min-w-0 text-[12px] leading-snug"><b className="block text-[13px]">{t}</b><span className="text-white/85">{d}</span></span></li>)}</ul>
+      :<>{more&&<ul className="grid gap-1 py-1 text-[13px] leading-snug">{L.map(([,t,d])=><li key={t}><span aria-hidden="true" className="mr-1 text-[#F3C800]">✓</span><b>{t}</b> <span className="text-white/85">({d})</span></li>)}</ul>}
+        <div className="flex items-center justify-between gap-2 text-[13px]">
+          {!more&&<span className="min-w-0 font-semibold leading-snug"><span aria-hidden="true" className="text-[#F3C800]">✓</span> Cancela gratis 3h antes · <span aria-hidden="true" className="text-[#F3C800]">✓</span> 150 % garantizado</span>}
+          <button type="button" id="f-ver-mas" aria-expanded={more} onClick={()=>setMore(v=>!v)} className="ml-auto min-h-[36px] shrink-0 whitespace-nowrap font-bold text-[#FFD940]">{more?'Ver menos':'Ver más ›'}</button>
+        </div></>}
     </div>
   </section>;
 }
 function ClientSite({settings,bookings,onCreate,theme,setTheme}){
-  const [st,setSt]=useState({stage:'form',step:1}); const showTrust=st.stage==='form'; const trustCls=st.step===1?'':'max-lg:hidden';
+  const [st,setSt]=useState({stage:'form',step:1}); const desk=useDesk(); const showTrust=st.stage==='form'&&(desk||st.step===1);
   const pad={paddingLeft:'max(16px, env(safe-area-inset-left, 0px))',paddingRight:'max(16px, env(safe-area-inset-right, 0px))'};
   return <div className="min-h-full bg-bg">
     <svg width="0" height="0" style={{position:'absolute'}} aria-hidden="true" focusable="false" dangerouslySetInnerHTML={{__html:'<defs>'+TRIP_DEFS+'</defs>'}}/>
@@ -1964,8 +1972,8 @@ function ClientSite({settings,bookings,onCreate,theme,setTheme}){
         <h1 className="whitespace-nowrap text-[18px] font-extrabold leading-tight lg:text-[36px]">{tt('Reserva tu taxi')} <span className="text-[#FFD940]">{tt('a precio fijo')}</span></h1>
       </div>
     </section>
-    <div className="mx-auto max-w-6xl pb-[calc(var(--barra,96px)+16px)] pt-4 lg:pb-5" style={pad}>
-      {showTrust&&<div className={trustCls}><TrustBlock/></div>}
+    {showTrust&&<Garantias/>}
+    <div className="mx-auto max-w-6xl pb-[calc(var(--barra,96px)+16px)] pt-3 lg:pb-8" style={pad}>
       <BookingForm settings={settings} onCreate={onCreate} bookings={bookings} onStage={setSt}/>
     </div>
     </main>
