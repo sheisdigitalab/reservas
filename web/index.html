@@ -1163,24 +1163,26 @@ function BookingForm({settings:liveSettings,onCreate,bookings,onStage}){
           <span className="text-[14px] font-semibold leading-snug">{tt('Necesito ayuda para subir y bajar')}</span></button></div>}</div>
     </div>})();
 
+  const cuando=(d,h)=>d&&h?`${dayLabel(d)} ${tt('a las')} ${h}`:'—';
+  const viajes=[['Ida',tripLegs&&tripLegs[0],cuando(f.date,f.time)],...(f.roundTrip?[[tx.back,tripLegs&&tripLegs[1],cuando(f.retDate,f.retTime)]]:[])];
+  const conSillas=['portabebes','sillita','elevador'].some(k=>f.extras[k]);
+  const extrasCortos=[lugOk?lugText:'',conSillas?'Sillitas':'',f.extras.mascota?'Mascota':'',f.extras.ruedas||f.help?'Movilidad reducida':'',f.extras.parada?'Parada adicional':''].filter(Boolean);
+  const fila='border-t border-[color:var(--sep)] py-2';
   const resumen = desk&&<aside className="sticky min-w-0" style={{top:'calc(var(--mb) + 16px)'}} aria-label={tt('Resumen de la reserva')}>
     <div className="rounded-xl bg-surface p-4">
-      <h2 className="text-[18px] font-bold">Tu reserva</h2>
-      {tripLegs&&<div className="mt-1 [&>div]:!bg-transparent [&>div]:!p-0 [&_.tss-leg]:!px-1 [&_.tss-leg]:!pt-4">{tripDraw('f-resumen-lateral',false)}</div>}
-      <dl className="mt-2 text-[14px] [&>div]:border-t [&>div]:border-[color:var(--sep)]">
-        {[[tt('Trayecto'),routeLabel||'—'],
-          [tt('Recogida'),f.date&&f.time?`${dayLabel(f.date)} ${tt('a las')} ${f.time}`:'—'],
-          ...(f.roundTrip?[[tx.back,f.retDate&&f.retTime?`${dayLabel(f.retDate)} ${tt('a las')} ${f.retTime}`:'—']]:[]),
-          ['Personas',`${f.pax}${q&&!consult?' · '+q.cars.map(vehLabelT).join(' + '):''}`],
-          ...(mstep>=2?[[tt('Equipaje'),lugOk?lugText:'—'],
-            ...(()=>{const L=exList({extras:Object.fromEntries(Object.entries(f.extras).filter(([k])=>k!=='otro'&&k!=='carrito')),petCarrier:f.petCarrier,wheelFoldable:f.wheelFoldable,help:f.help},LANG).map(x=>x.txt); return L.length?[[tt('Extras'),L.join(', ')]]:[]})()]:[]),
-          ...(q&&!consult&&plan==='deposit'&&mstep===3?[[tx.payCar,money(pay.car)]]:[]),
-        ].map(([k,v])=><div key={k} className="flex justify-between gap-3 py-2"><dt className="text-muted">{k}</dt><dd className="min-w-0 text-right font-semibold tnum">{v}</dd></div>)}
-      </dl>
-      <div className="mt-1 border-t pt-3" style={{borderColor:'var(--sep)'}}>
+      <h2 className="mb-2 text-[18px] font-bold">Tu reserva</h2>
+      <div className="text-[14px]">
+        {viajes.map(([k,l,w])=><div key={k} className={fila}>
+          <div>{f.roundTrip&&<span className="text-muted">{k}: </span>}<b className="font-semibold">{l?`${l.a} → ${l.b}`:'—'}</b></div>
+          <div className="text-[13px] text-muted tnum">{w}</div></div>)}
+        <div className={fila}>{f.pax} {f.pax===1?'persona':'personas'}{q&&!consult?' · '+q.cars.map(vehLabelT).join(' + '):''}</div>
+        {extrasCortos.length>0&&<div id="f-lateral-extras" className={fila}>{extrasCortos.join(' · ')}</div>}
+      </div>
+      <div className="border-t border-[color:var(--sep)] pt-3">
         {noTariff?<div className="text-[18px] font-extrabold">{tx.byEmail}</div>:q?<>
-          <div className="flex items-baseline justify-between gap-3"><span className="text-[14px] text-muted">{mstep===3&&!consult?'Pagas ahora':tx.total}</span><span id="f-lateral-precio" className="text-[30px] font-extrabold leading-none tnum">{consult?tx.consultShort:mstep===3?money(pay.online):eur(q.total)}</span></div>
-          {!consult&&mstep<3&&<div id="f-lateral-online" className="mt-1 text-right text-[13px] font-semibold">{money(full.online)} pagando online</div>}</>
+          <div className="flex items-baseline justify-between gap-3"><span className="text-[14px] text-muted">{tx.total}</span><span id="f-lateral-precio" className="text-[30px] font-extrabold leading-none tnum">{consult?tx.consultShort:eur(q.total)}</span></div>
+          {!consult&&<div id="f-lateral-online" className="mt-1 text-right text-[13px] font-semibold tnum">{mstep<3?`${money(full.online)} pagando online`:`Pagas ahora ${money(pay.online)}`}</div>}
+          {!consult&&mstep===3&&plan==='deposit'&&<div className="text-right text-[13px] text-muted tnum">{tx.payCar}: {money(pay.car)}</div>}</>
           :<p className="text-[14px] text-muted">{tt('Elige el viaje para ver el precio')}</p>}
         <div className="mt-3 grid gap-2">
           {mstep===3&&termsBox}
