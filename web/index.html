@@ -49,14 +49,11 @@ h1,h2,h3{text-wrap:balance}
 .tnum{font-variant-numeric:tabular-nums}
 :focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:6px}
 input,select,textarea,button{font:inherit;color:inherit}
-input[type=date],input[type=time]{display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%}
+input[type=date],input[type=time]{display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;text-align:center}
 @supports (-webkit-touch-callout:none){
   input,select,textarea{font-size:16px!important}
-  input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;height:48px}
-  input::-webkit-date-and-time-value{text-align:left;margin:0;min-height:1.5em}
-}
-@media (pointer:coarse) and (max-width:1023px){
-  body:has(input:not([type=radio]):not([type=checkbox]):not([type=date]):not([type=time]):focus,textarea:focus) #f-barra{display:none}
+  input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;display:block;height:48px;padding-top:0!important;padding-bottom:0!important}
+  input::-webkit-date-and-time-value{text-align:center;margin:0 auto;height:46px;min-height:46px;line-height:46px}
 }
 @keyframes tss-caret{50%{opacity:0}}.tss-caret{animation:tss-caret .9s steps(1) infinite;margin-left:2px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -763,6 +760,7 @@ const I18N = {'Ver los otros correos':['Veure els altres correus','See the other
   'Pago':['Pagament','Payment'],
   'Viaje':['Viatge','Trip'],
   'Pasajeros':['Passatgers','Passengers'],
+  'Viajeros':['Passatgers','Passengers'],
   'Demostración:':['Demostració:','Demo:'],
   'en el mismo momento se envían estos dos emails. El de la central va siempre en castellano.':['en el mateix moment s\'envien aquests dos emails. El de la central va sempre en castellà.','these two emails are sent at the same moment. The one to the dispatch office is always in Spanish.'],
   'Auto':['Auto','Auto'],
@@ -819,7 +817,7 @@ const PLACES = {'Aeropuerto Barcelona-El Prat':['Aeroport Barcelona-El Prat','Ba
   'Santa Susanna centro / hoteles (dentro del pueblo)':['Santa Susanna centre / hotels (dins del poble)','Santa Susanna centre / hotels (within the town)'],
   'Otra dirección en Santa Susanna':['Una altra adreça a Santa Susanna','Another address in Santa Susanna'],
   'Casa rural Can Rosich':['Casa rural Can Rosich','Can Rosich country house']};
-const placeName = (x, lg=LANG) => { if(lg==='es') return x; const r=PLACES[x]; return r ? r[lg==='ca'?0:1] : x; };
+const placeName = (x, lg=LANG) => { if(lg==='es') return NICE[x]||x; const r=PLACES[x]; return r ? r[lg==='ca'?0:1] : x; };
 const daysUntil = iso => Math.round((new Date(iso+'T12:00')-new Date(TODAY+'T12:00'))/864e5);
 const discountText = (x, withTransfer) => withTransfer ? x : x.replace(', Apple Pay o transferencia',' o Apple Pay').replace(', Apple Pay o transferència',' o Apple Pay').replace(', Apple Pay or bank transfer',' or Apple Pay');
 document.documentElement.lang = LANG;
@@ -924,7 +922,7 @@ function clearQuoteURL(){ try{const u=new URL(location.href);u.searchParams.dele
 const payState = b => b.paid ? (b.pay&&b.pay.plan==='deposit'?'Depósito pagado':'Pagado') : b.payMethod==='Transferencia' ? 'Pendiente de recibir el pago' : b.quote ? 'Enviada por email, sin pagar' : 'Pendiente de pago';
 const normTxt = s => (s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 const NICE = {'Aeropuerto Barcelona-El Prat':'Aeropuerto de Barcelona (El Prat)','Aeropuerto Girona-Costa Brava':'Aeropuerto de Girona'};
-const niceName = n => placeName(NICE[n]||n);
+const niceName = n => placeName(n);
 function tripFromURL(tarifas){
   try{const p=new URLSearchParams(location.search), sen=p.get('sentido'), t=tarifas.find(x=>x.id===p.get('trayecto'));
     if((sen==='llegada'||sen==='salida')&&t) return {kind:'fixed',dir:sen==='llegada'?'in':'out',id:t.id}}catch(e){}
@@ -953,7 +951,14 @@ function BookingForm({settings:liveSettings,onCreate,bookings,onStage}){
   const desk=useDesk();
   const stage = sent?'presupuesto':paying?'pago':done?'final':(qt&&qt.data&&qt.data.done)?'usado':'form';
   useEffect(()=>{if(onStage)onStage({stage,step:mstep})},[stage,mstep]);
-  const [payNear,setPayNear]=useState(false); const [tried,setTried]=useState({}); const [notesOpen,setNotesOpen]=useState(false);
+  const [teclado,setTeclado]=useState(false);
+  useEffect(()=>{const vv=window.visualViewport; if(!vv) return; let alto=0, ancho=0;
+    const mira=()=>{ if(vv.width!==ancho){ancho=vv.width;alto=0} alto=Math.max(alto,vv.height); const a=document.activeElement;
+      setTeclado(!!(a&&a.matches('textarea,input:not([type=radio]):not([type=checkbox]):not([type=date]):not([type=time])'))&&alto-vv.height>150)};
+    const luego=()=>setTimeout(mira,60); mira();
+    vv.addEventListener('resize',mira); document.addEventListener('focusin',luego); document.addEventListener('focusout',luego);
+    return()=>{vv.removeEventListener('resize',mira);document.removeEventListener('focusin',luego);document.removeEventListener('focusout',luego)}},[]);
+  const [payNear,setPayNear]=useState(false); const [tried,setTried]=useState({}); const [notesOpen,setNotesOpen]=useState(false); const [vueloOpen,setVueloOpen]=useState(false); const [vueloVueltaOpen,setVueloVueltaOpen]=useState(false);
   useEffect(()=>{const on=()=>{const el=document.getElementById('f-pago');setPayNear(!!el&&el.getBoundingClientRect().top<window.innerHeight-90)};on();addEventListener('scroll',on,{passive:true});addEventListener('resize',on);return()=>{removeEventListener('scroll',on);removeEventListener('resize',on)}},[]);
   const setTrip=t=>{setTripS(t);setErrors(e=>{const n={...e};delete n.route;delete n.retPlace;return n})};
   const ERR_OF={ss:'route',oFrom:'route',oTo:'route',retSs:'retPlace',oRet:'retPlace',date:'date',time:'time',retDate:'ret',retTime:'ret',pax:'pax',luggage:'lug',noLug:'lug',otroTxt:'otro',wa:'wa',name:'name',phone:'phone',email:'email',terms:'terms'};
@@ -1023,6 +1028,7 @@ function BookingForm({settings:liveSettings,onCreate,bookings,onStage}){
     else if(pairClash) er.ret=tt('La vuelta es demasiado pronto: a esa hora aún estarás haciendo el viaje de ida.');
     if(consult) er.pax=tx.consultTitle(seats)+' '+tx.consultSub;
     if(!lugOk) er.lug='Indica si lleváis equipaje';
+    else if(noCabe) er.lug='Este equipaje no cabe en un solo vehículo.';
     if(chairs>f.pax-1&&chairs>0) er.chairs=tx.errChairs(f.pax);
     else if(kidsT&&chairs===0) er.chairs='Elige al menos una silla';
     if(!f.name.trim()) er.name=tt('Escribe tu nombre.');
@@ -1063,19 +1069,26 @@ function BookingForm({settings:liveSettings,onCreate,bookings,onStage}){
     }
     setPaying({amount:m=>payOf(q.total,f.roundTrip,plan,m,settings,nCars),finish:m=>{const pd=payOf(q.total,f.roundTrip,plan,m,settings,nCars), tr=m==='Transferencia';b.pay=pd;list.forEach(x=>{x.pay=pd;x.paid=!tr;x.payMethod=m;if(tr)x.payDeadline=Date.now()+settings.transferHours*36e5;x.log.push({at:new Date().toISOString(),text:tr?'Ha elegido transferencia: pendiente de recibir el pago':`Pagado con ${m} (pedido de WooCommerce)`},{at:new Date().toISOString(),text:'Email enviado al cliente y email de la reserva a la central'})});finish();}}); window.scrollTo(0,0);
   }
-  const reset = () => { setMstep(1);setMaxStep(1); setNotesOpen(false); setKidsT(false); setPetT(false); setMobT(false); clearQuoteURL(); setQt(null); setSent(null); setDone(null); setF(emptyForm()); setErrors({}); setTried({}); setPinned(false); try{const u=new URL(location.href);u.searchParams.delete('sentido');u.searchParams.delete('trayecto');history.replaceState(history.state,'',u)}catch(e){} setTrip({kind:'general'}); };
+  const reset = () => { setMstep(1);setMaxStep(1); setNotesOpen(false); setVueloOpen(false); setVueloVueltaOpen(false); setKidsT(false); setPetT(false); setMobT(false); clearQuoteURL(); setQt(null); setSent(null); setDone(null); setF(emptyForm()); setErrors({}); setTried({}); setPinned(false); try{const u=new URL(location.href);u.searchParams.delete('sentido');u.searchParams.delete('trayecto');history.replaceState(history.state,'',u)}catch(e){} setTrip({kind:'general'}); };
 
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim());
   const sinSilla = kidsT&&chairs===0;
+  const maletero = (()=>{ if(!q||consult||f.noLug) return null;
+    const R=settings.equipaje, pts=[...LUG_BAGS,...LUG_BIG].reduce((a,x)=>a+lugCount(x[0],f.luggage,f.extras)*(R.puntos[x[0]]||0),0);
+    const capOf=v=>R.capacidad[v.name]||0, cap=q.cars.reduce((a,v)=>a+capOf(v),0); if(pts<=cap) return null;
+    const one=q.cars.length===1, cur=one?q.options.find(v=>v.id===q.cars[0].id):null;
+    const next=cur&&q.options.find(v=>v.price!==null&&v.max>=seats&&capOf(v)>capOf(cur)&&capOf(v)>=pts);
+    return {one, cur, next, keep:`${q.cars.map(v=>v.id).join()}:${pts}`, noCabe:one&&!next}; })();
+  const noCabe = !!(maletero&&maletero.noCabe);
   const todo = [
     [trip.kind==='general','#f-destinos'],[trip.kind==='fixed'&&!ss,'#f-lugar'],[noTariff&&!ask,'#f-otro-desde'],
     [!f.date,'#f-dia'],[!f.time,'#f-hora'],
     [!!(f.roundTrip&&(noTariff?(ask&&!retPlace.trim()):(dest&&ss&&!retSs))),'#f-lugar-v'],[f.roundTrip&&!f.retDate,'#f-dia-v'],[f.roundTrip&&!f.retTime,'#f-hora-v'],
-    [!lugOk,'#f-sin-equipaje'],[sinSilla,'#f-ex-portabebes-mas'],
+    [!lugOk,'#f-sin-equipaje'],[sinSilla,'#f-ex-portabebes-mas'],[noCabe,'#f-aviso-van'],
     [!f.name.trim(),'#f-nombre'],[f.phone.replace(/\D/g,'').length<6,'#f-tel'],[!emailOk,'#f-email'],[!f.terms,'#f-cond']
   ].filter(x=>x[0]);
 
-  const STEP_OF={'#f-destinos':1,'#f-lugar':1,'#f-otro-desde':1,'#f-dia':1,'#f-hora':1,'#f-lugar-v':1,'#f-dia-v':1,'#f-hora-v':1,'#f-sin-equipaje':2,'#f-ex-portabebes-mas':2,'#f-otro-txt':2,'#f-nombre':3,'#f-tel':3,'#f-wa-yes':3,'#f-email':3,'#f-cond':3};
+  const STEP_OF={'#f-destinos':1,'#f-lugar':1,'#f-otro-desde':1,'#f-dia':1,'#f-hora':1,'#f-lugar-v':1,'#f-dia-v':1,'#f-hora-v':1,'#f-sin-equipaje':2,'#f-ex-portabebes-mas':2,'#f-aviso-van':2,'#f-otro-txt':2,'#f-nombre':3,'#f-tel':3,'#f-wa-yes':3,'#f-email':3,'#f-cond':3};
   const HINTS={'#f-destinos':()=>tx.errPick,'#f-lugar':()=>dir==='in'?tx.errDrop:tx.errPickup,'#f-otro-desde':()=>tx.errOther,
     '#f-dia':()=>tt('Elige el día.'),'#f-hora':()=>tt('Elige la hora de recogida.'),'#f-lugar-v':()=>tx.errPlace,'#f-dia-v':()=>tt('Elige el día de la vuelta.'),'#f-hora-v':()=>tt('Elige la hora de la vuelta.'),
     '#f-sin-equipaje':()=>'Indica si lleváis equipaje','#f-ex-portabebes-mas':()=>'Elige al menos una silla','#f-otro-txt':()=>tt('Dinos qué es el bulto.'),'#f-nombre':()=>tt('Escribe tu nombre y apellidos.'),'#f-tel':()=>tt('Escribe tu teléfono.'),
@@ -1135,11 +1148,12 @@ function BookingForm({settings:liveSettings,onCreate,bookings,onStage}){
 
   const addBack = <button type="button" role="switch" id="f-ida-vuelta" aria-checked={f.roundTrip} onClick={()=>set('roundTrip',!f.roundTrip)}
     className="flex min-h-[60px] w-full items-center justify-between gap-3 rounded-xl border-2 border-dashed border-[#9FD0B5] bg-surface px-5 py-2 text-left">
-    <span className="min-w-0"><span className="block text-[15px] font-semibold leading-snug">Añadir la vuelta</span>{settings.discountsOn&&settings.discountRound>0&&<span id="f-etiqueta-descuento" className="block text-[13px] font-semibold leading-snug text-brandink">Ahorra hasta un {settings.discountRound} %</span>}</span>
+    <span className="min-w-0"><span className="block text-[15px] font-semibold leading-snug">Añadir la vuelta</span>{!noTariff&&!consult&&settings.discountsOn&&settings.discountRound>0&&<span id="f-etiqueta-descuento" className="block text-[13px] font-semibold leading-snug text-brandink">Ahorra hasta un {settings.discountRound} %</span>}</span>
     <Switch on={f.roundTrip}/></button>;
 
-  const flightBox = flightOnOut&&<Section title="Tu vuelo" icon={I.AirP}>
-    <Field label="Número de vuelo (opcional)" htmlFor="f-vuelo" hint={noTariff?'':tx.flightIn}><input id="f-vuelo" name="flight" autoCapitalize="characters" autoComplete="off" autoCorrect="off" spellCheck={false} enterKeyHint="next" value={f.flight} onChange={e=>set('flight',e.target.value.toUpperCase())} placeholder="VY 1234" className={inputCls}/></Field></Section>;
+  const flightBox = flightOnOut&&(vueloOpen||f.flight
+    ?<Field label="Número de vuelo (opcional)" htmlFor="f-vuelo"><input id="f-vuelo" name="flight" autoFocus={!f.flight} autoCapitalize="characters" autoComplete="off" autoCorrect="off" spellCheck={false} enterKeyHint="next" value={f.flight} onChange={e=>set('flight',e.target.value.toUpperCase())} placeholder="VY 1234" className={inputCls}/></Field>
+    :<button type="button" id="f-add-vuelo" onClick={()=>setVueloOpen(true)} className="-my-4 inline-flex min-h-[44px] items-center justify-self-start text-[14px] font-semibold text-brandink">+ Añadir número de vuelo</button>);
 
   const DEST_ICON={a:I.AirP,t:I.Train,s:I.Ship};
   const basePrice = q ? (q.options.find(v=>v.max>=seats&&v.price!==null)||{}).price : null;
@@ -1161,20 +1175,17 @@ function BookingForm({settings:liveSettings,onCreate,bookings,onStage}){
     </div>;
 
   const vanBox = (()=>{
-    if(!q||consult||f.noLug) return null;
-    const R=settings.equipaje, pts=[...LUG_BAGS,...LUG_BIG].reduce((a,x)=>a+lugCount(x[0],f.luggage,f.extras)*(R.puntos[x[0]]||0),0);
-    const capOf=v=>R.capacidad[v.name]||0, cap=q.cars.reduce((a,v)=>a+capOf(v),0), ids=q.cars.map(v=>v.id).join(), keep=`${ids}:${pts}`;
-    if(pts<=cap||lugKeep===keep) return null;
-    const one=q.cars.length===1, cur=one?q.options.find(v=>v.id===q.cars[0].id):null;
-    const next=cur&&q.options.find(v=>v.price!==null&&v.max>=seats&&capOf(v)>capOf(cur)&&capOf(v)>=pts);
-    const low=v=>v.name.toLowerCase(), un=v=>(/^taxi/i.test(v.name)?'un ':'una ')+low(v), el=v=>(/^taxi/i.test(v.name)?'el ':'la ')+low(v);
-    const extra=next?Math.round((next.price-cur.price)*100)/100:0;
-    return <div id="f-aviso-van" role="status" className="mt-3 rounded-xl bg-[#FFF6C7] p-5 text-[14px] text-[#3D3200]">
-      <b className="block text-[15px]">Con este equipaje no cabéis en {one?un(q.cars[0]):'estos coches'}.</b>
-      <span className="block">{next?`Os recomendamos ${el(next)} (${extra<0?'−':'+'}${eur(Math.abs(extra))}).`:'Llamadnos al 937 67 85 71 y lo organizamos.'}</span>
-      <span className="mt-2.5 flex flex-wrap gap-2">
-        {next&&<button type="button" id="f-van-cambiar" onClick={()=>set('veh',next.id)} className="min-h-[44px] rounded-full bg-brandstrong px-4 font-bold text-white">Cambiar a {low(next)}</button>}
-        <button type="button" id="f-van-seguir" onClick={()=>setLugKeep(keep)} className="min-h-[44px] rounded-full border border-[#8A7300] px-4 font-semibold">Seguir con {one?low(q.cars[0]):'estos coches'}</button></span>
+    if(!maletero||(!maletero.noCabe&&lugKeep===maletero.keep)) return null;
+    const {one,cur,next,keep}=maletero, low=v=>v.name.toLowerCase(), un=v=>(/^taxi/i.test(v.name)?'un ':'una ')+low(v), el=v=>(/^taxi/i.test(v.name)?'el ':'la ')+low(v);
+    const extra=next?Math.round((next.price-cur.price)*100)/100:0, enlace='font-bold underline underline-offset-2';
+    return <div id="f-aviso-van" tabIndex={-1} role="status" className="mt-3 rounded-xl bg-[#FFF6C7] p-5 text-[14px] text-[#3D3200]">
+      {noCabe?<><b className="block text-[15px]">Este equipaje no cabe en un solo vehículo.</b>
+        <span className="block"><a href="tel:+34937678571" className={enlace}>Llámanos al 937 67 85 71</a> o <a href={waVan} target="_blank" rel="noopener" className={enlace}>escríbenos</a> y lo organizamos.</span></>
+      :<><b className="block text-[15px]">Las maletas no caben en {one?un(q.cars[0]):'estos coches'}.</b>
+        <span className="block">{next?`Os recomendamos ${el(next)} (${extra<0?'−':'+'}${eur(Math.abs(extra))}).`:'Llamadnos al 937 67 85 71 y lo organizamos.'}</span>
+        <span className="mt-2.5 flex flex-wrap gap-2">
+          {next&&<button type="button" id="f-van-cambiar" onClick={()=>set('veh',next.id)} className="min-h-[44px] rounded-full bg-brandstrong px-4 font-bold text-white">Cambiar a {low(next)}</button>}
+          <button type="button" id="f-van-seguir" onClick={()=>setLugKeep(keep)} className="min-h-[44px] rounded-full border border-[#8A7300] px-4 font-semibold">Seguir con {one?low(q.cars[0]):'estos coches'}</button></span></>}
     </div>; })();
 
   const extrasBlock = (()=>{
@@ -1246,10 +1257,10 @@ function BookingForm({settings:liveSettings,onCreate,bookings,onStage}){
         {extrasRes&&bloque('Extras','',extrasRes,'f-lateral-extras')}
       </div>
       <div className="mt-5 border-t border-[color:var(--res-lin)] pt-6">
-        {noTariff?<div className="text-[18px] font-extrabold">{tx.byEmail}</div>:q?<>
+        {noTariff?null:q?<>
           {lineas}
           <div className="flex items-baseline justify-between gap-3"><span className="text-[14px] text-muted">{tx.total}</span><span className="text-right"><span className="text-[15px]">{tachado}</span><span id="f-lateral-precio" className="text-[30px] font-extrabold leading-none tnum">{consult?tx.consultShort:money(now.online)}</span></span></div>
-          {!consult&&<div id="f-lateral-online" className="mt-1 text-right text-[13px] font-semibold tnum">{nowSub}</div>}</>
+          {!consult&&!(now.discount>0)&&<div id="f-lateral-online" className="mt-1 text-right text-[13px] font-semibold tnum">{nowSub}</div>}</>
           :<p className="text-[14px] text-muted">{tt('Elige el viaje para ver el precio')}</p>}
         <div className="mt-3 grid gap-2">
           {mstep===3&&termsBox}
@@ -1319,7 +1330,14 @@ function BookingForm({settings:liveSettings,onCreate,bookings,onStage}){
           <input id="f-hora" type="time" onClick={abrirSelector} value={f.time} onChange={e=>set('time',e.target.value)} className={inputCls+' !px-3'} data-err={errors.time?1:0}/></Field>
       </div>
       {dir==='out'&&q&&dest&&/Aeropuerto/.test(dest.label)&&<p id="f-consejo-hora" className="mt-2 text-[12px] leading-snug text-muted">Te recomendamos estar en el aeropuerto 2 h antes de tu vuelo (3 h si es fuera de Europa). El trayecto dura {(q.tariff.info.split('·')[1]||'').trim()}.</p>}
-      {f.roundTrip&&trip.kind!=='general'&&<div className="mt-4 rounded-xl bg-surface p-5" role="group" aria-labelledby="f-vuelta-t">
+    </Section>
+    {trip.kind==='fixed'&&<Section title={dir==='in'?'¿Dónde te dejamos?':'¿Dónde te recogemos?'} icon={I.Hotel}>
+      <div data-err={errors.route?1:0}>
+        <Field label={<span className="sr-only">{tx.place}</span>} htmlFor="f-lugar" error={errors.route||hint('#f-lugar')}><Combo id="f-lugar" value={f.ss} onChange={v=>set('ss',v)} options={ssOpts} placeholder={tx.place} icon={I.Pin}/></Field>
+      </div>
+    </Section>}
+    {flightBox}
+    {f.roundTrip&&trip.kind!=='general'&&<div className="rounded-xl bg-surface p-5" role="group" aria-labelledby="f-vuelta-t">
         <h3 id="f-vuelta-t" className="flex items-center gap-2 font-semibold"><I.Repeat/>{tx.retTitle}</h3>
         {(dest||ask)&&<p className="mt-1 text-[13px] text-muted">{dest?tripName({dir:retDir,ss:retSs?retSs.label:'Santa Susanna',dest:dest.label}):`${f.oTo.trim()} → ${retPlace.trim()}`}</p>}
         <div className="mt-3" data-err={errors.retPlace?1:0}>
@@ -1331,15 +1349,10 @@ function BookingForm({settings:liveSettings,onCreate,bookings,onStage}){
           <Field label={tt('Día de vuelta')} htmlFor="f-dia-v" error={hint('#f-dia-v')}><input id="f-dia-v" type="date" onClick={abrirSelector} min={f.date||TODAY} value={f.retDate} onChange={e=>set('retDate',e.target.value)} className={inputCls+' !px-3'}/></Field>
           <Field label={tt('Hora de vuelta')} htmlFor="f-hora-v" error={errors.ret||hint('#f-hora-v')}><input id="f-hora-v" type="time" onClick={abrirSelector} value={f.retTime} onChange={e=>set('retTime',e.target.value)} className={inputCls+' !px-3'}/></Field>
         </div>
-        {flightOnRet&&<div className="mt-3"><Field label={tx.retFlight+' ('+tt('opcional')+')'} htmlFor="f-vuelo-v" hint={noTariff?'':tx.flightIn}><input id="f-vuelo-v" name="flight-return" autoCapitalize="characters" autoComplete="off" autoCorrect="off" spellCheck={false} enterKeyHint="next" value={f.retFlight} onChange={e=>set('retFlight',e.target.value.toUpperCase())} placeholder="VY 1235" className={inputCls}/></Field></div>}
+        {flightOnRet&&<div className="mt-3">{vueloVueltaOpen||f.retFlight
+          ?<Field label={tx.retFlight+' ('+tt('opcional')+')'} htmlFor="f-vuelo-v"><input id="f-vuelo-v" name="flight-return" autoFocus={!f.retFlight} autoCapitalize="characters" autoComplete="off" autoCorrect="off" spellCheck={false} enterKeyHint="next" value={f.retFlight} onChange={e=>set('retFlight',e.target.value.toUpperCase())} placeholder="VY 1235" className={inputCls}/></Field>
+          :<button type="button" id="f-add-vuelo-v" onClick={()=>setVueloVueltaOpen(true)} className="inline-flex min-h-[44px] items-center text-[14px] font-semibold text-brandink">+ Añadir número de vuelo</button>}</div>}
       </div>}
-    </Section>
-    {flightBox}
-    {trip.kind==='fixed'&&<Section title={dir==='in'?'¿Dónde te dejamos?':'¿Dónde te recogemos?'} icon={I.Hotel}>
-      <div data-err={errors.route?1:0}>
-        <Field label={<span className="sr-only">{dir==='in'?tx.drop:tx.pickup}</span>} htmlFor="f-lugar" error={errors.route||hint('#f-lugar')}><Combo id="f-lugar" value={f.ss} onChange={v=>set('ss',v)} options={ssOpts} placeholder={tx.place} icon={I.Pin}/></Field>
-      </div>
-    </Section>}
 
     <Section title="¿Cuántos sois?" icon={I.Users}>
       <div id="f-personas" data-err={errors.pax?1:0}>
@@ -1358,7 +1371,7 @@ function BookingForm({settings:liveSettings,onCreate,bookings,onStage}){
                 <span className="shrink-0 text-[14px] tnum">{small?tx.tooSmall:!q?'':noPrice||consult?tx.consultShort:diff===0?'incluido':(diff>0?'+':'−')+eur(Math.abs(diff))}</span>
               </label>})}</div>}
         </div>
-        {!q&&<p className="mt-2 text-[13px] text-muted">{noTariff?tx.byEmail:tx.pickTrip}</p>}
+        {!q&&!noTariff&&<p className="mt-2 text-[13px] text-muted">{tx.pickTrip}</p>}
         {q&&!consult&&q.cars.length>1&&<div className="mt-3 rounded-xl bg-surface p-5 text-[15px]" id="f-coches">
           <b className="block">{tx.multiTitle(seats,q.cars.length)}</b>
           <ul className="mt-2 grid gap-1">{q.cars.map((v,i)=><li key={i} data-coche>{tx.car} {i+1} · {tt(v.name)} ({tx.range(v.min,v.max)})</li>)}</ul>
@@ -1395,7 +1408,7 @@ function BookingForm({settings:liveSettings,onCreate,bookings,onStage}){
         {detalle&&<div id="f-detalle" className="bloques">
           {equipajeRes&&bloque('Equipaje','',equipajeRes)}
           {extrasRes&&bloque('Extras','',extrasRes)}
-          {q&&!consult&&!noTariff&&<div className="!pt-6">{lineas}<div className="flex items-baseline justify-between gap-3"><span className="text-[14px]">{tx.total}</span><span className="text-right">{tachado}<b className="text-[18px] tnum">{money(now.online)}</b></span></div><div className="mt-0.5 text-right text-[12px] text-muted">{nowSub}</div></div>}
+          {q&&!consult&&!noTariff&&<div className="!pt-6">{lineas}<div className="flex items-baseline justify-between gap-3"><span className="text-[14px]">{tx.total}</span><span className="text-right">{tachado}<b className="text-[18px] tnum">{money(now.online)}</b></span></div>{!(now.discount>0)&&<div className="mt-0.5 text-right text-[12px] text-muted">{nowSub}</div>}</div>}
         </div>}
       </div>
     </div>}
@@ -1435,10 +1448,10 @@ function BookingForm({settings:liveSettings,onCreate,bookings,onStage}){
 
     {resumen}
 
-    <div id="f-barra" ref={medirBarra} className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-surface lg:hidden" style={{paddingTop:8,paddingBottom:'max(12px, env(safe-area-inset-bottom, 0px))',paddingLeft:'max(var(--lado), env(safe-area-inset-left, 0px))',paddingRight:'max(var(--lado), env(safe-area-inset-right, 0px))'}}>
+    <div id="f-barra" ref={medirBarra} className={`fixed inset-x-0 bottom-0 z-20 border-t border-line bg-surface lg:hidden ${teclado?'hidden':''}`} style={{paddingTop:8,paddingBottom:'max(12px, env(safe-area-inset-bottom, 0px))',paddingLeft:'max(var(--lado), env(safe-area-inset-left, 0px))',paddingRight:'max(var(--lado), env(safe-area-inset-right, 0px))'}}>
       {!desk&&mstep===3&&<div className="mx-auto max-w-2xl">{termsBox}</div>}
       <div className="mx-auto flex max-w-2xl items-center justify-between gap-2">
-        <div className="min-w-0">{noTariff?<div className="text-[15px] font-extrabold leading-tight">{tx.byEmail}</div>:q?<>
+        <div className="min-w-0">{noTariff?null:q?<>
             <div id="f-barra-ahora" className="text-[20px] font-extrabold leading-tight tnum">{consult?tx.consultShort:money(now.online)}</div>
             {!consult&&<div id="f-barra-online" className="whitespace-nowrap text-[12px] font-semibold leading-tight text-ink tnum">{nowSub}</div>}</>
           :<div className="text-[15px] font-semibold leading-tight">{tt('Elige el viaje para ver el precio')}</div>}</div>
@@ -1459,7 +1472,7 @@ const MAIL_TXT = {
     subjAsk:id=>`Solicitud de precio · ${id}`,introAsk:'Hemos recibido tu solicitud. Te enviaremos el precio por email; todavía no tienes que pagar nada. Estos son los datos:',
     subjPend:id=>`Tu reserva está pendiente de pago · ${id}`,introPend:'Hemos recibido tu reserva, pero todavía no está pagada. Si no se completa el pago en 60 minutos, se cancelará sola. Estos son los datos:',
     paid:'Pagado',paidNow:'Pagado ahora',cust:'dirección escrita por ti',tot:'Total del viaje',car:'Queda por pagar en el coche',toPay:'Importe a pagar',toTransfer:'A pagar por transferencia',iban:'Por confirmar',
-    code:'Número de reserva',pick:'Recogida',at:'a las',from:'Desde',to:'Hasta',ret:'Vuelta',pax:'Pasajeros',bags:'Bultos',extras:'Extras',none:'ninguno',flight:'Vuelo',meet:'Te esperamos en llegadas con un cartel con tu nombre.',askFlight:'Responde a este email con tu número de vuelo y lo seguiremos por si se retrasa.',change:'Puedes cambiar o cancelar sin coste hasta 3 horas antes: responde a este email o llámanos al 937 67 85 71.',bye:'Gracias por viajar con nosotros.'},
+    code:'Número de reserva',pick:'Recogida',at:'a las',from:'Desde',to:'Hasta',ret:'Vuelta',pax:'Viajeros',bags:'Bultos',extras:'Extras',none:'ninguno',flight:'Vuelo',meet:'Te esperamos en llegadas con un cartel con tu nombre.',askFlight:'Responde a este email con tu número de vuelo y lo seguiremos por si se retrasa.',change:'Puedes cambiar o cancelar sin coste hasta 3 horas antes: responde a este email o llámanos al 937 67 85 71.',bye:'Gracias por viajar con nosotros.'},
   ca:{lang:'Català',hi:'Hola',
     subjPaid:id=>`Hem rebut el teu pagament · ${id}`,introPaid:'Hem rebut el teu pagament. Et confirmem la reserva per email en breu. Aquestes són les dades:',
     subjTr:id=>`La teva reserva està pendent de pagament · ${id}`,introTr:(h,d)=>`Hem rebut la teva sol·licitud de reserva i està pendent de pagament. Tens ${h} hores per fer la transferència${d?`, fins al ${d}`:''}. Si no rebem el pagament, la reserva es cancel·la sola. Quan ens arribi, et confirmem la reserva per email. Aquestes són les dades:`,
@@ -1540,7 +1553,7 @@ es:{ code:'Reserva', alt:{a:'Aeropuerto',t:'Estación de tren',b:'Estación de a
     rf:'Tu devolución está en marcha',rft:'La recibirás en la misma tarjeta o cuenta con la que pagaste. Puede tardar unos días, según tu banco.',
     ot:'¿Te va bien otra hora?',ott:'Llámanos y lo miramos contigo.',err:'¿Ha sido un error?',errt:'Llámanos y la recuperamos si todavía queda sitio.',tel:'Teléfono:',
     chg:'Cambios y cancelaciones',chgt:t=>`Gratis hasta 3 horas antes. Responde a este correo o llámanos al ${t}.`},
-  rows:{trip:'Tu viaje',pax:'Pasajeros',bags:'Maletas',hand:'Equipaje de mano',veh:'Vehículo',flight:'Vuelo',rflight:'Vuelo de vuelta',notes:'Comentarios',help:'Ayuda para subir y bajar',yes:'Sí',free:'Gratis',check:'A revisar',stop:'Parada adicional',pet:['en transportín','sin transportín'],wheel:['plegable','no plegable'],
+  rows:{trip:'Tu viaje',pax:'Viajeros',bags:'Maletas',hand:'Equipaje de mano',veh:'Vehículo',flight:'Vuelo',rflight:'Vuelo de vuelta',notes:'Comentarios',help:'Ayuda para subir y bajar',yes:'Sí',free:'Gratis',check:'A revisar',stop:'Parada adicional',pet:['en transportín','sin transportín'],wheel:['plegable','no plegable'],
     yp:'Tu pago',yprice:'Tu precio',yref:'Tu devolución',tripr:'Viaje',rt:'Ida y vuelta',disc:p=>`Descuento por pagar online (${p}\u00A0%)`,depn:'Pagado ahora (depósito)',paidp:'Pagaste',tpaid:'Total pagado',incar:'A pagar en el coche',totr:'A transferir',allon:'Pagando todo online',refb:'Te devolvemos',vat:'IVA incluido',reff:'El importe completo',refd:'El depósito pagado'},
   ft:{chg:'Cambiar o cancelar la reserva',chgs:id=>`Cambiar o cancelar ${id}`,help:'Dudas sobre reservas y pagos',why:id=>`Recibes este correo por tu reserva ${id}. No es publicidad.`,priv:'Privacidad',legal:'Aviso legal'},
   tab:{p:'Pago recibido',t:'Pendiente de transferencia',q:'Presupuesto',c:'Reserva confirmada',v:'Confirmada sin vuelo',d:'Confirmada con depósito',r:'Recordatorio el día antes',x:'No podemos hacer el viaje',z:'Cancelada por el cliente',ask:'Solicitud de precio'},
@@ -1952,7 +1965,7 @@ function QuoteSent({sent,onNew}){
 const dmy = iso => { if(!iso) return ''; const d=new Date(iso+'T12:00'); return d.toLocaleDateString('es-ES',{weekday:'short'}).replace('.','')+' '+pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear(); };
 function centralEmail(b,bookings){
   const T=MAIL_TXT.es; const eur=n=>eurL(n,'es'), money=n=>moneyL(n,'es');
-  const [o,dst]=b.dir==='out'?[b.ss,b.dest]:[b.dest,b.ss];
+  const [o,dst]=(b.dir==='out'?[b.ss,b.dest]:[b.dest,b.ss]).map(x=>placeName(x,'es'));
   const cu=b.cust||{}, oC=b.dir==='out'?cu.ss:cu.dest, dC=b.dir==='out'?cu.dest:cu.ss, CUST=' (Dirección escrita por el cliente)';
   const ret=b.roundTrip&&b.linked?(bookings||[]).find(x=>x.id===b.linked):null;
   const lug=b.luggage||{s:0,m:0,l:0};
@@ -1986,7 +1999,7 @@ function centralEmail(b,bookings){
 }
 function EmailCentral({b,bookings,settings}){
   const to=((settings&&settings.notifyEmails)||[]).filter(Boolean);
-  const [o,dst]=b.dir==='out'?[b.ss,b.dest]:[b.dest,b.ss];
+  const [o,dst]=(b.dir==='out'?[b.ss,b.dest]:[b.dest,b.ss]).map(x=>placeName(x,'es'));
   return <MailBox id={'email-central-'+b.id} title="Email a la central" icon={I.Mail} copy
     meta={[['Para',to.length?to.join(', '):'Sin direcciones configuradas'],['Asunto',`Nueva reserva web ${b.id} · ${dmy(b.date)} ${b.time} · ${o} → ${dst}`]]}
     txt={centralEmail(b,bookings)} note="El orden de los campos se ajusta al de vuestro gestor de flotas."/>;
@@ -2003,8 +2016,9 @@ function Confirmation({b,onNew,bookings,settings}){
       <h2 className="max-lg:text-[18px] text-[22px] font-extrabold">{b.ask?tx.askTitle:tr?tx.transferTitle:tx.paidTitle}</h2>
       {b.ask?<p className="mt-1 text-muted"><b className="text-ink tnum">{b.id}</b>{b.retId&&<> · <b className="text-ink tnum">{b.retId}</b></>} · {tx.byEmail}. {tx.askPay}</p>:
       <><p className="mt-1 text-ink">{tr?tx.transferSub:tx.paidSub}</p>{tr&&<p className="mt-1 text-[15px] text-ink">{tt('Tienes {h} horas para pagar. Si no recibimos el pago, la reserva se cancela sola.').replace('{h}',settings.transferHours)}</p>}<p className="mt-2 text-[15px] text-muted"><b className="text-ink tnum">{b.id}</b>{b.retId&&<> · {tx.back}: <b className="text-ink tnum">{b.retId}</b></>}</p></>}
-      <div className="mt-5 grid gap-2 text-left text-[15px]">
-        {[[tt('Viaje'),tripName(b)],[tt('Recogida'),`${dayLabel(b.date)} ${tt('a las')} ${b.time}`],...(b.roundTrip?[[tx.back,`${dayLabel(b.retDate)} ${tt('a las')} ${b.retTime}`]]:[]),[tt('Pasajeros'),b.pax],...(b.cars&&b.cars.length?[[tx.vehicle,b.cars.map(x=>tt(x)).join(' + ')]]:[]),...payRows].map(([k,v])=>
+      <p id="f-final-ayuda" className="mt-3 flex flex-wrap items-center justify-center gap-x-4 text-[14px] font-semibold text-ink">{!b.ask&&<span>✓ Cancela gratis hasta 3 h antes</span>}<a href="tel:+34937678571" className="inline-flex min-h-[44px] items-center gap-1.5 text-brandink underline underline-offset-2"><I.Phone size={16}/>937 67 85 71</a></p>
+      <div className="mt-3 grid gap-2 text-left text-[15px]">
+        {[[tt('Viaje'),tripName(b)],[tt('Recogida'),`${dayLabel(b.date)} ${tt('a las')} ${b.time}`],...(b.roundTrip?[[tx.back,`${dayLabel(b.retDate)} ${tt('a las')} ${b.retTime}`]]:[]),[tt('Viajeros'),b.pax],...(b.cars&&b.cars.length?[[tx.vehicle,b.cars.map(x=>tt(x)).join(' + ')]]:[]),...payRows].map(([k,v])=>
           <div key={k} className="flex justify-between gap-3 border-b border-line py-2"><span className="text-muted">{k}</span><span className="text-right font-semibold">{v}</span></div>)}
       </div>
     </div>
