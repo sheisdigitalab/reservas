@@ -387,13 +387,14 @@ const DEFAULT_SETTINGS = {notifyEmails:['central@ejemplo.com','gerencia@ejemplo.
   iban:'ES91 2100 0418 4502 0005 1332',holder:'Taxi Santa Susanna',to:'reservas@ejemplo.com',privacyUrl:'https://ejemplo.com/privacidad',legalUrl:'https://ejemplo.com/aviso-legal',reviewHours:2,
   helpUrl:'https://nueva.taxisantasusanna.com/ayuda/#reservas'},discountsOn:true,discountRound:6,discountSingle:3,deposit:20,tarifas:DEFAULT_TARIFAS,extras:DEFAULT_EXTRAS};
 
-function Stepper({id,value,onChange,min=0,max=8,label}){
+function Stepper({id,value,onChange,min=0,max=8,label,sm}){
+  const b=`grid ${sm?'h-7 w-7 [&_svg]:h-3.5 [&_svg]:w-3.5':'h-9 w-9'} place-items-center rounded-full text-ink disabled:opacity-30 hover:bg-sunken`;
   return <div className="inline-flex items-center rounded-full border border-line bg-surface" role="group" aria-label={label}>
     <button type="button" id={id+'-menos'} aria-label={`${tt('Quitar')} ${label}`} disabled={value<=min} onClick={()=>onChange(Math.max(min,value-1))}
-      className="grid h-9 w-9 place-items-center rounded-full text-ink disabled:opacity-30 hover:bg-sunken"><I.Minus/></button>
-    <span className="w-7 text-center font-bold tnum" aria-live="polite">{value}</span>
+      className={b}><I.Minus/></button>
+    <span className={`${sm?'w-5 text-[14px]':'w-7'} text-center font-bold tnum`} aria-live="polite">{value}</span>
     <button type="button" id={id+'-mas'} aria-label={`${tt('Añadir')} ${label}`} disabled={value>=max} onClick={()=>onChange(Math.min(max,value+1))}
-      className="grid h-9 w-9 place-items-center rounded-full text-ink disabled:opacity-30 hover:bg-sunken"><I.Plus/></button>
+      className={b}><I.Plus/></button>
   </div>;
 }
 function Section({title,icon:Icn,children,aside,className='',id}){
@@ -971,7 +972,7 @@ function BookingForm({settings:liveSettings,onCreate,bookings,onStage}){
   const flightOnRet = f.roundTrip && (dest ? retDir==='in'&&/Aeropuerto/.test(dest.label) : noTariff&&isAirportTxt(f.oTo));
   const nBags = LUG_BAGS.reduce((a,x)=>a+lugCount(x[0],f.luggage,f.extras),0), nBig = LUG_BIG.reduce((a,x)=>a+lugCount(x[0],f.luggage,f.extras),0);
   const grp = f.grp || {bags:nBags>0,big:nBig>0};
-  const lugOk = f.noLug || ((grp.bags||grp.big) && (!grp.bags||nBags>0) && (!grp.big||nBig>0));
+  const lugOk = f.noLug || nBags+nBig>0;
   const lugText = f.noLug?'Sin equipaje':[...lugList(LUG_BAGS,f.luggage,f.extras),...lugList(LUG_BIG,f.luggage,f.extras)].join(', ');
   const lugNone = () => { const ex={...f.extras}; delete ex.otro; delete ex.carrito; setF(p=>({...p,noLug:!p.noLug,grp:{bags:false,big:false},luggage:emptyForm().luggage,extras:ex,otroTxt:''})); setErrors(e=>{const n={...e};delete n.lug;return n}); };
   const lugGroup = k => { const on=!grp[k]; let lug=f.luggage, ex=f.extras;
@@ -1059,7 +1060,7 @@ function BookingForm({settings:liveSettings,onCreate,bookings,onStage}){
   const firstRun=useRef(true);
   useEffect(()=>{if(firstRun.current){firstRun.current=false;return} window.scrollTo(0,0)},[mstep]);
   const goStep=n=>{ if(n===mstep) return;
-    if(mstep===2&&n>2&&lugOk&&!f.lugDone) set('lugDone',true);
+    if(mstep===2&&n>2&&lugOk){ if(!f.noLug) set('grp',{bags:nBags>0,big:nBig>0}); if(!f.lugDone) set('lugDone',true); }
     if(n>mstep){try{history.pushState({...(history.state||{}),tssStep:n},'')}catch(e){} setMstep(n); return}
     if(history.state&&history.state.tssStep===mstep){history.back();return} setMstep(n) };
   const STEP_OF={'#f-solo-ida':1,'#f-lugar':1,'#f-otro-desde':1,'#f-dia':1,'#f-hora':1,'#f-lugar-v':1,'#f-dia-v':1,'#f-hora-v':1,'#f-sin-equipaje':2,'#f-otro-txt':2,'#f-nombre':3,'#f-tel':3,'#f-wa-yes':3,'#f-email':3,'#f-cond':3};
@@ -1103,15 +1104,15 @@ function BookingForm({settings:liveSettings,onCreate,bookings,onStage}){
 
   const lugRow = ([k,label,,,dims]) => { const ex=k==='carrito'||k==='otro', n=lugCount(k,f.luggage,f.extras), e=ex?(k==='otro'?OTRO:settings.extras.find(x=>x.id===k)):null;
     return <div key={k} data-extra={ex?k:undefined} className="flex min-h-[48px] items-center justify-between gap-3 px-3.5 py-1">
-      <div className="min-w-0 text-[15px] leading-snug">{label}{dims&&<span className="whitespace-nowrap text-[13px] text-muted tnum"> ({dims})</span>}{k==='otro'&&<div className="text-[13px] text-muted">Dinos qué en el comentario</div>}</div>
-      <Stepper id={ex?'f-ex-'+k:'f-mal-'+k} label={label.toLowerCase()} value={n} max={e?e.max:60} onChange={v=>ex?set('extras',{...f.extras,[k]:v}):set('luggage',{...f.luggage,[k]:v})}/>
+      <div className="min-w-0 text-[15px] leading-snug"><div className="whitespace-nowrap">{label}</div>{dims&&<div className="text-[13px] text-muted tnum">{dims} cm</div>}{k==='otro'&&<div className="text-[13px] text-muted">Dinos qué en el comentario</div>}</div>
+      <Stepper sm id={ex?'f-ex-'+k:'f-mal-'+k} label={label.toLowerCase()} value={n} max={e?e.max:60} onChange={v=>ex?set('extras',{...f.extras,[k]:v}):set('luggage',{...f.luggage,[k]:v})}/>
     </div>; };
   const lugChip = (id,label,on,onClick) => <button type="button" id={id} aria-pressed={on} onClick={onClick}
-    className={`inline-flex min-h-[44px] items-center gap-1 rounded-full border px-3 text-[14px] font-semibold ${on?'border-[#007A41] bg-[#E3F1E9] text-[#002313]':'border-line bg-surface text-ink'}`}>{on&&<span aria-hidden="true">✓</span>}{label}</button>;
+    className={`inline-flex min-h-[44px] flex-auto items-center justify-center gap-1 whitespace-nowrap rounded-full border px-2 text-[13px] font-semibold max-[419px]:px-1.5 max-[419px]:text-[12px] sm:flex-none sm:px-3.5 sm:text-[14px] ${on?'border-[#007A41] bg-[#E3F1E9] text-[#002313]':'border-line bg-surface text-ink'}`}>{on&&<span aria-hidden="true">✓</span>}{label}</button>;
   const lugBlock = f.lugDone&&lugOk
     ? <div className="lista flex items-center justify-between gap-3 px-3.5 py-2" id="f-equipaje"><span id="f-equipaje-resumen" className="min-w-0 text-[15px]">{lugText}</span><button type="button" id="f-equipaje-cambiar" onClick={()=>set('lugDone',false)} className="min-h-[44px] shrink-0 px-1 text-[14px] font-semibold text-brandink underline underline-offset-2">Cambiar</button></div>
     : <div id="f-equipaje" data-err={errors.lug?1:0}>
-      <div className="flex flex-wrap gap-2">{lugChip('f-sin-equipaje','Ninguno',f.noLug,lugNone)}{lugChip('f-grupo-maletas','Maletas y bolsas',grp.bags,()=>lugGroup('bags'))}{lugChip('f-grupo-bultos','Bultos grandes',grp.big,()=>lugGroup('big'))}</div>
+      <div className="flex gap-1.5">{lugChip('f-sin-equipaje','Ninguno',f.noLug,lugNone)}{lugChip('f-grupo-maletas','Maletas y bolsas',grp.bags,()=>lugGroup('bags'))}{lugChip('f-grupo-bultos','Bultos grandes',grp.big,()=>lugGroup('big'))}</div>
       {(errors.lug||hint('#f-sin-equipaje'))&&<p id="f-equipaje-aviso" className="mt-2 text-[13px] font-semibold text-bad" role="alert">{errors.lug||hint('#f-sin-equipaje')}</p>}
       {(grp.bags||grp.big)&&<div className="grid gap-x-4 lg:grid-cols-2 lg:items-start">
         {[['bags','Maletas y bolsas',LUG_BAGS],['big','Bultos grandes',LUG_BIG]].filter(g=>grp[g[0]]).map(([k,t,rows])=><div key={k} className="mt-3 min-w-0"><h3 className="mb-1 text-[12px] font-bold uppercase tracking-wider text-muted">{t}</h3><div className="lista">{rows.map(lugRow)}</div></div>)}
@@ -1252,7 +1253,7 @@ function BookingForm({settings:liveSettings,onCreate,bookings,onStage}){
       <div id="f-personas" data-err={errors.pax?1:0}>
         <div className="lista">
           <div className="flex min-h-[56px] items-center justify-between gap-3 px-3.5 py-1">
-            <div><div className="font-semibold">{tx.people}</div><div className="text-[13px] text-muted">{tx.peopleSub}</div></div>
+            <div className="text-[13px] text-muted">{tx.peopleSub}</div>
             <Stepper id="f-pax" label={tt('personas')} value={f.pax} min={1} max={40} onChange={v=>set('pax',v)}/>
           </div>
           {(!q||q.cars.length===1||consult)&&<div role="radiogroup" aria-label={tx.vehicle}>{(q?q.options:vehs).map((v,i)=>{
@@ -1945,7 +1946,7 @@ function Garantias(){
   const L=[[I.Cal,'Modifica o cancela sin cargos','hasta 3 h antes'],[I.ShieldOk,'Garantía de servicio','si no vamos, te devolvemos el 150 % del viaje'],[I.Tag,'Precio fijo','el que ves es el que pagas'],[VanIco,'Taxi grande','vans de hasta 8 plazas'],[I.Baby,'Seguridad para los niños','sillitas y elevadores gratis'],[I.Lock,'Pago seguro','tarjeta, Bizum o PayPal']];
   return <section id="f-garantia" aria-label="Qué incluye tu reserva" className="border-b-[3px] border-[#F3C800] bg-[#004726] text-white">
     <div className="mx-auto max-w-6xl px-4 py-1.5 lg:py-3">
-      {desk?<ul className="grid grid-cols-6 gap-4">{L.map(([Ic,t,d])=><li key={t} className="flex items-start gap-2"><span className="mt-0.5 shrink-0 text-[#F3C800]"><Ic/></span><span className="min-w-0 text-[12px] leading-snug"><b className="block text-[13px]">{t}</b><span className="text-white/85">{d}</span></span></li>)}</ul>
+      {desk?<ul className="flex items-center justify-between gap-3">{[[I.Cal,'Cancela gratis 3h antes'],[I.ShieldOk,'150 % garantizado'],[I.Tag,'Precio fijo'],[VanIco,'Vans hasta 8 plazas'],[I.Baby,'Sillitas gratis'],[I.Lock,'Pago seguro']].map(([Ic,t])=><li key={t} className="flex items-center gap-2 whitespace-nowrap text-[13px] font-semibold"><span className="text-[#F3C800]"><Ic/></span>{t}</li>)}</ul>
       :<>{more&&<ul className="grid gap-1 py-1 text-[13px] leading-snug">{L.map(([,t,d])=><li key={t}><span aria-hidden="true" className="mr-1 text-[#F3C800]">✓</span><b>{t}</b> <span className="text-white/85">({d})</span></li>)}</ul>}
         <div className="flex items-center justify-between gap-2 text-[13px]">
           {!more&&<span className="min-w-0 font-semibold leading-snug"><span aria-hidden="true" className="text-[#F3C800]">✓</span> Cancela gratis 3h antes · <span aria-hidden="true" className="text-[#F3C800]">✓</span> 150 % garantizado</span>}
