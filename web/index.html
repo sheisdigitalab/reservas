@@ -759,6 +759,7 @@ const I18N = {'Ver los otros correos':['Veure els altres correus','See the other
   'Haz una reserva como si fueras un cliente. No se cobra nada.':['Fes una reserva com si fossis un client. No es cobra res.','Make a booking as if you were a customer. Nothing is charged.'],
   'Esto es una demostración.':['Això és una demostració.','This is a demo.'],
   'Entendido':['Entesos','Got it'],
+  'Hasta −{p} %':['Fins a −{p} %','Up to −{p}%'],
   'Ver en móvil':['Veure en mòbil','View on mobile'],
   'Ver en ordenador':['Veure en ordinador','View on desktop'],
   'Llamar al 937 67 85 71':['Truca al 937 67 85 71','Call 937 67 85 71'],
@@ -1067,9 +1068,9 @@ function BookingForm({settings:liveSettings,onCreate,bookings,onStage}){
 
     <div data-step="1" className={mstep===1?'contents':'hidden lg:contents'}>
     <Section title={trip.kind==='fixed'?tx.yourTrip:tt('1. ¿A dónde vas?')} icon={I.Route} hideTitle={trip.kind==='fixed'}>
-      <div className="mb-4 grid grid-cols-2 gap-1 rounded-full bg-sunken p-1" role="group" aria-label={tx.tripType}>
+      <div className="mb-4 grid grid-cols-2 gap-1 rounded-full bg-sunken p-1 max-[419px]:grid-cols-[2fr_3fr]" role="group" aria-label={tx.tripType}>
         {[[false,tx.oneWay],[true,tx.round]].map(([v,l])=><button type="button" key={String(v)} id={v?'f-ida-vuelta':'f-solo-ida'} aria-pressed={f.roundTrip===v} onClick={()=>set('roundTrip',v)}
-          className={`flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2 text-[15px] font-semibold leading-tight sm:gap-2 sm:px-3 ${f.roundTrip===v?'bg-deep text-white':'text-ink hover:bg-surface'}`}><span className="max-sm:hidden">{v?<I.Repeat size={16}/>:<I.ArrowR size={16}/>}</span>{l}{v&&settings.discountsOn&&settings.discountRound>0&&<span id="f-etiqueta-descuento" className={`whitespace-nowrap rounded-full px-1.5 py-0.5 text-[13px] font-bold leading-none tnum ${f.roundTrip?'bg-white/20 text-white':'bg-surface text-ink'}`}>−{settings.discountRound} %</span>}</button>)}
+          className={`flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2 text-[15px] font-semibold leading-tight sm:gap-2 sm:px-3 ${f.roundTrip===v?'bg-deep text-white':'text-ink hover:bg-surface'}`}><span className="max-sm:hidden">{v?<I.Repeat size={16}/>:<I.ArrowR size={16}/>}</span>{l}{v&&settings.discountsOn&&settings.discountRound>0&&<span id="f-etiqueta-descuento" className={`whitespace-nowrap rounded-full px-1.5 py-0.5 text-[13px] max-[419px]:px-1 max-[419px]:text-[11px] font-bold leading-none tnum ${f.roundTrip?'bg-white/20 text-white':'bg-surface text-ink'}`}>{tt('Hasta −{p} %').replace('{p}',settings.discountRound)}</span>}</button>)}
       </div>
       {f.roundTrip&&q&&!consult&&full.discount>0&&<p className="-mt-2 mb-4 text-[15px] font-semibold text-ink" id="f-mas-barato" role="status">{tt('Ahorras {e} pagando ahora con tarjeta o Bizum').replace('{e}',money(full.discount))}</p>}
       {trip.kind==='general'&&<div data-err={errors.route?1:0}>
