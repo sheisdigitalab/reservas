@@ -759,6 +759,8 @@ const I18N = {'Ver los otros correos':['Veure els altres correus','See the other
   'Haz una reserva como si fueras un cliente. No se cobra nada.':['Fes una reserva com si fossis un client. No es cobra res.','Make a booking as if you were a customer. Nothing is charged.'],
   'Esto es una demostración.':['Això és una demostració.','This is a demo.'],
   'Entendido':['Entesos','Got it'],
+  'Ver en móvil':['Veure en mòbil','View on mobile'],
+  'Ver en ordenador':['Veure en ordinador','View on desktop'],
   'Llamar al 937 67 85 71':['Truca al 937 67 85 71','Call 937 67 85 71'],
   'Taxi Santa Susanna · Propuesta formulario de reservas':['Taxi Santa Susanna · Proposta de formulari de reserves','Taxi Santa Susanna · Booking form proposal']};
 const tt = (x, lg=LANG) => { if(lg==='es') return x; const r=I18N[x]; return r ? r[lg==='ca'?0:1] : x; };
@@ -1940,7 +1942,7 @@ function ClientSite({settings,bookings,onCreate,theme,setTheme}){
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 py-2 sm:py-3" style={pad}>
         <div className="flex items-center gap-2.5"><img src={LOGO_CREST} alt="" className="h-10 w-auto sm:h-12"/>
           <div className="leading-tight"><div className="max-lg:text-[18px] text-[17px] font-bold sm:text-[19px]">Taxi</div><div className="text-[15px] font-medium sm:text-[15px]">Santa Susanna</div></div></div>
-        <div className="flex items-center gap-2 sm:gap-3"><a id="f-ayuda" href="tel:+34937678571" aria-label={tt('Llamar al 937 67 85 71')} className="flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white/35 bg-transparent text-white hover:border-[#F3C800] focus-visible:border-[#F3C800] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F3C800] max-[419px]:w-11 min-[420px]:px-4 min-[420px]:py-2"><span className="text-[#F3C800]"><I.Phone/></span><span className="whitespace-nowrap text-[15px] font-semibold tnum max-[419px]:sr-only">937 67 85 71</span></a><div className="text-ink"><ThemeSwitch theme={theme} setTheme={setTheme} compact/></div></div>
+        <div className="flex items-center gap-2 sm:gap-3"><a id="f-ayuda" href="tel:+34937678571" aria-label={tt('Llamar al 937 67 85 71')} className="flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white/35 bg-transparent text-white hover:border-[#F3C800] focus-visible:border-[#F3C800] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F3C800] max-[419px]:w-11 min-[420px]:px-4 min-[420px]:py-2"><span className="text-[#F3C800]"><I.Phone/></span><span className="whitespace-nowrap text-[15px] font-semibold tnum max-[419px]:sr-only">937 67 85 71</span></a></div>
       </div>
     </header>
     <main>
@@ -1958,12 +1960,19 @@ function ClientSite({settings,bookings,onCreate,theme,setTheme}){
 }
 
 try{history.scrollRestoration='manual'}catch(e){}
+const ES_TELEFONO = window.innerWidth<768;
+const EN_MARCO = new URLSearchParams(location.search).get('vista')==='movil';
+const VIEWPORT = document.querySelector('meta[name=viewport]').getAttribute('content');
+const urlMarco = () => { const u=new URL(location.href); u.searchParams.set('vista','movil'); return u.href; };
 function App(){
-  const [intro,setIntro]=useState(()=>!store.get('tss-form-intro'));
+  const [otraVista,setOtraVista]=useState(false);
+  useEffect(()=>{ if(ES_TELEFONO) document.querySelector('meta[name=viewport]').setAttribute('content',otraVista?'width=1280':VIEWPORT); },[otraVista]);
+  const marco=otraVista&&!ES_TELEFONO;
+  const [intro,setIntro]=useState(()=>!EN_MARCO&&!store.get('tss-form-intro'));
   const saved=store.get('tss-formulario-v6');
   const [bookings,setBookings]=useState(()=>{if(saved&&saved.bookings){seq=Math.max(seq,...saved.bookings.map(b=>codeNum(b.id)+1));return saved.bookings}return[]});
   const settings=DEFAULT_SETTINGS;
-  const [theme,setTheme]=useState(()=>store.get('tss-tema')||'auto');
+  const [theme,setTheme]=useState('auto');
   useEffect(()=>{const r=document.documentElement;if(theme==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',theme);store.set('tss-tema',theme)},[theme]);
   useEffect(()=>{store.set('tss-formulario-v6',{bookings})},[bookings]);
   useEffect(()=>{const sweep=()=>setBookings(bs=>{let changed=false;const n=bs.map(b=>{
@@ -1977,10 +1986,14 @@ function App(){
     {intro&&<section aria-label={tt('Cómo probar la demostración')} className="border-b border-line bg-goldsoft">
       <div className="mx-auto flex max-w-6xl flex-col gap-3 py-3 sm:flex-row sm:items-center" style={{paddingLeft:'max(16px, env(safe-area-inset-left, 0px))',paddingRight:'max(16px, env(safe-area-inset-right, 0px))'}}>
         <p className="flex-1 text-[14px] text-ink"><b>{tt('Esto es una demostración.')}</b> {tt('Haz una reserva como si fueras un cliente. No se cobra nada.')}</p>
-        <button type="button" onClick={()=>{setIntro(false);store.set('tss-form-intro',1)}} className="min-h-[44px] shrink-0 rounded-full bg-deep px-5 text-[14px] font-bold text-white">{tt('Entendido')}</button>
+        <div className="flex shrink-0 items-center gap-4">
+          <button type="button" id="f-vista" onClick={()=>setOtraVista(v=>!v)} className="min-h-[44px] whitespace-nowrap text-[14px] font-semibold text-ink underline underline-offset-4">{(ES_TELEFONO?!otraVista:otraVista)?tt('Ver en ordenador'):tt('Ver en móvil')}</button>
+          <button type="button" onClick={()=>{setOtraVista(false);setIntro(false);store.set('tss-form-intro',1)}} className="min-h-[44px] shrink-0 rounded-full bg-deep px-5 text-[14px] font-bold text-white">{tt('Entendido')}</button>
+        </div>
       </div>
     </section>}
-    <ClientSite settings={settings} bookings={bookings} onCreate={create} theme={theme} setTheme={setTheme}/>
+    <div style={marco?{display:'none'}:undefined}><ClientSite settings={settings} bookings={bookings} onCreate={create} theme={theme} setTheme={setTheme}/></div>
+    {marco&&<div className="flex justify-center px-4 py-5"><iframe title={tt('Ver en móvil')} src={urlMarco()} className="w-[390px] max-w-full rounded-[28px] border-8 border-deep bg-surface" style={{height:'max(560px, calc(100vh - 130px))'}}/></div>}
   </div>;
 }
 ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
