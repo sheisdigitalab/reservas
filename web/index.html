@@ -59,13 +59,13 @@ input[type=date],input[type=time]{display:block;box-sizing:border-box;width:100%
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .boot{display:grid;place-items:center;height:100%;color:var(--muted);font-weight:600;padding-inline:max(var(--lado),env(safe-area-inset-left,0px)) max(var(--lado),env(safe-area-inset-right,0px))}
 .trust-cards-grid [style*="--tc-b"]{border-color:var(--tc-b)}
-:root{--sep:#E6ECE8;--res-lin:#EEF2EF;--res-lbl:#55645B;--res-txt:#10241A}
-:root[data-theme="dark"]{--sep:#2A3A31;--res-lin:#2A3A31;--res-lbl:#8FA097;--res-txt:#E7EFEA}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sep:#2A3A31;--res-lin:#2A3A31;--res-lbl:#8FA097;--res-txt:#E7EFEA}}
+:root{--link:#007A41;--pista:#DCE6E0;--sep:#E6ECE8;--res-lin:#EEF2EF;--res-lbl:#55645B;--res-txt:#10241A}
+:root[data-theme="dark"]{--link:#6FD3A0;--pista:#2A3A31;--sep:#2A3A31;--res-lin:#2A3A31;--res-lbl:#8FA097;--res-txt:#E7EFEA}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--link:#6FD3A0;--pista:#2A3A31;--sep:#2A3A31;--res-lin:#2A3A31;--res-lbl:#8FA097;--res-txt:#E7EFEA}}
 .bloques>*+*{margin-top:10px;padding-top:10px;border-top:1px solid var(--res-lin)}
 .lista{border-radius:12px;background:var(--surface)}
 .lista>*+*{border-top:1px solid var(--sep)}
-.tss-leg svg{display:block;overflow:visible}.tss-leg .w{transform-origin:50% 100%}
+.tss-leg svg{display:block;overflow:visible}.tss-leg .w>svg{height:20px;width:auto}.tss-leg .w path[d^="M32 448h576"]{display:none}.tss-link{color:var(--link)}.tss-leg .w{transform-origin:50% 100%}
 </style>
 </head>
 <body>
@@ -507,7 +507,7 @@ const TRIP_I={"a1":[640,"<path fill=\"#F3C800\" d=\"M32 448h576a32 32 0 0 1 0 64
 const TRIP_PIN='<div class="w"><svg viewBox="0 0 384 512" width="20" height="27" aria-hidden="true"><path fill="currentColor" d="M215.7 499.2C267 435 384 279.4 384 192C384 86 298 0 192 0S0 86 0 192c0 87.4 117 243 168.3 307.2c12.3 15.3 35.1 15.3 47.4 0M192 128a64 64 0 1 1 0 128a64 64 0 1 1 0-128"/></svg></div>';
 const TRIP_RING='<div class="w"><svg viewBox="0 0 20 27" width="20" height="27" aria-hidden="true"><circle cx="10" cy="17" r="7" fill="none" stroke="currentColor" stroke-width="4.5"/></svg></div>';
 const TRIP_DEFS='<symbol id="tss-qc" viewBox="0 -32 640 512"><path fill="#F3C800" d="M214 16V-8c0-12.2 9.8-22 22-22h56c12.2 0 22 9.8 22 22v24z"/><path fill="currentColor" d="M171.3 96H224v96H111.3l30.4-75.9C146.5 104 158.2 96 171.3 96M272 192V96h81.2c9.7 0 18.9 4.4 25 12l67.2 84zm256.2 1l-100-125c-18.2-22.8-45.8-36-75-36H171.3C132 32 96.7 55.9 82.2 92.3L40.6 196.4C16.8 205.8 0 228.9 0 256v112c0 17.7 14.3 32 32 32h33.3c7.6 45.4 47.1 80 94.7 80s87.1-34.6 94.7-80h130.7c7.6 45.4 47.1 80 94.7 80s87.1-34.6 94.7-80h33.3c17.7 0 32-14.3 32-32v-48c0-65.2-48.8-119-111.8-127zm-93.5 175a48 48 0 1 1 90.5 32a48 48 0 1 1-90.5-32M160 336a48 48 0 1 1 0 96a48 48 0 1 1 0-96"/><path fill="#F3C800" d="M598 262h30c8 10 12 24 12 40h-42a12 12 0 0 1-12-12v-16a12 12 0 0 1 12-12z"/><path fill="#E5352B" d="M0 262h22a10 10 0 0 1 10 10v22a10 10 0 0 1-10 10H0z"/></symbol><symbol id="tss-qv" viewBox="0 32 640 448"><path fill="currentColor" d="M64 104v88h96V96H72c-4.4 0-8 3.6-8 8m482 88l-80.9-96H384v96zm-226 0V96h-96v96zm272 192h-16c0 53-43 96-96 96s-96-43-96-96H256c0 53-43 96-96 96s-96-43-96-96H48c-26.5 0-48-21.5-48-48V104c0-39.8 32.2-72 72-72h393.1c18.9 0 36.8 8.3 49 22.8L625 186.5c9.7 11.5 15 26.1 15 41.2V336c0 26.5-21.5 48-48 48m-64 0a48 48 0 1 0-96 0a48 48 0 1 0 96 0m-368 48a48 48 0 1 0 0-96a48 48 0 1 0 0 96"/></symbol>';
-const tripIc=k=>`<div class="w"><svg viewBox="0 0 ${TRIP_I[k][0]} 512" width="${Math.round(TRIP_I[k][0]/16)}" height="32" aria-hidden="true">${TRIP_I[k][1]}</svg></div>`;
+const tripIc=k=>`<div class="w"><svg viewBox="0 ${k==='a1'?-4:k==='a2'?-68:0} ${TRIP_I[k][0]} ${k[0]==='a'?420:512}" width="${Math.round(TRIP_I[k][0]/16)}" height="32" aria-hidden="true">${TRIP_I[k][1]}</svg></div>`;
 const TRIP_CAR={taxi:['tss-qc',42,34],van:['tss-qv',42,29],vang:['tss-qv',48,34]};
 const trKind=l=>/^Aeropuerto/.test(l)?'a':/^Estació BUS del Nord$/.test(l)?'b':/^(Barcelona Sants|Estació Girona AVE)$/.test(l)?'t':/^Port de Barcelona$/.test(l)?'s':'p';
 const mkLegs=(id,kind,inn,a,b,round,ra,rb)=>{const l=[{k:id+'-'+kind+(inn?1:2),kind,inn,a,b}]; if(round) l.push({k:id+'-r-'+kind+(inn?2:1),kind,inn:kind==='l'?inn:!inn,a:ra,b:rb}); return l};
@@ -518,7 +518,7 @@ const noSplit=n=>{const m=/^(.*\S)\s+(\([^)]*\))$/.exec(n||''); return m?<>{m[1]
 function TripLeg({leg,veh}){
   const root=useRef(null),ra=useRef(null),rb=useRef(null),rc=useRef(null),rp=useRef(null),run=useRef([]),done=useRef(null);
   const [seen,setSeen]=useState(false);
-  const K=leg.kind, inn=leg.inn, car=TRIP_CAR[veh]||TRIP_CAR.taxi;
+  const K=leg.kind, inn=leg.inn, base=TRIP_CAR[veh]||TRIP_CAR.taxi, car=[base[0],Math.round(base[1]*19/base[2]),19];
   const left=K==='l'?TRIP_RING:inn?tripIc(K+'1'):TRIP_PIN, right=K==='l'||inn?TRIP_PIN:tripIc(K+'2');
   useEffect(()=>{const el=root.current; if(!el||!('IntersectionObserver' in window)){setSeen(true);return}
     const io=new IntersectionObserver(es=>es.forEach(e=>setSeen(e.isIntersecting)),{threshold:.6}); io.observe(el); return()=>io.disconnect()},[]);
@@ -532,7 +532,7 @@ function TripLeg({leg,veh}){
     const U=T?T.querySelectorAll('.u'):[], Mv=T?T.querySelector('.mv'):null;
     const t0=K==='l'?500:K==='p'&&inn?1200:inn?2700:500, t1=t0+3600;
     go(rc.current,[{left:'0'},{left:'calc(100% - var(--vw))'}],calm?0:t0,3600);
-    go(rp.current,[{width:'21px'},{width:'100%'}],calm?0:t0,3600);
+    go(rp.current,[{width:car[1]/2+'px'},{width:'100%'}],calm?0:t0,3600);
     if(calm) return;
     const bounce=[{transform:'none'},{transform:'translateY(-9px)',offset:.35},{transform:'none',offset:.7},{transform:'translateY(-3px)',offset:.85},{transform:'none'}];
     const back=(e,v)=>{ if(e) run.current.push(e.animate([{transform:'none',opacity:0},{transform:'none',opacity:1}],{delay:v+2500,duration:600,fill:'forwards'})) };
@@ -548,24 +548,23 @@ function TripLeg({leg,veh}){
       else if(K!=='p'){ go(T,[{transform:'none',opacity:1},{opacity:1,offset:.88},{transform:'translateY(-26px) scale(.12)',opacity:0}],v,2000,'cubic-bezier(.5,0,.6,1)'); back(T,v) }
     }
   }
-  return <div ref={root} className="tss-leg overflow-hidden rounded-xl bg-surface px-[18px] pb-3.5 pt-[18px] sm:pt-[34px]">
-    <div className="flex items-end gap-[14px] text-brandstrong" aria-hidden="true">
+  return <div ref={root} className="tss-leg overflow-hidden">
+    <div className="flex items-end gap-1.5 pt-1 text-brandstrong" aria-hidden="true">
       <div ref={ra} className="flex-none" dangerouslySetInnerHTML={{__html:left}}/>
-      <div className="relative h-11 flex-1"><div className="absolute bottom-0 left-0 right-0 h-[3px] rounded-sm bg-line"/><div ref={rp} className="absolute bottom-0 left-0 h-[3px] w-[21px] rounded-sm bg-[#F3C800]"/>
-        <div ref={rc} className="absolute bottom-[3px] left-0" style={{'--vw':car[1]+'px'}}><svg width={car[1]} height={car[2]} aria-hidden="true"><use href={'#'+car[0]}/></svg></div></div>
+      <div className="relative h-6 flex-1"><div className="absolute bottom-0 left-0 right-0 h-[2px] rounded-full bg-[color:var(--pista)]"/><div ref={rp} className="absolute bottom-0 left-0 h-[2px] rounded-full bg-[#F3C800]" style={{width:car[1]/2}}/>
+        <div ref={rc} className="absolute bottom-[2px] left-0" style={{'--vw':car[1]+'px'}}><svg width={car[1]} height={car[2]} aria-hidden="true"><use href={'#'+car[0]}/></svg></div></div>
       <div ref={rb} className="flex-none" dangerouslySetInnerHTML={{__html:right}}/>
     </div>
-    <div className="mt-2 flex justify-between gap-3 text-[14px] font-semibold leading-tight text-ink"><span className="min-w-0 break-words" style={{flexShrink:(leg.a||'').length>16?1:0}}>{noSplit(leg.a)}</span><span className="min-w-0 break-words text-right" style={{flexShrink:(leg.b||'').length>16?1:0}}>{noSplit(leg.b)}</span></div>
+    <div className="mt-2 flex justify-between gap-3 text-[13px] font-medium leading-snug text-ink sm:text-[14px]"><span className="min-w-0 break-words" style={{flexShrink:(leg.a||'').length>16?1:0}}>{noSplit(leg.a)}</span><span className="min-w-0 break-words text-right" style={{flexShrink:(leg.b||'').length>16?1:0}}>{noSplit(leg.b)}</span></div>
   </div>;
 }
-function TripDraw({legs,veh,cars,dur,info,price,sub,srLabel,action,id='f-resumen-viaje'}){
-  return <div id={id} data-viaje="1" className="rounded-xl bg-sunken p-5">
+function TripDraw({legs,veh,cars,dur,info,srLabel,action,id='f-resumen-viaje'}){
+  const dato=[dur,info,cars>1?`${cars} ${tt('coches')}`:''].filter(Boolean).join(' · ');
+  return <div id={id} data-viaje="1" className="rounded-[14px] bg-surface p-4">
     <span className="sr-only">{srLabel}</span>
-    {legs.map((l,i)=><div key={i} className={i?'mt-2 sm:mt-3':''}>{legs.length>1&&<div className="mb-0.5 text-[13px] font-semibold text-muted sm:mb-1">{i?tx.retTitle:tt('Ida')}</div>}<TripLeg leg={l} veh={veh}/></div>)}
-    {(dur||info||price||action)&&<div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-      <div className="min-w-0 text-[13px] leading-snug text-ink">{dur&&<span className="mr-1.5 inline-flex items-center gap-1"><I.Clock size={13}/>{dur} ·</span>}<span>{info}{cars>1?` · ${cars} ${tt('coches')}`:''}</span></div>
-      <div className="ml-auto text-right">{price}{sub&&<div id="f-resumen-online" className="text-[13px] font-semibold leading-tight text-ink">{sub}</div>}{action}</div>
-    </div>}
+    {legs.map((l,i)=><div key={i} className={i?'mt-3':''}>{legs.length>1&&<div className="text-[12px] font-semibold text-muted">{i?tx.retTitle:tt('Ida')}</div>}<TripLeg leg={l} veh={veh}/></div>)}
+    {dato&&<div data-dato className="mt-3 border-t border-[color:var(--res-lin)] pt-2.5 text-[12px] leading-snug text-muted">{dato}</div>}
+    {action&&<div className="-mb-3 flex flex-wrap items-center gap-x-4">{action}</div>}
   </div>;
 }
 
@@ -1141,9 +1140,9 @@ function BookingForm({settings:liveSettings,onCreate,bookings,onStage}){
     : other&&q ? otherLegs(matchPlace(f.oFrom),matchPlace(f.oTo),f.roundTrip)
     : ask ? mkLegs('ask','l',true,f.oFrom.trim(),f.oTo.trim(),f.roundTrip,f.oTo.trim(),f.oFrom.trim()) : null;
   const flip = trip.kind==='fixed'&&!pinned ? <button type="button" id="f-al-reves" onClick={()=>setTrip({...trip,dir:dir==='in'?'out':'in'})}
-    className="relative inline-flex h-8 items-center gap-1 rounded-full border border-line bg-surface px-2.5 text-[13px] font-semibold text-ink after:absolute after:inset-x-0 after:-inset-y-1.5 after:content-[''] hover:border-brand"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#007A41" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg> Invertir trayecto</button> : null;
-  const cambiar = !pinned&&<button type="button" id="f-cambiar" onClick={changeTrip} className="relative inline-flex h-8 items-center rounded-full border border-line bg-surface px-2.5 text-[13px] font-semibold text-ink after:absolute after:inset-x-0 after:-inset-y-1.5 after:content-[''] hover:border-brand">{tx.change}</button>;
-  const tripDraw = (id,full) => tripLegs&&<TripDraw action={(flip||cambiar)&&<span className="flex flex-wrap justify-end gap-2">{flip}{cambiar}</span>} id={id} srLabel={routeLabel||(dir==='in'?tx.arrival:tx.departure)} legs={tripLegs} veh={q?vehKind(q.cars[0]):'taxi'}
+    className="tss-link inline-flex min-h-[44px] items-center gap-1 text-[13px] font-semibold hover:underline"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>Invertir trayecto</button> : null;
+  const cambiar = !pinned&&<button type="button" id="f-cambiar" onClick={changeTrip} className="tss-link inline-flex min-h-[44px] items-center gap-1 text-[13px] font-semibold hover:underline">{tx.change}</button>;
+  const tripDraw = (id,full) => tripLegs&&<TripDraw action={(flip||cambiar)?<>{flip}{cambiar}</>:null} id={id} srLabel={routeLabel||(dir==='in'?tx.arrival:tx.departure)} legs={tripLegs} veh={q?vehKind(q.cars[0]):'taxi'}
     cars={full&&q?q.cars.length:1} dur={full&&q?(q.tariff.info.split('·')[1]||'').trim():''} info={full&&q?(consult?tx.consultShort:`${tx[q.out.kind]}${q.out.plus>0?` (+${eur(q.out.plus)})`:''}${f.roundTrip?` · ${tx.round.toLowerCase()}`:''}`):''}/>;
 
   const addBack = <button type="button" role="switch" id="f-ida-vuelta" aria-checked={f.roundTrip} onClick={()=>set('roundTrip',!f.roundTrip)}
@@ -1152,7 +1151,7 @@ function BookingForm({settings:liveSettings,onCreate,bookings,onStage}){
     <Switch on={f.roundTrip}/></button>;
 
   const flightBox = flightOnOut&&(vueloOpen||f.flight
-    ?<Field label="Número de vuelo (opcional)" htmlFor="f-vuelo"><input id="f-vuelo" name="flight" autoFocus={!f.flight} autoCapitalize="characters" autoComplete="off" autoCorrect="off" spellCheck={false} enterKeyHint="next" value={f.flight} onChange={e=>set('flight',e.target.value.toUpperCase())} placeholder="VY 1234" className={inputCls}/></Field>
+    ?<Field label="Número de vuelo (opcional)" htmlFor="f-vuelo" hint={noTariff?'':tx.flightIn}><input id="f-vuelo" name="flight" autoFocus={!f.flight} autoCapitalize="characters" autoComplete="off" autoCorrect="off" spellCheck={false} enterKeyHint="next" value={f.flight} onChange={e=>set('flight',e.target.value.toUpperCase())} placeholder="VY 1234" className={inputCls}/></Field>
     :<button type="button" id="f-add-vuelo" onClick={()=>setVueloOpen(true)} className="-my-4 inline-flex min-h-[44px] items-center justify-self-start text-[14px] font-semibold text-brandink">+ Añadir número de vuelo</button>);
 
   const DEST_ICON={a:I.AirP,t:I.Train,s:I.Ship};
@@ -1211,9 +1210,9 @@ function BookingForm({settings:liveSettings,onCreate,bookings,onStage}){
       {f.extras.mascota>0&&<div className="flex items-center justify-between gap-2 py-1.5"><span className="min-w-0 text-[14px] font-semibold leading-snug">{tt('¿Va en transportín?')}</span>
         <span className="flex shrink-0 gap-1.5">{[true,false].map(v=><button type="button" key={String(v)} data-transportin={v?'si':'no'} aria-pressed={f.petCarrier===v} onClick={()=>set('petCarrier',f.petCarrier===v?null:v)} className={pill(f.petCarrier===v)}>{v?tx.yes:tx.no}</button>)}</span></div>}</>;
     const mobBody=<>{mob.map(e=>row(e))}
-      {f.extras.ruedas>0&&<div className="flex flex-wrap items-center gap-2 py-1.5 text-[14px]"><span className="font-semibold">{tt('¿La silla de ruedas es plegable?')}</span>
-        {[true,false].map(v=><button type="button" key={String(v)} onClick={()=>set('wheelFoldable',v)} className={pill(f.wheelFoldable===v)}>{v?tx.yes:tx.no}</button>)}
-        {!f.wheelFoldable&&<span className="w-full text-warn">{tt('Buscaremos un taxi con rampa y te confirmaremos la disponibilidad.')}</span>}</div>}
+      {f.extras.ruedas>0&&<div className="py-1.5 text-[14px]"><div className="flex items-center justify-between gap-2"><span className="min-w-0 font-semibold leading-snug">{tt('¿La silla de ruedas es plegable?')}</span><span className="flex shrink-0 gap-1.5">
+        {[true,false].map(v=><button type="button" key={String(v)} onClick={()=>set('wheelFoldable',v)} className={pill(f.wheelFoldable===v)}>{v?tx.yes:tx.no}</button>)}</span></div>
+        {!f.wheelFoldable&&<span className="mt-1 block text-warn">{tt('Buscaremos un taxi con rampa y te confirmaremos la disponibilidad.')}</span>}</div>}
       <button type="button" role="checkbox" id="f-ayuda-subir" aria-checked={!!f.help} onClick={()=>set('help',!f.help)} className="flex min-h-[48px] w-full items-center gap-3 text-left">
         <span aria-hidden="true" className={`grid h-6 w-6 shrink-0 place-items-center rounded-md border ${f.help?'border-brandstrong bg-brandstrong text-white':'border-line bg-surface'}`}>{f.help&&<I.Check size={16}/>}</span>
         <span className="text-[14px] font-semibold leading-snug">{tt('Necesito ayuda para subir y bajar')}</span></button></>;
@@ -1350,7 +1349,7 @@ function BookingForm({settings:liveSettings,onCreate,bookings,onStage}){
           <Field label={tt('Hora de vuelta')} htmlFor="f-hora-v" error={errors.ret||hint('#f-hora-v')}><input id="f-hora-v" type="time" onClick={abrirSelector} value={f.retTime} onChange={e=>set('retTime',e.target.value)} className={inputCls+' !px-3'}/></Field>
         </div>
         {flightOnRet&&<div className="mt-3">{vueloVueltaOpen||f.retFlight
-          ?<Field label={tx.retFlight+' ('+tt('opcional')+')'} htmlFor="f-vuelo-v"><input id="f-vuelo-v" name="flight-return" autoFocus={!f.retFlight} autoCapitalize="characters" autoComplete="off" autoCorrect="off" spellCheck={false} enterKeyHint="next" value={f.retFlight} onChange={e=>set('retFlight',e.target.value.toUpperCase())} placeholder="VY 1235" className={inputCls}/></Field>
+          ?<Field label={tx.retFlight+' ('+tt('opcional')+')'} htmlFor="f-vuelo-v" hint={noTariff?'':tx.flightIn}><input id="f-vuelo-v" name="flight-return" autoFocus={!f.retFlight} autoCapitalize="characters" autoComplete="off" autoCorrect="off" spellCheck={false} enterKeyHint="next" value={f.retFlight} onChange={e=>set('retFlight',e.target.value.toUpperCase())} placeholder="VY 1235" className={inputCls}/></Field>
           :<button type="button" id="f-add-vuelo-v" onClick={()=>setVueloVueltaOpen(true)} className="inline-flex min-h-[44px] items-center text-[14px] font-semibold text-brandink">+ Añadir número de vuelo</button>}</div>}
       </div>}
 
