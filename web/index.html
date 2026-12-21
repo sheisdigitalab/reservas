@@ -189,7 +189,7 @@ const CAT_LABEL = {barcelona:'Barcelona',girona:'Girona',costa:'Blanes · Lloret
 const DEFAULT_TARIFAS = TARIFAS_RAW.split('\n').map((l,i)=>{const [name,cat,day,night,info]=l.split(';');return {id:'t'+i,name,cat,day:+day,night:+night,info:info||'',airport:/Aeropuerto/.test(name)}});
 const PUNTOS_SS = ["Hotel AQUA The Breeze","Hotel AQUA Onabrava & Spa","Hotel ALEGRIA Caprici Verd","Hotel ALEGRIA Mar Mediterrania","Hotel ALEGRIA Florida Park","Hotel H·TOP Royal Sun","Hotel H·TOP Royal Sun Suites","Hotel H·TOP Summer Sun","Hotel Atzavara Hotel & Spa","Hotel Mercury","Hotel Dwo Sirius","Hotel Tahítí Playa","Hotel AQUA Aquamarina & Spa","Hotel Caprici Beach","Hotel Montemar Marítim","Hotel Alhambra","Hotel Don Angel","Hotel Indalo Park","Hotel Riviera","Hotel Santa Susanna Resort","Apartaments SANTA SUSANNA Chic! by ALEGRIA","Apartaments Tahítí Playa Suites","Apartaments Bon Repòs","Aparthotel Odissea Park","Càmping Bon Repòs","Càmping El Pinar Platja","Càmping Oasis","Casa rural Can Rosich","Otra dirección en Santa Susanna"];
 const DEFAULT_EXTRAS = [
-  {id:'portabebes',name:'Portabebés',hint:'Hasta 13 kg, de espaldas a la marcha',price:0,max:40,icon:'Baby',group:'ninos',chair:true},
+  {id:'portabebes',name:'Portabebés',hint:'Hasta 13 kg, a contramarcha',price:0,max:40,icon:'Baby',group:'ninos',chair:true},
   {id:'sillita',name:'Sillita',hint:'De 9 a 25 kg',price:0,max:40,icon:'Baby',group:'ninos',chair:true},
   {id:'elevador',name:'Elevador',hint:'Más de 25 kg y menos de 135 cm',price:0,max:40,icon:'Baby',group:'ninos',chair:true},
   {id:'carrito',name:'Carrito de bebé',hint:'Va en el maletero',price:0,max:2,icon:'Stroller',group:'ninos'},
@@ -385,14 +385,15 @@ const codeNum = id => +(String(id).match(/\d+$/)||[0])[0];
 const DEFAULT_HOLIDAYS = ['2026-11-01','2026-12-06','2026-12-08','2026-12-25','2026-12-26','2027-01-01','2027-01-06','2027-03-26','2027-03-29','2027-05-01','2027-06-24','2027-08-15','2027-09-11','2027-10-12','2027-11-01','2027-12-06','2027-12-08','2027-12-25','2027-12-26'];
 const DEFAULT_SETTINGS = {notifyEmails:['central@ejemplo.com','gerencia@ejemplo.com'],nightFrom:'20:00',nightTo:'08:00',nightWeekends:true,holidays:DEFAULT_HOLIDAYS,vehiclesTxt:DEFAULT_VEHICLES,transferMinDays:5,transferHours:48,mail:{
   iban:'ES91 2100 0418 4502 0005 1332',holder:'Taxi Santa Susanna',to:'reservas@ejemplo.com',privacyUrl:'https://ejemplo.com/privacidad',legalUrl:'https://ejemplo.com/aviso-legal',reviewHours:2,
-  helpUrl:'https://nueva.taxisantasusanna.com/ayuda/#reservas'},discountsOn:true,discountRound:6,discountSingle:3,deposit:20,tarifas:DEFAULT_TARIFAS,extras:DEFAULT_EXTRAS};
+  helpUrl:'https://nueva.taxisantasusanna.com/ayuda/#reservas'},discountsOn:true,discountRound:6,discountSingle:3,deposit:20,tarifas:DEFAULT_TARIFAS,extras:DEFAULT_EXTRAS,
+  equipaje:{puntos:{h:0,d:0.5,s:1,m:1.5,l:2,bici:2,surf:2,instr:2,carrito:2,otro:2},capacidad:{'Taxi':6,'Van':10,'Van grande':14}}};
 
-function Stepper({id,value,onChange,min=0,max=8,label,sm}){
-  const b=`grid ${sm?'h-7 w-7 [&_svg]:h-3.5 [&_svg]:w-3.5':'h-9 w-9'} place-items-center rounded-full text-ink disabled:opacity-30 hover:bg-sunken`;
+function Stepper({id,value,onChange,min=0,max=8,label}){
+  const b=`relative grid h-7 w-7 [&_svg]:h-3.5 [&_svg]:w-3.5 place-items-center rounded-full text-ink after:absolute after:-inset-2 after:content-[''] disabled:opacity-30 hover:bg-sunken`;
   return <div className="inline-flex items-center rounded-full border border-line bg-surface" role="group" aria-label={label}>
     <button type="button" id={id+'-menos'} aria-label={`${tt('Quitar')} ${label}`} disabled={value<=min} onClick={()=>onChange(Math.max(min,value-1))}
       className={b}><I.Minus/></button>
-    <span className={`${sm?'w-5 text-[14px]':'w-7'} text-center font-bold tnum`} aria-live="polite">{value}</span>
+    <span className="w-5 text-center text-[14px] font-bold tnum" aria-live="polite">{value}</span>
     <button type="button" id={id+'-mas'} aria-label={`${tt('Añadir')} ${label}`} disabled={value>=max} onClick={()=>onChange(Math.min(max,value+1))}
       className={b}><I.Plus/></button>
   </div>;
@@ -550,13 +551,13 @@ function TripLeg({leg,veh}){
     <div className="mt-2 flex justify-between gap-3 text-[14px] font-semibold leading-tight text-ink"><span className="min-w-0 break-words" style={{flexShrink:(leg.a||'').length>16?1:0}}>{noSplit(leg.a)}</span><span className="min-w-0 break-words text-right" style={{flexShrink:(leg.b||'').length>16?1:0}}>{noSplit(leg.b)}</span></div>
   </div>;
 }
-function TripDraw({legs,veh,cars,dur,info,price,sub,srLabel,id='f-resumen-viaje'}){
+function TripDraw({legs,veh,cars,dur,info,price,sub,srLabel,action,id='f-resumen-viaje'}){
   return <div id={id} data-viaje="1" className="rounded-xl bg-sunken p-3.5">
     <span className="sr-only">{srLabel}</span>
     {legs.map((l,i)=><div key={i} className={i?'mt-2 sm:mt-3':''}>{legs.length>1&&<div className="mb-0.5 text-[13px] font-semibold text-muted sm:mb-1">{i?tx.retTitle:tt('Ida')}</div>}<TripLeg leg={l} veh={veh}/></div>)}
-    {(dur||info||price)&&<div className="mt-3 flex items-end justify-between gap-3">
+    {(dur||info||price||action)&&<div className="mt-3 flex items-end justify-between gap-3">
       <div className="min-w-0 text-[13px] leading-snug text-ink">{dur&&<span className="mr-1.5 inline-flex items-center gap-1"><I.Clock size={13}/>{dur} ·</span>}<span>{info}{cars>1?` · ${cars} ${tt('coches')}`:''}</span></div>
-      <div className="shrink-0 text-right">{price}{sub&&<div id="f-resumen-online" className="text-[13px] font-semibold leading-tight text-ink">{sub}</div>}</div>
+      <div className="shrink-0 text-right">{price}{sub&&<div id="f-resumen-online" className="text-[13px] font-semibold leading-tight text-ink">{sub}</div>}{action}</div>
     </div>}
   </div>;
 }
@@ -814,7 +815,7 @@ document.title = tt('Taxi Santa Susanna · Propuesta formulario de reservas');
 const TX = {
   es:{oneWay:'Solo ida',round:'Ida y vuelta',tripType:'Tipo de viaje',yourTrip:'1. Tu viaje',arrival:'Llegada a Santa Susanna',departure:'Salida de Santa Susanna',
     drop:'¿Dónde te dejamos?',pickup:'¿Dónde te recogemos?',retDrop:'¿Dónde te dejamos a la vuelta?',retPickup:'¿Dónde te recogemos a la vuelta?',
-    place:'Hotel o dirección',change:'Cambiar viaje',other:'Otro sitio',otherHint:'Dinos de dónde a dónde',
+    place:'Hotel o dirección',change:'Cambiar destino',other:'Otro sitio',otherHint:'Dinos de dónde a dónde',
     from:'Recogida',to:'Destino',freePh:'Hotel, dirección, pueblo…',byEmail:'Te enviamos el precio por email',
     byEmailSub:'Para este viaje no tenemos tarifa cerrada. No pagas nada ahora.',askPrice:'Pedir precio',
     fixed:'Precio fijo',night:'tarifa de noche',day:'tarifa de día',weekend:'tarifa de fin de semana y festivos',retTitle:'Vuelta',
@@ -928,9 +929,10 @@ function BookingForm({settings:liveSettings,onCreate,bookings,onStage}){
   const open = qt&&qt.data&&!qt.data.done ? qt : null;
   const settings = open&&!open.expired ? {...liveSettings,...open.data.snap} : liveSettings;
   const submitMode=useRef('pay'); const [sent,setSent]=useState(null);
-  const [trip,setTripS]=useState(()=>open?open.data.trip:tripFromURL(settings.tarifas)); const [arrive,setArrive]=useState(trip.dir==='in');
+  const [trip,setTripS]=useState(()=>open?open.data.trip:tripFromURL(settings.tarifas));
   useEffect(()=>{writeTripURL(trip)},[trip]);
   const [f,setF]=useState(()=>open?{...emptyForm(),grp:undefined,...open.data.f}:emptyForm()); const [errors,setErrors]=useState({}); const [done,setDone]=useState(null); const [paying,setPaying]=useState(null);
+  const [lugKeep,setLugKeep]=useState(''), [detalle,setDetalle]=useState(false);
   const [kidsT,setKidsT]=useState(false), [petT,setPetT]=useState(false), [mobT,setMobT]=useState(false);
   const [mstep,setMstep]=useState(1);
   const desk=useDesk();
@@ -967,8 +969,10 @@ function BookingForm({settings:liveSettings,onCreate,bookings,onStage}){
   const canDeposit = q && q.total>depTotal;
   const full = q ? payOf(q.total,f.roundTrip,'full','Tarjeta',settings,nCars) : null;
   const plan = f.plan==='deposit'&&!canDeposit ? 'full' : f.plan;
-  const greenLine = q&&!consult&&!noTariff&&plan==='full'&&full&&full.discount>0 ? `${money(full.online)} ${tt('con tarjeta o Bizum')}` : null;
   const pay = q ? payOf(q.total,f.roundTrip,plan,'Tarjeta',settings,nCars) : null;
+  const now = q ? (mstep<3?full:pay) : null;
+  const carAmt = now ? (now.plan==='deposit'?now.car:now.online<q.total?q.total:0) : 0;
+  const nowSub = `pagando online${carAmt>0?` · ${money(carAmt)} en el coche`:''}`;
   const isAirportTxt = x => /aeropuerto|aeroport|airport/.test(normTxt(x));
   const flightOnOut = dest ? dir==='in'&&/Aeropuerto/.test(dest.label) : noTariff&&isAirportTxt(f.oFrom);
   const flightOnRet = f.roundTrip && (dest ? retDir==='in'&&/Aeropuerto/.test(dest.label) : noTariff&&isAirportTxt(f.oTo));
@@ -981,8 +985,8 @@ function BookingForm({settings:liveSettings,onCreate,bookings,onStage}){
     if(!on){ if(k==='bags') lug={...lug,h:0,d:0,s:0,m:0,l:0}; else { lug={...lug,bici:0,surf:0,instr:0}; ex={...ex}; delete ex.otro; delete ex.carrito; } }
     set('grp',{...grp,[k]:on}); if(lug!==f.luggage) set('luggage',lug); if(ex!==f.extras) set('extras',ex); if(f.noLug) set('noLug',false); };
   const quick = ['Aeropuerto Barcelona-El Prat','Aeropuerto Girona-Costa Brava','Barcelona Sants','Port de Barcelona'];
-  const pickQuick = t => { try{sessionStorage.setItem('tss-elegido',t.id)}catch(e){} setTrip({kind:'fixed',dir:arrive?'in':'out',id:t.id}); };
-  const changeTrip = () => { setArrive(dir==='in'); setTrip({kind:'general'}); };
+  const pickQuick = t => { try{sessionStorage.setItem('tss-elegido',t.id)}catch(e){} setTrip({kind:'fixed',dir:'out',id:t.id}); };
+  const changeTrip = () => setTrip({kind:'general'});
 
   function submit(e){
     e.preventDefault();
@@ -1043,14 +1047,14 @@ function BookingForm({settings:liveSettings,onCreate,bookings,onStage}){
 
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim());
   const todo = [
-    [trip.kind==='general','#f-solo-ida'],[trip.kind==='fixed'&&!ss,'#f-lugar'],[noTariff&&!ask,'#f-otro-desde'],
+    [trip.kind==='general','#f-destinos'],[trip.kind==='fixed'&&!ss,'#f-lugar'],[noTariff&&!ask,'#f-otro-desde'],
     [!f.date,'#f-dia'],[!f.time,'#f-hora'],
     [!!(f.roundTrip&&(noTariff?(ask&&!retPlace.trim()):(dest&&ss&&!retSs))),'#f-lugar-v'],[f.roundTrip&&!f.retDate,'#f-dia-v'],[f.roundTrip&&!f.retTime,'#f-hora-v'],
     [!lugOk,'#f-sin-equipaje'],
     [!f.name.trim(),'#f-nombre'],[f.phone.replace(/\D/g,'').length<6,'#f-tel'],[!emailOk,'#f-email'],[!f.terms,'#f-cond']
   ].filter(x=>x[0]);
 
-  const HINTS={'#f-solo-ida':()=>tx.errPick,'#f-lugar':()=>dir==='in'?tx.errDrop:tx.errPickup,'#f-otro-desde':()=>tx.errOther,
+  const HINTS={'#f-destinos':()=>tx.errPick,'#f-lugar':()=>dir==='in'?tx.errDrop:tx.errPickup,'#f-otro-desde':()=>tx.errOther,
     '#f-dia':()=>tt('Elige el día.'),'#f-hora':()=>tt('Elige la hora de recogida.'),'#f-lugar-v':()=>tx.errPlace,'#f-dia-v':()=>tt('Elige el día de la vuelta.'),'#f-hora-v':()=>tt('Elige la hora de la vuelta.'),
     '#f-sin-equipaje':()=>'Indica si lleváis equipaje','#f-otro-txt':()=>tt('Dinos qué es el bulto.'),'#f-nombre':()=>tt('Escribe tu nombre y apellidos.'),'#f-tel':()=>tt('Escribe tu teléfono.'),
     '#f-wa-yes':()=>tx.errWa,'#f-email':()=>tt('Escribe tu email.'),'#f-cond':()=>tt('Acepta las condiciones para reservar.')};
@@ -1065,7 +1069,7 @@ function BookingForm({settings:liveSettings,onCreate,bookings,onStage}){
     if(mstep===2&&n>2&&lugOk){ if(!f.noLug) set('grp',{bags:nBags>0,big:nBig>0}); if(!f.lugDone) set('lugDone',true); }
     if(n>mstep){try{history.pushState({...(history.state||{}),tssStep:n},'')}catch(e){} setMstep(n); return}
     if(history.state&&history.state.tssStep===mstep){history.back();return} setMstep(n) };
-  const STEP_OF={'#f-solo-ida':1,'#f-lugar':1,'#f-otro-desde':1,'#f-dia':1,'#f-hora':1,'#f-lugar-v':1,'#f-dia-v':1,'#f-hora-v':1,'#f-sin-equipaje':2,'#f-otro-txt':2,'#f-nombre':3,'#f-tel':3,'#f-wa-yes':3,'#f-email':3,'#f-cond':3};
+  const STEP_OF={'#f-destinos':1,'#f-lugar':1,'#f-otro-desde':1,'#f-dia':1,'#f-hora':1,'#f-lugar-v':1,'#f-dia-v':1,'#f-hora-v':1,'#f-sin-equipaje':2,'#f-otro-txt':2,'#f-nombre':3,'#f-tel':3,'#f-wa-yes':3,'#f-email':3,'#f-cond':3};
   const stepTodo=n=>todo.filter(x=>STEP_OF[x[1]]===n);
   const onContinue=()=>{const t=stepTodo(mstep)[0];
     if(t){setHintSel(t[1]);const el=document.querySelector(t[1]);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>{try{el.focus({preventScroll:true})}catch(_){}},350)}}
@@ -1087,6 +1091,7 @@ function BookingForm({settings:liveSettings,onCreate,bookings,onStage}){
     :stepTodo(3).length?<button type="button" data-accion="continuar" onClick={onContinue} className={`h-12 shrink-0 ${BTN} ${cls}`}>{noTariff?tx.askPrice:'Pagar ahora'}</button>
     :noTariff?<button type="submit" className={`h-12 shrink-0 ${BTN} ${cls}`}>{tx.askPrice}</button>
     :<button type="submit" data-accion="pagar" onClick={()=>{submitMode.current='pay'}} className={`h-12 shrink-0 ${BTN} ${cls}`}>Pagar ahora</button>;
+  const tranquilo = mstep===3&&!noTariff&&!consult ? <p data-tranquilo className="text-[12px] leading-tight text-muted">✓ Cancela gratis hasta 3 h antes</p> : null;
   const termsBox = <label htmlFor="f-cond" className="flex items-start gap-3 text-[14px]" data-err={errors.terms?1:0}>
     <input id="f-cond" type="checkbox" checked={f.terms} onChange={e=>set('terms',e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-[var(--brand-strong)]"/>
     <span>{tt('He leído y acepto las condiciones del servicio y la política de privacidad.')}{(errors.terms||hint('#f-cond'))&&<span className="block font-semibold text-bad">{errors.terms||hint('#f-cond')}</span>}</span></label>;
@@ -1095,8 +1100,15 @@ function BookingForm({settings:liveSettings,onCreate,bookings,onStage}){
   const tripLegs = trip.kind==='fixed'&&dest ? (()=>{const inn=dir==='in', pl=niceName(dest.label), sn=ss?placeName(ss.label):'Santa Susanna', rn=retSs?placeName(retSs.label):'Santa Susanna'; return mkLegs(dest.key,trKind(dest.label),inn,inn?pl:sn,inn?sn:pl,f.roundTrip,inn?rn:pl,inn?pl:rn)})()
     : other&&q ? otherLegs(matchPlace(f.oFrom),matchPlace(f.oTo),f.roundTrip)
     : ask ? mkLegs('ask','l',true,f.oFrom.trim(),f.oTo.trim(),f.roundTrip,f.oTo.trim(),f.oFrom.trim()) : null;
-  const tripDraw = (id,full) => tripLegs&&<TripDraw id={id} srLabel={routeLabel||(dir==='in'?tx.arrival:tx.departure)} legs={tripLegs} veh={q?vehKind(q.cars[0]):'taxi'}
+  const flip = trip.kind==='fixed'&&!pinned ? <button type="button" id="f-al-reves" onClick={()=>setTrip({...trip,dir:dir==='in'?'out':'in'})}
+    className="relative inline-flex h-8 items-center gap-1 rounded-full border border-line bg-surface px-3 text-[13px] font-semibold text-ink after:absolute after:inset-x-0 after:-inset-y-1.5 after:content-[''] hover:border-brand"><span aria-hidden="true">⇅</span> Al revés</button> : null;
+  const tripDraw = (id,full) => tripLegs&&<TripDraw action={flip} id={id} srLabel={routeLabel||(dir==='in'?tx.arrival:tx.departure)} legs={tripLegs} veh={q?vehKind(q.cars[0]):'taxi'}
     cars={full&&q?q.cars.length:1} dur={full&&q?(q.tariff.info.split('·')[1]||'').trim():''} info={full&&q?(consult?tx.consultShort:`${tx[q.out.kind]}${f.roundTrip?` · ${tx.round.toLowerCase()}`:''}`):''}/>;
+
+  const addBack = <button type="button" role="switch" id="f-ida-vuelta" aria-checked={f.roundTrip} onClick={()=>set('roundTrip',!f.roundTrip)}
+    className="flex min-h-[60px] w-full items-center justify-between gap-3 rounded-xl border-2 border-dashed border-[#9FD0B5] bg-surface px-3.5 py-2 text-left">
+    <span className="min-w-0"><span className="block text-[15px] font-semibold leading-snug">Añadir la vuelta</span>{settings.discountsOn&&settings.discountRound>0&&<span id="f-etiqueta-descuento" className="block text-[13px] font-semibold leading-snug text-brandink">Ahorra hasta un {settings.discountRound} %</span>}</span>
+    <Switch on={f.roundTrip}/></button>;
 
   const flightBox = flightOnOut&&<Section title="Tu vuelo" icon={I.AirP}>
     <Field label="Número de vuelo (opcional)" htmlFor="f-vuelo" hint={noTariff?'':tx.flightIn}><input id="f-vuelo" name="flight" autoCapitalize="characters" autoComplete="off" autoCorrect="off" spellCheck={false} enterKeyHint="next" value={f.flight} onChange={e=>set('flight',e.target.value.toUpperCase())} placeholder="VY 1234" className={inputCls}/></Field></Section>;
@@ -1107,7 +1119,7 @@ function BookingForm({settings:liveSettings,onCreate,bookings,onStage}){
   const lugRow = ([k,label,,,dims]) => { const ex=k==='carrito'||k==='otro', n=lugCount(k,f.luggage,f.extras), e=ex?(k==='otro'?OTRO:settings.extras.find(x=>x.id===k)):null;
     return <div key={k} data-extra={ex?k:undefined} className="flex min-h-[48px] items-center justify-between gap-3 px-3.5 py-1">
       <div className="min-w-0 text-[15px] leading-snug"><div className="whitespace-nowrap">{label}</div>{dims&&<div className="text-[13px] text-muted tnum">{dims} cm</div>}{k==='otro'&&<div className="text-[13px] text-muted">Dinos qué en el comentario</div>}</div>
-      <Stepper sm id={ex?'f-ex-'+k:'f-mal-'+k} label={label.toLowerCase()} value={n} max={e?e.max:60} onChange={v=>ex?set('extras',{...f.extras,[k]:v}):set('luggage',{...f.luggage,[k]:v})}/>
+      <Stepper id={ex?'f-ex-'+k:'f-mal-'+k} label={label.toLowerCase()} value={n} max={e?e.max:60} onChange={v=>ex?set('extras',{...f.extras,[k]:v}):set('luggage',{...f.luggage,[k]:v})}/>
     </div>; };
   const lugCard = (id,label,sub,on,onClick) => <button type="button" id={id} aria-pressed={on} onClick={onClick}
     className={`flex min-h-[64px] w-full items-center gap-3 px-3.5 py-2 text-left ${cardCls(on)}`}>
@@ -1122,51 +1134,80 @@ function BookingForm({settings:liveSettings,onCreate,bookings,onStage}){
       </div>}
     </div>;
 
+  const vanBox = (()=>{
+    if(!q||consult||f.noLug) return null;
+    const R=settings.equipaje, pts=[...LUG_BAGS,...LUG_BIG].reduce((a,x)=>a+lugCount(x[0],f.luggage,f.extras)*(R.puntos[x[0]]||0),0);
+    const capOf=v=>R.capacidad[v.name]||0, cap=q.cars.reduce((a,v)=>a+capOf(v),0), ids=q.cars.map(v=>v.id).join(), keep=`${ids}:${pts}`;
+    if(pts<=cap||lugKeep===keep) return null;
+    const one=q.cars.length===1, cur=one?q.options.find(v=>v.id===q.cars[0].id):null;
+    const next=cur&&q.options.find(v=>v.price!==null&&v.max>=seats&&capOf(v)>capOf(cur)&&capOf(v)>=pts);
+    const low=v=>v.name.toLowerCase(), un=v=>(/^taxi/i.test(v.name)?'un ':'una ')+low(v), el=v=>(/^taxi/i.test(v.name)?'el ':'la ')+low(v);
+    const extra=next?Math.round((next.price-cur.price)*100)/100:0;
+    return <div id="f-aviso-van" role="status" className="mt-3 rounded-xl bg-[#FFF6C7] p-3.5 text-[14px] text-[#3D3200]">
+      <b className="block text-[15px]">Con este equipaje no cabéis en {one?un(q.cars[0]):'estos coches'}.</b>
+      <span className="block">{next?`Os recomendamos ${el(next)} (${extra<0?'−':'+'}${eur(Math.abs(extra))}).`:'Llamadnos al 937 67 85 71 y lo organizamos.'}</span>
+      <span className="mt-2.5 flex flex-wrap gap-2">
+        {next&&<button type="button" id="f-van-cambiar" onClick={()=>set('veh',next.id)} className="min-h-[44px] rounded-full bg-brandstrong px-4 font-bold text-white">Cambiar a {low(next)}</button>}
+        <button type="button" id="f-van-seguir" onClick={()=>setLugKeep(keep)} className="min-h-[44px] rounded-full border border-[#8A7300] px-4 font-semibold">Seguir con {one?low(q.cars[0]):'estos coches'}</button></span>
+    </div>; })();
+
   const extrasBlock = (()=>{
     const G=ids=>ids.map(id=>settings.extras.find(e=>e.id===id)).filter(Boolean);
     const kids=G(['portabebes','sillita','elevador']), pets=G(['mascota']), mob=G(['ruedas']);
     const qty=arr=>arr.reduce((a,e)=>a+(f.extras[e.id]||0),0);
     const kidsOn=kidsT||qty(kids)>0, petOn=petT||qty(pets)>0, mobOn=mobT||qty(mob)>0||f.help;
     const zeroOf=(ex,arr)=>{const n={...ex};arr.forEach(e=>{delete n[e.id]});return n};
-    const sw=(id,on,setOn,clear,title,sub,icon)=><button type="button" role="checkbox" id={id} aria-checked={on}
-      onClick={()=>{if(on){setOn(false);clear()}else setOn(true)}} className="flex min-h-[60px] w-full items-center gap-3 px-3.5 py-2 text-left">
+    const sw=(id,on,setOn,clear,title,sub,icon)=><button type="button" role="switch" id={id} aria-checked={on}
+      onClick={()=>{if(on){setOn(false);clear()}else setOn(true)}} className={desk?`flex min-h-[56px] w-full min-w-0 items-center gap-1.5 rounded-xl border px-2.5 text-left ${on?'border-[#007A41] bg-[#F4FAF6] text-[#002313]':'border-transparent bg-surface text-ink hover:border-[#B7CFC2]'}`:'flex min-h-[60px] w-full items-center gap-3 px-3.5 py-2 text-left'}>
       <span aria-hidden="true" className={`shrink-0 ${on?'text-[#007A41]':'text-muted'}`}>{icon}</span>
-      <span className="min-w-0 flex-1"><span className="block text-[15px] font-semibold leading-snug">{title}</span>{sub&&<span className={`block text-[13px] leading-snug ${on?'text-[#3F5147]':'text-muted'}`}>{sub}</span>}</span>
-      <Pick on={on}/>
+      {desk?<span className="min-w-0 flex-1 whitespace-nowrap text-[13px] font-semibold leading-snug">{title}</span>
+        :<span className="min-w-0 flex-1"><span className="block text-[15px] font-semibold leading-snug">{title}</span>{sub&&<span className="block text-[13px] leading-snug text-muted">{sub}</span>}</span>}
+      <span className={desk?'-mx-1 flex shrink-0 scale-[.8]':'flex shrink-0'}><Switch on={on}/></span>
     </button>;
-    const box='mx-2 mb-2 rounded-lg bg-surface px-3 py-2 text-ink';
-    const row=e=>{const v=f.extras[e.id]||0;
-      return <div key={e.id} data-extra={e.id} className="flex min-h-[48px] items-center justify-between gap-3 py-1">
-        <div className="min-w-0"><div className="text-[14px] leading-snug">{tt(e.name)}</div>{e.chair&&<div className="text-[12px] leading-snug text-muted">{e.price?`${eur(e.price)} · `:''}{tt(e.hint)}</div>}</div>
+    const row=(e,label)=>{const v=f.extras[e.id]||0;
+      return <div key={e.id} data-extra={e.id} className="flex min-h-[52px] items-center justify-between gap-3 py-1">
+        <div className="min-w-0"><div className={`leading-snug ${e.chair?'text-[15px] font-bold':'text-[14px] font-semibold'}`}>{label||tt(e.name)}</div>{e.chair&&<div className="text-[12px] leading-snug text-muted">{e.price?`${eur(e.price)} · `:''}{tt(e.hint)}</div>}</div>
         <Stepper id={'f-ex-'+e.id} label={tt(e.name).toLowerCase()} value={v} max={e.chair?Math.min(e.max,v+Math.max(0,chairsLeft)):e.max} onChange={n=>set('extras',{...f.extras,[e.id]:n})}/>
       </div>};
-    const pill=on=>`min-h-[40px] rounded-full px-4 font-semibold ${on?'bg-deep text-white':'border border-line bg-surface'}`;
-    return <div className="grid gap-2 lg:grid-cols-3 lg:items-start">
-      <div className={`min-w-0 lg:min-h-[76px] ${cardCls(kidsOn)}`}>{sw('f-sw-ninos',kidsOn,setKidsT,()=>set('extras',zeroOf(f.extras,kids)),'Viajo con niños','Sillitas y elevadores',<I.Baby/>)}
-      {kidsOn&&<div id="f-bloque-ninos" className={box}>
-        {!errors.chairs&&chairsLeft<=0&&chairs<=f.pax-1
-          ?<div id="f-sillas-regla" aria-live="polite" className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1"><span className="text-[14px] font-semibold">{tt('Sois {n}. ¿Viaja alguien más?').replace('{n}',f.pax)}</span>
-            <button type="button" id="f-anadir-persona" disabled={f.pax>=40} onClick={()=>set('pax',f.pax+1)} className="inline-flex min-h-[40px] items-center gap-1.5 text-[14px] font-bold text-brandink underline underline-offset-2 disabled:opacity-40"><I.Plus size={16}/>{tt('Añadir persona')}</button></div>
-          :<p id="f-sillas-regla" data-err={errors.chairs?1:0} aria-live="polite" className={`text-[13px] ${errors.chairs?'font-semibold text-bad':'text-muted'}`}>{errors.chairs||(chairs>f.pax-1&&chairs>0?tx.errChairs(f.pax):tx.chairsMax(f.pax-1))}</p>}
-        {kids.map(row)}</div>}</div>
-      <div className={`min-w-0 lg:min-h-[76px] ${cardCls(petOn)}`}>{sw('f-sw-mascota',petOn,v=>{setPetT(v); if(v) setF(p=>({...p,extras:{...p.extras,mascota:p.extras.mascota||1}}))},()=>setF(p=>({...p,extras:zeroOf(p.extras,pets),petCarrier:null})),'Viajo con mascota','',<I.Paw/>)}
-      {petOn&&<div id="f-bloque-mascota" className={box}>{pets.map(row)}
-        {f.extras.mascota>0&&<div className="flex flex-wrap items-center gap-2 py-1 text-[14px]"><span className="font-semibold">{tt('¿Va en transportín?')}</span>
-          {[true,false].map(v=><button type="button" key={String(v)} aria-pressed={f.petCarrier===v} onClick={()=>set('petCarrier',f.petCarrier===v?null:v)} className={pill(f.petCarrier===v)}>{v?tx.yes:tx.no}</button>)}</div>}</div>}</div>
-      <div className={`min-w-0 lg:min-h-[76px] ${cardCls(mobOn)}`}>{sw('f-sw-movilidad',mobOn,setMobT,()=>setF(p=>({...p,extras:zeroOf(p.extras,mob),help:false,wheelFoldable:true})),'Movilidad reducida','Ayuda al subir y bajar',<WheelIco/>)}
-      {mobOn&&<div id="f-bloque-movilidad" className={box}>{mob.map(row)}
-        {f.extras.ruedas>0&&<div className="flex flex-wrap items-center gap-2 py-1 text-[14px]"><span className="font-semibold">{tt('¿La silla de ruedas es plegable?')}</span>
-          {[true,false].map(v=><button type="button" key={String(v)} onClick={()=>set('wheelFoldable',v)} className={pill(f.wheelFoldable===v)}>{v?tx.yes:tx.no}</button>)}
-          {!f.wheelFoldable&&<span className="w-full text-warn">{tt('Buscaremos un taxi con rampa y te confirmaremos la disponibilidad.')}</span>}</div>}
-        <button type="button" role="checkbox" id="f-ayuda-subir" aria-checked={!!f.help} onClick={()=>set('help',!f.help)} className="flex min-h-[48px] w-full items-center gap-3 text-left">
-          <span aria-hidden="true" className={`grid h-6 w-6 shrink-0 place-items-center rounded-md border ${f.help?'border-brandstrong bg-brandstrong text-white':'border-line bg-surface'}`}>{f.help&&<I.Check size={16}/>}</span>
-          <span className="text-[14px] font-semibold leading-snug">{tt('Necesito ayuda para subir y bajar')}</span></button></div>}</div>
+    const pill=on=>`relative h-8 rounded-full px-3.5 text-[13px] font-semibold after:absolute after:inset-x-0 after:-inset-y-1.5 after:content-[''] ${on?'bg-deep text-white':'border border-line bg-surface text-ink'}`;
+    const chairMsg = errors.chairs||(chairs>f.pax-1&&chairs>0?tx.errChairs(f.pax):chairsLeft<=0?`Máximo ${f.pax-1} ${f.pax-1===1?'silla':'sillas'} para ${f.pax} ${f.pax===1?'persona':'personas'}`:'');
+    const kidsBody=<>
+      {kids.map(e=>row(e))}
+      {chairMsg&&<p id="f-sillas-regla" data-err={errors.chairs?1:0} aria-live="polite" className={`py-1 text-[12px] ${errors.chairs?'font-semibold text-bad':'text-muted'}`}>{chairMsg}</p>}</>;
+    const petBody=<>{pets.map(e=>row(e,'Mascotas'))}
+      {f.extras.mascota>0&&<div className="flex items-center justify-between gap-2 py-1.5"><span className="min-w-0 text-[14px] font-semibold leading-snug">{tt('¿Va en transportín?')}</span>
+        <span className="flex shrink-0 gap-1.5">{[true,false].map(v=><button type="button" key={String(v)} data-transportin={v?'si':'no'} aria-pressed={f.petCarrier===v} onClick={()=>set('petCarrier',f.petCarrier===v?null:v)} className={pill(f.petCarrier===v)}>{v?tx.yes:tx.no}</button>)}</span></div>}</>;
+    const mobBody=<>{mob.map(e=>row(e))}
+      {f.extras.ruedas>0&&<div className="flex flex-wrap items-center gap-2 py-1.5 text-[14px]"><span className="font-semibold">{tt('¿La silla de ruedas es plegable?')}</span>
+        {[true,false].map(v=><button type="button" key={String(v)} onClick={()=>set('wheelFoldable',v)} className={pill(f.wheelFoldable===v)}>{v?tx.yes:tx.no}</button>)}
+        {!f.wheelFoldable&&<span className="w-full text-warn">{tt('Buscaremos un taxi con rampa y te confirmaremos la disponibilidad.')}</span>}</div>}
+      <button type="button" role="checkbox" id="f-ayuda-subir" aria-checked={!!f.help} onClick={()=>set('help',!f.help)} className="flex min-h-[48px] w-full items-center gap-3 text-left">
+        <span aria-hidden="true" className={`grid h-6 w-6 shrink-0 place-items-center rounded-md border ${f.help?'border-brandstrong bg-brandstrong text-white':'border-line bg-surface'}`}>{f.help&&<I.Check size={16}/>}</span>
+        <span className="text-[14px] font-semibold leading-snug">{tt('Necesito ayuda para subir y bajar')}</span></button></>;
+    const setPet=v=>{setPetT(v); if(v) setF(p=>({...p,extras:{...p.extras,mascota:p.extras.mascota||1}}))};
+    const clearKids=()=>set('extras',zeroOf(f.extras,kids)), clearPet=()=>setF(p=>({...p,extras:zeroOf(p.extras,pets),petCarrier:null}));
+    const clearMob=()=>setF(p=>({...p,extras:zeroOf(p.extras,mob),help:false,wheelFoldable:true}));
+    const setMob=v=>{setMobT(v); if(v&&desk) set('help',true)};
+    if(desk){
+      const panel=(id,title,icon,body)=><div id={id} className="min-w-0 rounded-xl bg-surface px-3.5 pb-2 pt-3">
+        <h3 className="flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-wider text-[#007A41]">{icon}{title}</h3>{body}</div>;
+      return <>
+        <div className="grid grid-cols-3 gap-2">{sw('f-sw-ninos',kidsOn,setKidsT,clearKids,'Viajo con niños','',<I.Baby/>)}{sw('f-sw-mascota',petOn,setPet,clearPet,'Con mascota','',<I.Paw/>)}{sw('f-sw-movilidad',mobOn,setMob,clearMob,'Movilidad reducida','',<WheelIco/>)}</div>
+        {(kidsOn||petOn)&&<div className="mt-2 grid grid-cols-2 items-start gap-2">{kidsOn&&panel('f-bloque-ninos','Sillas para niños',<I.Baby/>,kidsBody)}{petOn&&panel('f-bloque-mascota','Mascota',<I.Paw/>,petBody)}</div>}</>;
+    }
+    const card=(on,head,id,body)=><div className={`min-w-0 rounded-xl border bg-surface ${on?'border-[#007A41]':'border-transparent'}`}>{head}
+      {on&&<div id={id} className="mx-2 mb-2 rounded-lg bg-[#F4F6F5] px-3 py-1 text-[#13201A] [--ink:#13201A] [--muted:#55645B]">{body}</div>}</div>;
+    return <div className="grid gap-2">
+      {card(kidsOn,sw('f-sw-ninos',kidsOn,setKidsT,clearKids,'Viajo con niños','Sillitas y elevadores',<I.Baby/>),'f-bloque-ninos',kidsBody)}
+      {card(petOn,sw('f-sw-mascota',petOn,setPet,clearPet,'Viajo con mascota','',<I.Paw/>),'f-bloque-mascota',petBody)}
+      {card(mobOn,sw('f-sw-movilidad',mobOn,setMob,clearMob,'Movilidad reducida','Ayuda al subir y bajar',<WheelIco/>),'f-bloque-movilidad',mobBody)}
     </div>})();
 
   const cuando=(d,h)=>d&&h?`${dayLabel(d)} ${tt('a las')} ${h}`:'—';
   const viajes=[['Ida',tripLegs&&tripLegs[0],cuando(f.date,f.time)],...(f.roundTrip?[[tx.back,tripLegs&&tripLegs[1],cuando(f.retDate,f.retTime)]]:[])];
   const conSillas=['portabebes','sillita','elevador'].some(k=>f.extras[k]);
   const extrasCortos=[lugOk?lugText:'',conSillas?'Sillitas':'',f.extras.mascota?'Mascota':'',f.extras.ruedas||f.help?'Movilidad reducida':'',f.extras.parada?'Parada adicional':''].filter(Boolean);
+  const gente=`${f.pax} ${f.pax===1?'persona':'personas'}${q&&!consult?' · '+q.cars.map(vehLabelT).join(' + '):''}`;
   const fila='border-t border-[color:var(--sep)] py-2';
   const resumen = desk&&<aside className="sticky min-w-0" style={{top:'calc(var(--mb) + 16px)'}} aria-label={tt('Resumen de la reserva')}>
     <div className="rounded-xl bg-surface p-4">
@@ -1175,18 +1216,18 @@ function BookingForm({settings:liveSettings,onCreate,bookings,onStage}){
         {viajes.map(([k,l,w])=><div key={k} className={fila}>
           <div>{f.roundTrip&&<span className="text-muted">{k}: </span>}<b className="font-semibold">{l?`${l.a} → ${l.b}`:'—'}</b></div>
           <div className="text-[13px] text-muted tnum">{w}</div></div>)}
-        <div className={fila}>{f.pax} {f.pax===1?'persona':'personas'}{q&&!consult?' · '+q.cars.map(vehLabelT).join(' + '):''}</div>
+        <div className={fila}>{gente}</div>
         {extrasCortos.length>0&&<div id="f-lateral-extras" className={fila}>{extrasCortos.join(' · ')}</div>}
       </div>
       <div className="border-t border-[color:var(--sep)] pt-3">
         {noTariff?<div className="text-[18px] font-extrabold">{tx.byEmail}</div>:q?<>
-          <div className="flex items-baseline justify-between gap-3"><span className="text-[14px] text-muted">{tx.total}</span><span id="f-lateral-precio" className="text-[30px] font-extrabold leading-none tnum">{consult?tx.consultShort:eur(q.total)}</span></div>
-          {!consult&&<div id="f-lateral-online" className="mt-1 text-right text-[13px] font-semibold tnum">{mstep<3?`${money(full.online)} pagando online`:`Pagas ahora ${money(pay.online)}`}</div>}
-          {!consult&&mstep===3&&plan==='deposit'&&<div className="text-right text-[13px] text-muted tnum">{tx.payCar}: {money(pay.car)}</div>}</>
+          <div className="flex items-baseline justify-between gap-3"><span className="text-[14px] text-muted">{tx.total}</span><span id="f-lateral-precio" className="text-[30px] font-extrabold leading-none tnum">{consult?tx.consultShort:money(now.online)}</span></div>
+          {!consult&&<div id="f-lateral-online" className="mt-1 text-right text-[13px] font-semibold tnum">{nowSub}</div>}</>
           :<p className="text-[14px] text-muted">{tt('Elige el viaje para ver el precio')}</p>}
         <div className="mt-3 grid gap-2">
           {mstep===3&&termsBox}
           {nextButton('w-full')}
+          {tranquilo&&<div className="text-center">{tranquilo}</div>}
           {mstep===3&&mailLink}
         </div>
       </div>
@@ -1198,7 +1239,7 @@ function BookingForm({settings:liveSettings,onCreate,bookings,onStage}){
     <div id="f-progreso" className="sticky z-20 -mx-4 -mb-3 bg-bg px-4 py-2 lg:static lg:mx-0 lg:px-0" style={{top:'var(--mb)'}}>
       <div className="flex items-center gap-2">
         {mstep>1&&<button type="button" id="f-atras" onClick={()=>goStep(mstep-1)} aria-label={tt('Volver al paso anterior')} className="-ml-1 grid h-10 w-10 shrink-0 place-items-center rounded-full text-ink hover:bg-sunken"><I.Back size={18}/></button>}
-        <div role="progressbar" aria-valuemin={1} aria-valuemax={3} aria-valuenow={mstep} aria-label={tt('Paso {n} de 3').replace('{n}',mstep)} className="grid flex-1 grid-cols-3 gap-1.5">{[1,2,3].map(n=><span key={n} data-tramo={n<=mstep?'on':'off'} className={`h-1.5 rounded-full ${n<=mstep?'bg-brandstrong':'bg-line'}`}/>)}</div>
+        <div role="progressbar" aria-valuemin={1} aria-valuemax={3} aria-valuenow={mstep} aria-label={tt('Paso {n} de 3').replace('{n}',mstep)} className="grid flex-1 grid-cols-3 gap-1.5">{['Viaje','Equipaje','Pago'].map((l,i)=>{const on=i<mstep; return <span key={l} className="min-w-0"><span data-tramo={on?'on':'off'} className={`block h-1.5 rounded-full ${on?'bg-brandstrong':'bg-line'}`}/><span className={`mt-1 block text-center text-[12px] leading-tight ${on?'font-bold text-brandink':'text-muted'}`}>{l}</span></span>})}</div>
       </div>
     </div>
     {qt&&qt.missing&&<div id="f-enlace-aviso" className={mstep===1?'':'hidden'}><Notice tone="warn" title={tx.qMissing}/></div>}
@@ -1207,25 +1248,17 @@ function BookingForm({settings:liveSettings,onCreate,bookings,onStage}){
     {errCount>0&&<div role="alert"><Notice tone="bad" title={errCount===1?tt('Revisa el campo marcado'):tt('Revisa los {n} campos marcados').replace('{n}',errCount)}>{tt('Faltan datos para completar la reserva.')}</Notice></div>}
 
     <div data-step="1" className={mstep===1?'contents':'hidden'}>
-    <div className="grid grid-cols-2 gap-1 rounded-full bg-sunken p-1 max-[419px]:grid-cols-[2fr_3fr]" role="group" aria-label={tx.tripType}>
-      {[[false,tx.oneWay],[true,tx.round]].map(([v,l])=><button type="button" key={String(v)} id={v?'f-ida-vuelta':'f-solo-ida'} aria-pressed={f.roundTrip===v} onClick={()=>set('roundTrip',v)}
-        className={`flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2 text-[15px] font-semibold leading-tight sm:gap-2 sm:px-3 ${f.roundTrip===v?'bg-deep text-white':'text-ink hover:bg-surface'}`}>{l}{v&&settings.discountsOn&&settings.discountRound>0&&<span id="f-etiqueta-descuento" className={`whitespace-nowrap rounded-full px-1.5 py-0.5 text-[13px] max-[419px]:px-1 max-[419px]:text-[11px] font-bold leading-none tnum ${f.roundTrip?'bg-white/20 text-white':'bg-surface text-ink'}`}>{tt('Hasta −{p} %').replace('{p}',settings.discountRound)}</span>}</button>)}
-    </div>
-    {trip.kind==='general'&&<Section title="¿Adónde vas?" icon={I.Pin}>
+    {trip.kind==='general'&&<Section title="Tu viaje" icon={I.Pin}>
       <div data-err={errors.route?1:0}>
-        <div className="mb-3 grid grid-cols-2 gap-1 rounded-full bg-sunken p-1" role="group" aria-label={tt('Sentido del viaje')}>
-          {[[false,tt('Salgo de Santa Susanna')],[true,tt('Llego a Santa Susanna')]].map(([v,l])=><button type="button" key={l} aria-pressed={arrive===v} onClick={()=>setArrive(v)}
-            className={`min-h-[44px] rounded-full px-3 text-[14px] font-semibold leading-tight ${arrive===v?'bg-deep text-white':'text-ink hover:bg-surface'}`}>{l}</button>)}
-        </div>
-        <div className="lista overflow-hidden">{quick.map(n=>{const t=settings.tarifas.find(x=>x.name===n);if(!t)return null; const dur=(t.info.split('·')[1]||'').trim(), Ic=DEST_ICON[trKind(n)]||I.Pin, top=n==='Aeropuerto Barcelona-El Prat';
+        <div id="f-destinos" tabIndex={-1} className="lista overflow-hidden">{quick.map(n=>{const t=settings.tarifas.find(x=>x.name===n);if(!t)return null; const dur=(t.info.split('·')[1]||'').trim(), Ic=DEST_ICON[trKind(n)]||I.Pin, top=n==='Aeropuerto Barcelona-El Prat';
           return <button type="button" key={n} data-trayecto={t.id} onClick={()=>pickQuick(t)} className="flex min-h-[64px] w-full items-center gap-3 px-3.5 py-2.5 text-left hover:bg-sunken">
             <span className="shrink-0 text-muted"><Ic/></span>
-            <span className="min-w-0 flex-1"><span className="flex flex-wrap items-center gap-x-2 text-[15px] font-semibold leading-snug">{niceName(n)}{top&&<span className="rounded-full bg-[#FFF6C7] px-2 py-0.5 text-[11px] font-bold text-[#6B5600]">Más pedido</span>}</span><span className="block text-[13px] text-muted">{top?'T1 y T2 · ':''}{dur}</span></span>
+            <span className="min-w-0 flex-1"><span className="flex flex-wrap items-center gap-x-2 text-[15px] font-semibold leading-snug">{niceName(n)}{top&&<span className="rounded-full bg-[#FFF6C7] px-2 py-0.5 text-[12px] font-bold text-[#6B5600]">Más pedido</span>}</span><span className="block text-[13px] text-muted">{top?'T1 y T2 · ':''}{dur}</span></span>
             <span className="shrink-0 text-right leading-tight"><span className="block text-[12px] text-muted">{tt('desde')}</span><b className="text-[16px] tnum">{eur(t.day)}</b></span></button>})}
         </div>
         <button type="button" id="f-otro" onClick={()=>setTrip({kind:'other'})} className="mt-3 flex min-h-[64px] w-full items-center gap-3 rounded-xl border-l-4 border-l-[#F3C800] bg-surface px-3.5 py-2 text-left">
           <span className="min-w-0 flex-1"><span className="block text-[15px] font-semibold">¿Vas a otro sitio?</span><span className="block text-[13px] text-muted">Dinos de dónde a dónde y te damos precio</span></span><I.Chev className="shrink-0 text-muted"/></button>
-        {(errors.route||hint('#f-solo-ida'))&&<p className="mt-2 text-[13px] font-semibold text-bad" role="alert">{errors.route||hint('#f-solo-ida')}</p>}
+        {(errors.route||hint('#f-destinos'))&&<p className="mt-2 text-[13px] font-semibold text-bad" role="alert">{errors.route||hint('#f-destinos')}</p>}
       </div>
     </Section>}
     {other&&<Section title="¿Adónde vas?" icon={I.Pin}>
@@ -1241,11 +1274,13 @@ function BookingForm({settings:liveSettings,onCreate,bookings,onStage}){
             <span className="mt-0.5 text-muted"><I.Mail/></span>
             <div className="min-w-0 text-[15px]"><b className="block text-[15px] text-ink">{tx.byEmail}</b><span className="text-ink">{tx.byEmailSub}</span></div></div>}
         </div>
+        <div className="mt-3">{addBack}</div>
         <button type="button" id="f-cambiar" onClick={changeTrip} className="min-h-[44px] px-1 text-[14px] font-semibold text-muted underline underline-offset-2 hover:text-ink">{tx.change}</button>
       </div>
     </Section>}
     {trip.kind==='fixed'&&dest&&q&&<div>
       {tripDraw('f-resumen-viaje',true)}
+      <div className="mt-3">{addBack}</div>
       {!pinned&&<button type="button" id="f-cambiar" onClick={changeTrip} className="min-h-[44px] px-1 text-[14px] font-semibold text-muted underline underline-offset-2 hover:text-ink">{tx.change}</button>}
     </div>}
     {flightBox}
@@ -1298,6 +1333,7 @@ function BookingForm({settings:liveSettings,onCreate,bookings,onStage}){
           <input id="f-hora" type="time" value={f.time} onChange={e=>set('time',e.target.value)} className={inputCls+' !px-3'} data-err={errors.time?1:0}/></Field>
       </div>
       {f.time&&<p className="mt-2 text-[13px] text-muted">{isHoliday(f.date,settings)?tt('Tarifa de fin de semana y festivos'):isNight(f.time,settings,f.date)?tt('Tarifa de noche (de {a} a {b})').replace('{a}',settings.nightFrom).replace('{b}',settings.nightTo):tt('Tarifa de día')}</p>}
+      {dir==='out'&&q&&dest&&/Aeropuerto/.test(dest.label)&&<p id="f-consejo-hora" className="mt-1 text-[12px] leading-snug text-muted">Te recomendamos estar en el aeropuerto 2 h antes de tu vuelo (3 h si es fuera de Europa). El trayecto dura {(q.tariff.info.split('·')[1]||'').trim()}.</p>}
       {f.roundTrip&&trip.kind!=='general'&&<div className="mt-4 rounded-xl bg-surface p-3.5" role="group" aria-labelledby="f-vuelta-t">
         <h3 id="f-vuelta-t" className="flex items-center gap-2 font-semibold"><I.Repeat/>{tx.retTitle}</h3>
         {(dest||ask)&&<p className="mt-1 text-[13px] text-muted">{dest?tripName({dir:retDir,ss:retSs?retSs.label:'Santa Susanna',dest:dest.label}):`${f.oTo.trim()} → ${retPlace.trim()}`}</p>}
@@ -1316,18 +1352,32 @@ function BookingForm({settings:liveSettings,onCreate,bookings,onStage}){
     </div>
 
     <div data-step="2" className={mstep===2?'contents':'hidden'}>
-    <Section title={tt('Equipaje')} icon={I.Lug}>{lugBlock}</Section>
+    <Section title={tt('Equipaje')} icon={I.Lug}>{lugBlock}{vanBox}</Section>
     <Section title={tt('¿Necesitas algo más?')} icon={I.Extra} aside={<span className="shrink-0 rounded-full bg-[#E3F1E9] px-2.5 py-1 text-[12px] font-bold text-[#007A41]">Sin coste</span>}>{extrasBlock}</Section>
     </div>
 
     <div data-step="3" className={mstep===3?'contents':'hidden'}>
+    {!desk&&<div id="f-mi-reserva" className="rounded-xl bg-surface p-3.5">
+      <button type="button" id="f-ver-detalle" aria-expanded={detalle} onClick={()=>setDetalle(!detalle)} className="flex min-h-[32px] w-full items-center justify-between gap-3 text-left">
+        <b className="text-[16px]">Tu reserva</b><span className="shrink-0 text-[14px] font-semibold text-brandink">{detalle?'Ocultar ⌃':'Ver detalle ⌄'}</span></button>
+      <div className="text-[13px] leading-snug text-muted">
+        <div>{routeLabel||'—'}</div>
+        <div className="tnum">{cuando(f.date,f.time)}</div>
+        <div>{gente}</div>
+        {detalle&&<div id="f-detalle" className="mt-2 grid gap-1 border-t border-[color:var(--sep)] pt-2">
+          {f.roundTrip&&<div>Vuelta: {tripLegs&&tripLegs[1]?`${tripLegs[1].a} → ${tripLegs[1].b}`:'—'} · {cuando(f.retDate,f.retTime)}</div>}
+          {extrasCortos.length>0&&<div>{extrasCortos.join(' · ')}</div>}
+          {q&&!consult&&!noTariff&&<div className="flex items-baseline justify-between gap-3 text-ink"><span className="min-w-0">{tx.total}<span className="block text-[12px] text-muted">{nowSub}</span></span><b className="shrink-0 text-[16px] tnum">{money(now.online)}</b></div>}
+        </div>}
+      </div>
+    </div>}
     <Section title="Tus datos" icon={I.User}>
       <div className="grid gap-3 sm:grid-cols-2 sm:items-start">
         <Field label={tt('Nombre y apellidos')} htmlFor="f-nombre" error={errors.name||hint('#f-nombre')}><input id="f-nombre" name="name" type="text" autoComplete="name" autoCapitalize="words" autoCorrect="off" enterKeyHint="next" value={f.name} onChange={e=>set('name',e.target.value)} className={inputCls} data-err={errors.name?1:0}/></Field>
         <div className="min-w-0">
           <Field label={tx.phone} htmlFor="f-tel" error={errors.phone||hint('#f-tel')}>
             <div className="flex gap-2"><PrefixPicker id="f-prefijo" value={f.prefix} onChange={v=>set('prefix',v)}/>
-            <input id="f-tel" name="tel" type="tel" autoComplete="tel-national" inputMode="tel" enterKeyHint="next" value={f.phone} onChange={e=>set('phone',e.target.value)} onBlur={()=>{if(f.phone.trim()&&f.phone.replace(/\D/g,'').length<6)setErrors(e=>({...e,phone:tt('Escribe un teléfono válido.')}))}} aria-invalid={!!errors.phone} className={inputCls} data-err={errors.phone?1:0}/></div></Field>
+            <input id="f-tel" name="tel" type="tel" autoComplete="tel" inputMode="tel" enterKeyHint="next" value={f.phone} onChange={e=>set('phone',e.target.value)} onBlur={()=>{if(f.phone.trim()&&f.phone.replace(/\D/g,'').length<6)setErrors(e=>({...e,phone:tt('Escribe un teléfono válido.')}))}} aria-invalid={!!errors.phone} className={inputCls} data-err={errors.phone?1:0}/></div></Field>
           <button type="button" role="switch" id="f-wa" aria-checked={f.wa==='yes'} onClick={()=>set('wa',f.wa==='yes'?'no':'yes')} className="mt-1 flex min-h-[44px] w-full items-center justify-between gap-3 text-left text-[14px]"><span>Avisarme también por WhatsApp</span><Switch on={f.wa==='yes'}/></button>
         </div>
         <div className="min-w-0 sm:col-span-2">
@@ -1358,15 +1408,14 @@ function BookingForm({settings:liveSettings,onCreate,bookings,onStage}){
     {resumen}
 
     <div id="f-barra" ref={medirBarra} className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-surface lg:hidden" style={{paddingTop:8,paddingBottom:'max(12px, env(safe-area-inset-bottom, 0px))',paddingLeft:'max(16px, env(safe-area-inset-left, 0px))',paddingRight:'max(16px, env(safe-area-inset-right, 0px))'}}>
-      <div className="mx-auto flex max-w-2xl items-center justify-between gap-3">
+      <div className="mx-auto flex max-w-2xl items-center justify-between gap-2">
         <div className="min-w-0">{noTariff?<div className="text-[15px] font-extrabold leading-tight">{tx.byEmail}</div>:q?<>
-            {!consult&&mstep===3
-              ?<><div id="f-barra-ahora" className="text-[20px] font-extrabold leading-tight tnum">{money(pay.online)}</div><div className="truncate text-[13px] leading-tight text-muted">Pago 100 % seguro</div></>
-              :<><div className="text-[20px] font-extrabold leading-tight tnum">{consult?tx.consultShort:eur(q.total)}</div>
-                {!consult&&greenLine&&<div id="f-barra-online" className="truncate text-[13px] font-semibold leading-tight text-ink">{greenLine}</div>}</>}</>
+            <div id="f-barra-ahora" className="text-[20px] font-extrabold leading-tight tnum">{consult?tx.consultShort:money(now.online)}</div>
+            {!consult&&<div id="f-barra-online" className="text-[12px] font-semibold leading-tight text-ink tnum"><span className="whitespace-nowrap">pagando online{carAmt>0?' ·':''}</span>{carAmt>0&&<> <span className="whitespace-nowrap">{money(carAmt)} en el coche</span></>}</div>}</>
           :<div className="text-[15px] font-semibold leading-tight">{tt('Elige el viaje para ver el precio')}</div>}</div>
-        {nextButton('min-w-[132px]')}
+        {nextButton('min-w-[104px] !px-3')}
       </div>
+      {tranquilo&&<div className="mx-auto mt-1 flex max-w-2xl justify-end">{tranquilo}</div>}
     </div>
   </form>;
 }
@@ -1955,7 +2004,7 @@ function Garantias(){
       {desk?<ul className="flex items-center justify-between gap-3">{[[I.Cal,'Cancela gratis 3h antes'],[I.ShieldOk,'150 % garantizado'],[I.Tag,'Precio fijo'],[VanIco,'Vans hasta 8 plazas'],[I.Baby,'Sillitas gratis'],[I.Lock,'Pago seguro']].map(([Ic,t])=><li key={t} className="flex items-center gap-2 whitespace-nowrap text-[13px] font-semibold"><span className="text-[#F3C800]"><Ic/></span>{t}</li>)}</ul>
       :<>{more&&<ul className="grid gap-1 py-1 text-[13px] leading-snug">{L.map(([,t,d])=><li key={t}><span aria-hidden="true" className="mr-1 text-[#F3C800]">✓</span><b>{t}</b> <span className="text-white/85">({d})</span></li>)}</ul>}
         <div className="flex items-center justify-between gap-2 text-[13px]">
-          {!more&&<span className="min-w-0 font-semibold leading-snug"><span aria-hidden="true" className="text-[#F3C800]">✓</span> Cancela gratis 3h antes · <span aria-hidden="true" className="text-[#F3C800]">✓</span> 150 % garantizado</span>}
+          {!more&&<span className="min-w-0 font-semibold leading-snug"><span className="whitespace-nowrap"><span aria-hidden="true" className="text-[#F3C800]">✓</span> Cancela gratis 3h antes ·</span> <span className="whitespace-nowrap"><span aria-hidden="true" className="text-[#F3C800]">✓</span> 150 % garantizado</span></span>}
           <button type="button" id="f-ver-mas" aria-expanded={more} onClick={()=>setMore(v=>!v)} className="ml-auto min-h-[36px] shrink-0 whitespace-nowrap font-bold text-[#FFD940]">{more?'Ver menos':'Ver más ›'}</button>
         </div></>}
     </div>
