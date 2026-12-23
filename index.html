@@ -1065,7 +1065,7 @@ function BookingForm({settings:liveSettings,onCreate,bookings,onStage}){
     set('grp',{...grp,[k]:on}); if(lug!==f.luggage) set('luggage',lug); if(ex!==f.extras) set('extras',ex); if(f.noLug) set('noLug',false); };
   const quick = ['Aeropuerto Barcelona-El Prat','Aeropuerto Girona-Costa Brava','Barcelona Sants','Port de Barcelona'];
   const pickQuick = t => { setTrip({kind:'fixed',dir:'out',id:t.id}); };
-  const changeTrip = () => setTrip({kind:'general'});
+  const changeTrip = () => { setTrip({kind:'general'}); setPinned(false); try{const u=new URL(location.href);u.searchParams.delete('sentido');u.searchParams.delete('trayecto');history.replaceState(history.state,'',u)}catch(e){} };
 
   function submit(e){
     e.preventDefault();
@@ -1195,8 +1195,8 @@ function BookingForm({settings:liveSettings,onCreate,bookings,onStage}){
     : other&&q ? otherLegs(matchPlace(f.oFrom),matchPlace(f.oTo),f.roundTrip)
     : ask ? mkLegs('ask','l',true,f.oFrom.trim(),f.oTo.trim(),f.roundTrip,f.oTo.trim(),f.oFrom.trim()) : null;
   const CAMBIO='tss-link inline-flex min-h-[44px] min-w-[44px] items-center justify-end text-[13px] font-semibold hover:underline';
-  const flip = trip.kind==='fixed'&&!pinned ? <button type="button" id="f-al-reves" aria-label="Invertir trayecto" onClick={()=>setTrip({...trip,dir:dir==='in'?'out':'in'})} className={CAMBIO}>⇄ Invertir</button> : null;
-  const cambiar = !pinned&&<button type="button" id="f-cambiar" aria-label={other?tx.change:'¿Vas a otro sitio?'} onClick={changeTrip} className={CAMBIO}>Cambiar</button>;
+  const flip = trip.kind==='fixed' ? <button type="button" id="f-al-reves" aria-label="Invertir trayecto" onClick={()=>setTrip({...trip,dir:dir==='in'?'out':'in'})} className={CAMBIO}>⇄ Invertir</button> : null;
+  const cambiar = <button type="button" id="f-cambiar" aria-label={other?tx.change:'¿Vas a otro sitio?'} onClick={changeTrip} className={CAMBIO}>Cambiar</button>;
   const boton=(id,on,onClick,titulo,hecho,sub,subId)=><button type="button" id={id} aria-pressed={on} onClick={onClick}
     className="flex min-h-[60px] min-w-0 flex-col items-center justify-center rounded-[12px] border border-[#DCE6E0] bg-surface px-2 py-2 text-center leading-tight">
     <span className="tss-link text-[14px] font-bold">{on?hecho:titulo}</span>
