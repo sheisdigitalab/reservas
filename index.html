@@ -372,8 +372,8 @@ function payOf(total, roundTrip, plan, method, s, cars, code){
   const dep = s.deposit*cars;
   if(plan==='deposit' && total-promo>dep) return {plan:'deposit', total, discount:0, dRound:0, dMethod:0, promo, code:promo?code:'', online:dep, car:cents(total-promo-dep), cars, perCar:s.deposit};
   const transfer = plan==='transfer'||method==='Transferencia';
-  const con = s.discountsOn && method!=='PayPal' && plan!=='paypal';
-  const r = con&&roundTrip?s.discountRound:0, m = con?(transfer?s.discountTransfer:s.discountCard):0;
+  const paypal = method==='PayPal' || plan==='paypal';
+  const r = s.discountsOn&&roundTrip?s.discountRound:0, m = s.discountsOn&&!paypal?(transfer?s.discountTransfer:s.discountCard):0;
   let discount = cents(total*(r+m)/100), used = promo;
   if(!s.promoStacks && promo>0){ if(promo>=discount) discount=0; else used=0; }
   const dRound = discount?cents(total*r/100):0;
@@ -1468,7 +1468,7 @@ function BookingForm({settings:liveSettings,onCreate,bookings,onStage}){
             const ahorra=p=>savingOf(p)>0&&<span className="block text-[15px] font-semibold text-brandink">Con descuento · Ahorras {money(savingOf(p))}</span>;
             return [['full','Tarjeta o Bizum',money(full.online),<>{ahorra(full)}<span className="mt-1.5 flex flex-wrap items-center gap-1.5">{[LogoVisa,LogoMC,LogoBizum,LogoApplePay,LogoGPay].map((Lg,i)=><span key={i} className="rounded bg-white px-1 py-0.5"><Lg/></span>)}</span></>],
             ['transfer',tx.transfer,money((transferOk?tr:pp).online),<><span className="block text-[15px] text-muted">Con descuento. Solo para viajes con más de {settings.transferLeadHours} h de antelación</span>{transferOk&&savingOf(tr)>0&&<span className="block text-[14px] font-semibold text-brandink">Ahorras {money(savingOf(tr))}</span>}</>,!transferOk],
-            ['paypal','PayPal',money(pp.online),<><span className="block text-[14px] text-muted">Puedes pagar en 3 plazos sin intereses</span><span className="mt-1.5 inline-block rounded bg-white px-1 py-0.5"><LogoPayPal/></span></>],
+            ['paypal','PayPal',money(pp.online),<>{ahorra(pp)}<span className="block text-[14px] text-muted">Puedes pagar en 3 plazos sin intereses</span><span className="mt-1.5 inline-block rounded bg-white px-1 py-0.5"><LogoPayPal/></span></>],
             ...(canDeposit?[['deposit',tt('Depósito'),money(sin),<span className="block text-[15px] text-muted">{money(depTotal)} ahora y el resto en el coche, sin descuento</span>,false,`${money(depTotal)} ahora`]]:[])]})().map(([k,l,amt,sub,off,bajo],i)=>
             <label key={k} style={i?{borderTop:'1px solid var(--sep)'}:undefined} className={`flex items-start gap-3 px-5 py-3.5 ${off?'opacity-50':'cursor-pointer'} ${k==='full'?'bg-[#EAF6EF] text-[#002313] [--muted:#55645B]':''}`}>
               <input type="radio" name="f-plan" id={'f-plan-'+k} checked={plan===k} disabled={off} onChange={()=>set('plan',k)} className="mt-0.5 h-5 w-5 shrink-0 accent-[var(--brand-strong)]"/>
