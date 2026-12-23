@@ -453,7 +453,7 @@ const inputCls = "h-[52px] w-full rounded-xl border border-line bg-surface px-3.
 const Aviso2h = ({s,rojo}) => <p data-antelacion className={`mt-1.5 text-[14px] leading-snug ${rojo?'font-semibold text-bad':'text-muted'}`} role={rojo?'alert':undefined}>Reserva con al menos {s.minAdvanceDay} h de antelación. Si es urgente, llámanos: <a href="tel:+34937678571" className="whitespace-nowrap font-semibold text-brandink underline underline-offset-2">937 67 85 71</a></p>;
 function TimeSelect({id,label,value,onChange,date,s,error}){
   const [h,m]=value?value.split(':'):['',''];
-  const Q=['00','15','30','45'], libre=(hh,mm)=>!tooSoon(date,`${hh}:${mm}`,s);
+  const Q=Array.from({length:12},(_,i)=>pad(i*5)), libre=(hh,mm)=>!tooSoon(date,`${hh}:${mm}`,s);
   const corta=!!date&&tooSoon(date,'00:00',s), mala=tooSoon(date,value,s);
   const cls=inputCls+' !w-auto min-w-0 flex-1 appearance-none !px-2 text-center tnum';
   return <div className="min-w-0">
