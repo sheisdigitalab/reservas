@@ -606,14 +606,13 @@ function TripLeg({leg,veh}){
     <div className="mt-2.5 flex justify-between gap-3 text-[16px] font-semibold leading-snug text-ink sm:text-[16px]"><span className="min-w-0 break-words" style={{flexShrink:(leg.a||'').length>16?1:0}}>{noSplit(leg.a)}</span><span className="min-w-0 break-words text-right" style={{flexShrink:(leg.b||'').length>16?1:0}}>{noSplit(leg.b)}</span></div>
   </div>;
 }
-function TripDraw({legs,veh,cars,dur,info,srLabel,action,extra,id='f-resumen-viaje'}){
+function TripDraw({legs,veh,cars,dur,info,srLabel,action,id='f-resumen-viaje'}){
   const dato=[dur,info].filter(Boolean).join(' · ');
-  return <div id={id} data-viaje="1" className="rounded-2xl border border-[color:var(--res-lin)] bg-surface px-5 pb-1 pt-5">
+  return <div id={id} data-viaje="1" className="rounded-2xl border border-[color:var(--res-lin)] bg-surface px-5 pb-4 pt-1">
     <span className="sr-only">{srLabel}</span>
+    <div data-cabecera className="flex min-h-[44px] items-center justify-between gap-3"><span className="text-[13px] font-semibold text-muted">Tu viaje</span>{action&&<span className="flex items-center gap-x-4">{action}</span>}</div>
     {legs.map((l,i)=><div key={i} className={i?'mt-4':''}>{legs.length>1&&<div className="text-[14px] font-semibold text-muted">{i?tx.retTitle:tt('Ida')}</div>}<TripLeg leg={l} veh={veh}/></div>)}
     {dato&&<div data-dato className="mt-3 border-t border-[color:var(--res-lin)] pt-3 text-[14px] leading-snug text-muted">{dato}</div>}
-    {action&&<div className="flex flex-wrap items-center gap-x-5">{action}</div>}
-    {extra}
   </div>;
 }
 
@@ -1195,22 +1194,24 @@ function BookingForm({settings:liveSettings,onCreate,bookings,onStage}){
   const tripLegs = trip.kind==='fixed'&&dest ? (()=>{const inn=dir==='in', pl=niceName(dest.label), sn=ss?placeName(ss.label):'Santa Susanna', rn=retSs?placeName(retSs.label):'Santa Susanna'; return mkLegs(dest.key,trKind(dest.label),inn,inn?pl:sn,inn?sn:pl,f.roundTrip,inn?rn:pl,inn?pl:rn)})()
     : other&&q ? otherLegs(matchPlace(f.oFrom),matchPlace(f.oTo),f.roundTrip)
     : ask ? mkLegs('ask','l',true,f.oFrom.trim(),f.oTo.trim(),f.roundTrip,f.oTo.trim(),f.oFrom.trim()) : null;
-  const flip = trip.kind==='fixed'&&!pinned ? <button type="button" id="f-al-reves" onClick={()=>setTrip({...trip,dir:dir==='in'?'out':'in'})}
-    className="tss-link inline-flex min-h-[44px] items-center gap-1 text-[14px] font-semibold hover:underline"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>Invertir trayecto</button> : null;
-  const cambiar = !pinned&&<button type="button" id="f-cambiar" onClick={changeTrip} className="tss-link inline-flex min-h-[44px] items-center gap-1 text-[14px] font-semibold hover:underline">{other?tx.change:'¿Vas a otro sitio?'}</button>;
-  const ENLACE='tss-link inline-flex min-h-[44px] items-center gap-1 text-[14px] font-semibold hover:underline';
-  const addBack = <span className="inline-flex flex-wrap items-center gap-x-2">
-    <button type="button" id="f-ida-vuelta" aria-pressed={f.roundTrip} onClick={()=>set('roundTrip',!f.roundTrip)} className={ENLACE+(f.roundTrip?' !text-[#55645B]':'')}>{f.roundTrip?'Quitar la vuelta':'+ Añadir la vuelta'}</button>
-    {!f.roundTrip&&!noTariff&&!consult&&settings.discountsOn&&settings.discountRound>0&&<span id="f-etiqueta-descuento" className="text-[14px] text-muted">Con descuento</span>}</span>;
-  const enlaceParada = stopP&&<button type="button" id="f-anadir-parada" onClick={()=>set('extras',{...f.extras,parada:stopN?0:1})} className={ENLACE+(stopN?' !text-[#55645B]':'')}>{stopN?'Quitar parada':`+ ${tx.stopAdd} · ${eur(stopP.price)}`}</button>;
-  const parada = stopP&&stopN>0&&<div className="border-t border-[color:var(--res-lin)] py-3">
+  const CAMBIO='tss-link inline-flex min-h-[44px] min-w-[44px] items-center justify-end text-[13px] font-semibold hover:underline';
+  const flip = trip.kind==='fixed'&&!pinned ? <button type="button" id="f-al-reves" aria-label="Invertir trayecto" onClick={()=>setTrip({...trip,dir:dir==='in'?'out':'in'})} className={CAMBIO}>⇄ Invertir</button> : null;
+  const cambiar = !pinned&&<button type="button" id="f-cambiar" aria-label={other?tx.change:'¿Vas a otro sitio?'} onClick={changeTrip} className={CAMBIO}>Cambiar</button>;
+  const boton=(id,on,onClick,titulo,hecho,sub,subId)=><button type="button" id={id} aria-pressed={on} onClick={onClick}
+    className="flex min-h-[60px] min-w-0 flex-col items-center justify-center rounded-[12px] border border-[#DCE6E0] bg-surface px-2 py-2 text-center leading-tight">
+    <span className="tss-link text-[14px] font-bold">{on?hecho:titulo}</span>
+    {(on||sub)&&<span id={!on?subId:undefined} className="mt-1 text-[13px] text-muted">{on?'Quitar':sub}</span>}</button>;
+  const anadir = <div id="f-anadir" className={`mt-3 grid gap-3 ${stopP?'grid-cols-2':'grid-cols-1'}`}>
+    {boton('f-ida-vuelta',f.roundTrip,()=>set('roundTrip',!f.roundTrip),'+ Añadir la vuelta','✓ Vuelta añadida',!noTariff&&!consult&&settings.discountsOn&&settings.discountRound>0?'Con descuento':'','f-etiqueta-descuento')}
+    {stopP&&boton('f-anadir-parada',stopN>0,()=>set('extras',{...f.extras,parada:stopN?0:1}),'+ Añadir parada','✓ Parada añadida',eur(stopP.price))}
+  </div>;
+  const parada = stopP&&stopN>0&&<div className="mt-3 rounded-2xl bg-surface p-5">
     <div className="flex items-center justify-between gap-3"><div className="min-w-0"><div className="font-semibold">{tx.stopName}</div><div className="text-[15px] text-muted">{tx.stopHint(eur(stopP.price))}</div></div>
       <Stepper id="f-ex-parada" label={tx.stopName.toLowerCase()} value={stopN} max={stopP.max} onChange={x=>set('extras',{...f.extras,parada:x})}/></div>
     <div className="mt-3"><Field label={tx.stopWhere} htmlFor="f-parada"><input id="f-parada" autoCapitalize="words" autoComplete="off" enterKeyHint="next" value={f.stopWhere} onChange={e=>set('stopWhere',e.target.value)} placeholder={tx.freePh} className={inputCls}/></Field></div>
   </div>;
-  const enlaces = <>{flip}{cambiar}{addBack}{enlaceParada}</>;
-  const tripDraw = (id,full) => tripLegs&&<TripDraw extra={parada} action={enlaces} id={id} srLabel={routeLabel||(dir==='in'?tx.arrival:tx.departure)} legs={tripLegs} veh={q?vehKind(q.cars[0]):'taxi'}
-    cars={full&&q?q.cars.length:1} dur={full&&q?(q.tariff.info.split('·')[1]||'').trim():''} info={full&&q?(consult?tx.consultShort:`${tx[q.out.kind]}${q.out.plus>0?` (+${eur(q.out.plus)})`:''}${f.roundTrip?` · ${tx.round.toLowerCase()}`:''}`):''}/>;
+  const tripDraw = (id,full) => tripLegs&&<><TripDraw action={(flip||cambiar)?<>{flip}{cambiar}</>:null} id={id} srLabel={routeLabel||(dir==='in'?tx.arrival:tx.departure)} legs={tripLegs} veh={q?vehKind(q.cars[0]):'taxi'}
+    cars={full&&q?q.cars.length:1} dur={full&&q?(q.tariff.info.split('·')[1]||'').trim():''} info={full&&q?(consult?tx.consultShort:`${tx[q.out.kind]}${q.out.plus>0?` (+${eur(q.out.plus)})`:''}${f.roundTrip?` · ${tx.round.toLowerCase()}`:''}`):''}/>{anadir}{parada}</>;
 
   const flightBox = flightOnOut&&(vueloOpen||f.flight
     ?<Field label="Número de vuelo (opcional)" htmlFor="f-vuelo" hint={noTariff?'':tx.flightIn}><input id="f-vuelo" name="flight" autoFocus={!f.flight} autoCapitalize="characters" autoComplete="off" autoCorrect="off" spellCheck={false} enterKeyHint="next" value={f.flight} onChange={e=>set('flight',e.target.value.toUpperCase())} placeholder="VY 1234" className={inputCls}/></Field>
@@ -1365,7 +1366,7 @@ function BookingForm({settings:liveSettings,onCreate,bookings,onStage}){
             <span className="mt-0.5 text-muted"><I.Mail/></span>
             <div className="min-w-0 text-[16px]"><b className="block text-[16px] text-ink">{tx.byEmail}</b><span className="text-ink">{tx.byEmailSub}</span></div></div>}
         </div>
-        {!tripLegs&&<div className="mt-3 rounded-2xl bg-surface px-5"><div className="flex flex-wrap items-center gap-x-5">{addBack}{enlaceParada}</div>{parada}</div>}
+        {!tripLegs&&<>{anadir}{parada}</>}
         {!tripLegs&&<button type="button" id="f-cambiar" onClick={changeTrip} className="min-h-[44px] px-1 text-[15px] font-semibold text-muted underline underline-offset-2 hover:text-ink">{tx.change}</button>}
       </div>
     </Section>}
