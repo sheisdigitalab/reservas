@@ -392,7 +392,7 @@ const advanceFor = (time,s) => isNightHour(time,s)?s.minAdvanceNight:s.minAdvanc
 const tooSoon = (date,time,s) => !!(date&&time) && new Date(date+'T'+time).getTime() < Date.now()+advanceFor(time,s)*36e5;
 const store = { get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}} };
 let seq = 4830;
-const newCode = () => 'Booking Web '+(seq++);
+const newCode = () => 'TSS-'+(seq++);
 const codeNum = id => +(String(id).match(/\d+$/)||[0])[0];
 
 const DEFAULT_HOLIDAYS = ['2026-11-01','2026-12-06','2026-12-08','2026-12-25','2026-12-26','2027-01-01','2027-01-06','2027-03-26','2027-03-29','2027-05-01','2027-06-24','2027-08-15','2027-09-11','2027-10-12','2027-11-01','2027-12-06','2027-12-08','2027-12-25','2027-12-26'];
@@ -1810,7 +1810,7 @@ function buildIcs(b,lg){
   const dur=b.ask?60:legMin(b.dest,MS), p2=n=>String(n).padStart(2,'0');
   const stamp=(iso,time,plus)=>{ const [h,m]=time.split(':').map(Number); const t=h*60+m+(plus||0); const d=new Date(iso+'T12:00'); d.setDate(d.getDate()+Math.floor(t/1440)); const mm=((t%1440)+1440)%1440; return `${d.getFullYear()}${p2(d.getMonth()+1)}${p2(d.getDate())}T${p2(Math.floor(mm/60))}${p2(mm%60)}00`; };
   const ev=legs.map((l,i)=>{ const pickup=l.sa||l.a, place=l.air?`${l.a}`:pickup;
-    const desc=[`${T.code}: ${b.id}`,`${l.a} → ${l.b}`,l.air?T.sec.air+(l.flight?` (${l.flight})`:''):T.pv.at(pickup),`${T.sec.tel} 937 67 85 71`].join('\n');
+    const desc=[`${T.code} ${b.id}`,`${l.a} → ${l.b}`,l.air?T.sec.air+(l.flight?` (${l.flight})`:''):T.pv.at(pickup),`${T.sec.tel} 937 67 85 71`].join('\n');
     return ['BEGIN:VEVENT',`UID:${b.id}-${i+1}@taxisantasusanna.com`,`DTSTAMP:${now}`,`DTSTART;TZID=Europe/Madrid:${stamp(l.date,l.time)}`,`DTEND;TZID=Europe/Madrid:${stamp(l.date,l.time,dur)}`,
       `SUMMARY:${icsEsc(`Taxi Santa Susanna: ${l.a} → ${l.b}`)}`,`LOCATION:${icsEsc(place)}`,`DESCRIPTION:${icsEsc(desc)}`,'END:VEVENT'].join('\r\n'); });
   const tz=['BEGIN:VTIMEZONE','TZID:Europe/Madrid','BEGIN:DAYLIGHT','TZOFFSETFROM:+0100','TZOFFSETTO:+0200','TZNAME:CEST','DTSTART:19700329T020000','RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU','END:DAYLIGHT','BEGIN:STANDARD','TZOFFSETFROM:+0200','TZOFFSETTO:+0100','TZNAME:CET','DTSTART:19701025T030000','RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU','END:STANDARD','END:VTIMEZONE'].join('\r\n');
@@ -2022,7 +2022,7 @@ function centralEmail(b,bookings){
   const vuelta=b.isReturn?`Es la vuelta de la reserva ${b.linked}`:b.roundTrip?`Sí. Vuelta el ${dmy(b.retDate)} a las ${b.retTime}${b.retSs&&b.retSs!==b.ss?` · ${b.retSs}${cu.ret?CUST:''}`:''}${b.retFlight?` · vuelo ${b.retFlight}`:''}${b.linked?` (reserva ${b.linked})`:''}`:'No';
   const pago=b.status==='cancelada'?'CANCELADA':b.ask?'SIN PAGAR: primero hay que enviarle el precio por email':b.paid&&b.pay&&b.pay.plan==='deposit'?`DEPÓSITO de ${money(b.pay.online)}${b.pay.cars>1?` (${b.pay.cars} coches × ${money(b.pay.perCar)})`:''} pagado${b.payMethod?` con ${b.payMethod}`:''}. COBRAR EN EL COCHE ${money(b.pay.car)}${b.pay.promo>0?` (código ${b.pay.code}: −${money(b.pay.promo)})`:''}${b.roundTrip||b.isReturn?' (ida y vuelta)':''}`:b.paid&&b.pay?`PAGADO online${b.payMethod?` con ${b.payMethod}`:''}: ${money(b.pay.online)}${discRows(b.pay).map(([t,v])=>` (${t.toLowerCase().replace('código','código')}: −${money(v)})`).join('')}`:b.paid?`PAGADO online${b.payMethod?` con ${b.payMethod}`:''}`:b.payMethod==='Transferencia'?`PENDIENTE DE RECIBIR EL PAGO por transferencia${b.payDeadline?` (se cancela sola el ${new Date(b.payDeadline).toLocaleString('es-ES',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})})`:''}${b.pay?`: ${money(b.pay.online)}${b.pay.car>0?`. COBRAR EN EL COCHE ${money(b.pay.car)}${b.pay.promo>0?` (código ${b.pay.code}: −${money(b.pay.promo)})`:''}`:''}`:''}`:b.quote?'ENVIADA AL CLIENTE POR EMAIL, todavía sin pagar':'PENDIENTE DE PAGO (se cancela sola a los 60 min si no se paga)';
   const L=[
-    `Código: ${b.id}`,
+    `Reserva ${b.id}`,
     `Recogida: ${dmy(b.date)} a las ${b.time}`,
     `Origen: ${o}${oC?CUST:''}`,
     `Destino: ${dst}${dC?CUST:''}`,
@@ -2062,8 +2062,8 @@ function Confirmation({b,onNew,bookings,settings}){
     <div className="rounded-2xl border border-line bg-surface p-6 text-center" id="f-final">
       <div className={`mx-auto mb-3 grid h-14 w-14 place-items-center rounded-full ${tr?'bg-warnsoft text-warn':'bg-oksoft text-ok'}`}>{tr?<I.Clock size={30}/>:<I.CheckC size={30}/>}</div>
       <h2 className="max-lg:text-[18px] text-[22px] font-extrabold">{b.ask?tx.askTitle:tr?tx.transferTitle:tx.paidTitle}</h2>
-      {b.ask?<p className="mt-1 text-muted"><b className="text-ink tnum">{b.id}</b>{b.retId&&<> · <b className="text-ink tnum">{b.retId}</b></>} · {tx.byEmail}. {tx.askPay}</p>:
-      <><p className="mt-1 text-ink">{tr?'Te enviamos por email los datos para hacer la transferencia.':tx.paidSub}</p>{tr&&<p className="mt-1 text-[16px] text-ink">{tt('Tienes {h} horas para pagar. Si no recibimos el pago, la reserva se cancela sola.').replace('{h}',settings.transferHours)}</p>}<p className="mt-2 text-[16px] text-muted"><b className="text-ink tnum">{b.id}</b>{b.retId&&<> · {tx.back}: <b className="text-ink tnum">{b.retId}</b></>}</p></>}
+      {b.ask?<p className="mt-1 text-muted">Reserva <b className="text-ink tnum">{b.id}</b>{b.retId&&<> · <b className="text-ink tnum">{b.retId}</b></>} · {tx.byEmail}. {tx.askPay}</p>:
+      <><p className="mt-1 text-ink">{tr?'Te enviamos por email los datos para hacer la transferencia.':tx.paidSub}</p>{tr&&<p className="mt-1 text-[16px] text-ink">{tt('Tienes {h} horas para pagar. Si no recibimos el pago, la reserva se cancela sola.').replace('{h}',settings.transferHours)}</p>}<p className="mt-2 text-[16px] text-muted">Reserva <b className="text-ink tnum">{b.id}</b>{b.retId&&<> · {tx.back}: <b className="text-ink tnum">{b.retId}</b></>}</p></>}
       <p id="f-final-ayuda" className="mt-3 flex flex-wrap items-center justify-center gap-x-4 text-[15px] font-semibold text-ink">{!b.ask&&<span>✓ Cancela gratis hasta 3 h antes</span>}<a href="tel:+34937678571" className="inline-flex min-h-[44px] items-center gap-1.5 text-brandink underline underline-offset-2"><I.Phone size={16}/>937 67 85 71</a></p>
       <div className="mt-3 grid gap-2 text-left text-[16px]">
         {[[tt('Viaje'),tripName(b)],[tt('Recogida'),`${dayLabel(b.date)} ${tt('a las')} ${b.time}`],...(b.roundTrip?[[tx.back,`${dayLabel(b.retDate)} ${tt('a las')} ${b.retTime}`]]:[]),[tt('Viajeros'),b.pax],...(b.adapted?[[tt('Servicio'),'Taxi adaptado']]:[]),...payRows].map(([k,v])=>
