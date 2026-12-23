@@ -65,6 +65,9 @@ input[type=date],input[type=time]{display:block;box-sizing:border-box;width:100%
 .bloques>*+*{margin-top:10px;padding-top:10px;border-top:1px solid var(--res-lin)}
 .lista{border-radius:12px;background:var(--surface)}
 .lista>*+*{border-top:1px solid var(--sep)}
+#root #f-destinos>*{padding-top:18px;padding-bottom:12px}
+#root #f-destinos>*>.flex-1{position:relative}
+#root #f-destinos [data-pedido]{position:absolute;left:0;bottom:100%;font-size:11px;line-height:14px;padding:0 7px;white-space:nowrap}
 @media (min-width:1280px){
   body{font-size:17px}
   #root .max-w-6xl{max-width:clamp(1152px,calc(85vw + 64px),1424px)}
@@ -79,7 +82,7 @@ input[type=date],input[type=time]{display:block;box-sizing:border-box;width:100%
   #root .reserva button.h-12{height:54px}
   #root .tss-leg>div:first-child{zoom:1.15}
   #root .cuando>:not(:first-child){max-width:760px}
-  #root #f-destinos{display:grid;grid-template-columns:1fr 1fr;gap:12px;overflow:visible;background:transparent}
+  #root #f-destinos{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:12px;overflow:visible;background:transparent}
   #root #f-destinos>*{border:0;border-radius:12px;background:var(--surface)}
   #root #f-destinos>*:hover{background:var(--sunken)}
   #root .resumen-caja{display:flex;flex-direction:column;max-height:calc(100vh - 32px)}
@@ -1367,7 +1370,7 @@ function BookingForm({settings:liveSettings,onCreate,bookings,onStage}){
         <div id="f-destinos" tabIndex={-1} className="lista overflow-hidden">{quick.map(n=>{const t=settings.tarifas.find(x=>x.name===n);if(!t)return null; const dur=(t.info.split('·')[1]||'').trim(), Ic=DEST_ICON[trKind(n)]||I.Pin, top=n==='Aeropuerto Barcelona-El Prat';
           return <button type="button" key={n} data-trayecto={t.id} onClick={()=>pickQuick(t)} className="flex min-h-[64px] w-full items-center gap-3 px-5 py-2.5 text-left hover:bg-sunken">
             <span className="shrink-0 text-muted"><Ic/></span>
-            <span className="min-w-0 flex-1"><span className="flex flex-wrap items-center gap-x-2 text-[16px] font-semibold leading-snug">{niceName(n)}{top&&<span className="rounded-full bg-[#FFF6C7] px-2 py-0.5 text-[13px] font-bold text-[#6B5600]">Más pedido</span>}</span><span className="block text-[14px] text-muted">{top?'T1 y T2 · ':''}{dur}</span></span>
+            <span className="min-w-0 flex-1"><span className="flex flex-wrap items-center gap-x-2 text-[16px] font-semibold leading-snug">{niceName(n)}{top&&<span data-pedido className="rounded-full bg-[#FFF6C7] px-2 py-0.5 text-[13px] font-bold text-[#6B5600]">Más pedido</span>}</span><span className="block text-[14px] text-muted">{top?'T1 y T2 · ':''}{dur}</span></span>
             <span className="shrink-0 text-right leading-tight"><span className="block text-[13px] text-muted">{tt('desde')}</span><b className="text-[16px] tnum">{eur(t.day)}</b></span></button>})}
         </div>
         <button type="button" id="f-otro" onClick={()=>setTrip({kind:'other'})} className="mt-3 flex min-h-[64px] w-full items-center gap-3 rounded-xl border-l-4 border-l-[#F3C800] bg-surface px-5 py-2 text-left">
@@ -1489,7 +1492,7 @@ function BookingForm({settings:liveSettings,onCreate,bookings,onStage}){
         <div className="lista overflow-hidden">
           {(()=>{const tr=calc('transfer'), pp=calc('paypal'), sin=cents(q.total-pp.promo);
             const ahorra=p=>savingOf(p)>0&&<span className="block text-[15px] font-semibold text-brandink">Con descuento · Ahorras {money(savingOf(p))}</span>;
-            return [['full','Tarjeta o Bizum',money(full.online),<>{ahorra(full)}<span className="mt-1.5 flex flex-wrap items-center gap-1.5"><span className="flex items-center gap-1">{TARJETAS.map((Lg,i)=><Chip key={i}><Lg/></Chip>)}</span>{[LogoBizum,LogoApplePay,LogoGPay].map((Lg,i)=><span key={i} className="rounded bg-white px-1 py-0.5"><Lg/></span>)}</span></>],
+            return [['full','Tarjeta o Bizum',money(full.online),<>{ahorra(full)}<span className="mt-1.5 flex flex-wrap items-center gap-1.5"><span className="flex items-center gap-1">{TARJETAS.map((Lg,i)=><Chip key={i}><Lg/></Chip>)}</span><span className="flex items-center gap-1">{[LogoBizum,LogoApplePay,LogoGPay].map((Lg,i)=><span key={i} className="inline-flex h-6 items-center rounded bg-white px-1"><Lg/></span>)}</span></span></>],
             ['transfer',tx.transfer,money((transferOk?tr:pp).online),<><span className="block text-[15px] text-muted">Con descuento. Solo para viajes con más de {settings.transferLeadHours} h de antelación</span>{transferOk&&savingOf(tr)>0&&<span className="block text-[14px] font-semibold text-brandink">Ahorras {money(savingOf(tr))}</span>}</>,!transferOk],
             ['paypal','PayPal',money(pp.online),<>{ahorra(pp)}<span className="block text-[14px] text-muted">Puedes pagar en 3 plazos sin intereses</span><span className="mt-1.5 inline-block rounded bg-white px-1 py-0.5"><LogoPayPal/></span></>],
             ...(canDeposit?[['deposit',tt('Depósito'),money(sin),<span className="block text-[15px] text-muted">{money(depTotal)} ahora y el resto en el coche, sin descuento</span>,false,`${money(depTotal)} ahora`]]:[])]})().map(([k,l,amt,sub,off,bajo],i)=>
